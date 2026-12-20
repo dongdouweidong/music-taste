@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>进阶玩法 · 音乐小站</title>
+<style>
+:root { --bg:#fff8f1; --ink:#241f1a; --muted:#7b7167; --accent:#ef5b5b; --accent2:#f59e0b; --card:#fff; --line:#f0e6da; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif; }
+.wrap { max-width:640px; margin:0 auto; padding:18px 18px 70px; }
+a { color:#b45309; text-decoration:none; }
+a:hover { text-decoration:underline; }
+.top { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+.brand { font-weight:800; font-size:15px; color:var(--muted); }
+.brand b { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 18px 20px; margin:14px 0; box-shadow:0 8px 24px rgba(60,40,20,.05); }
+h1 { font-size:30px; margin:8px 0 6px; }
+h2 { font-size:19px; margin:0 0 8px; }
+.lead { color:#51473e; }
+.tiny { color:var(--muted); font-size:13px; }
+label.fld { display:block; font-size:14px; color:#51473e; margin:14px 0 4px; }
+input[type=file] { width:100%; font-size:14px; }
+.btn { border:0; border-radius:14px; padding:13px 18px; background:var(--accent); color:#fff; font:inherit; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+.btn.ghost { background:#fff; color:var(--ink); border:1px solid var(--line); }
+.btn.small { padding:9px 14px; font-size:14px; border-radius:11px; }
+.out { margin-top:16px; }
+.bar { margin:8px 0; }
+.bar .lab { display:flex; justify-content:space-between; font-size:14px; color:#51473e; margin-bottom:3px; }
+.bar .track { height:9px; background:#f2e8dc; border-radius:99px; overflow:hidden; }
+.bar .track i { display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:99px; }
+.stat { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 6px; }
+.stat div { background:#fff6ec; border-radius:12px; padding:10px 14px; min-width:110px; }
+.stat b { display:block; font-size:22px; }
+.stat span { color:var(--muted); font-size:12.5px; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { background:#fff6ec; border-radius:999px; padding:4px 10px; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="brand">🎧 音乐<b>小站</b></span>
+    <a href="index.html">← 回小测试</a>
+  </div>
+
+  <h1>进阶玩法</h1>
+  <p class="lead">给有电脑、愿意多走一步的朋友。以下都在你的浏览器里完成，不会上传任何文件。</p>
+
+  <div class="card">
+    <h2>A. 导入我的网易云歌单</h2>
+    <p class="tiny">如果你有从网易云导出的「我喜欢的音乐」数据（JSON），把它拖进来，网页会帮你看看：歌单里都有谁、哪些年代、如果带了声学特征，还能看到「声音指纹」。</p>
+    <label class="fld">① 我的歌单（必选，<code>liked_songs.json</code>）</label>
+    <input type="file" id="fSongs" accept=".json,application/json">
+    <label class="fld">② 带发行年份的数据（可选，<code>liked_enriched.json</code>）</label>
+    <input type="file" id="fEnrich" accept=".json,application/json">
+    <label class="fld">③ 声学特征（可选，<code>features_all.json</code>）</label>
+    <input type="file" id="fFeat" accept=".json,application/json">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn small" id="btnSample">先用示例试试</button>
+      <button class="btn small ghost" id="btnClear2">清空</button>
+    </div>
+    <div id="out" class="out"></div>
+    <p class="tiny" style="margin-top:14px">怎么拿到这些文件？向发起人要「网易云数据导出小工具」，或在电脑上按 README 操作。只有歌单文件时也能用。</p>
+  </div>
+
+  <div class="card">
+    <h2>B. 听歌小实验</h2>
+    <p class="tiny">如果愿意再多花 8–10 分钟：盲听 24 段 25 秒片段，之后会得到你的「声学偏好小档案」。</p>
+    <a class="btn small" href="listen.html">去听歌小实验 →</a>
+  </div>
+
+  <div class="card">
+    <h2>这是做什么的</h2>
+    <p class="tiny">发起人想弄明白：人为什么会被某一种声音打动——是规律与美感、好奇与探索、节奏与律动，还是情感与身份？「导入歌单」看到的是你收藏的<b>平均声音样貌</b>，不是对错或诊断；「听歌小实验」会让你给片段打分，再估算你的<b>偏好斜率</b>。</p>
+  </div>
+
+  <p class="tiny">数据只在此浏览器中处理；片段音频来自发起人个人收藏，仅用于小范围试听，请勿公开传播。</p>
+</div>
+
+<script>
+const VIRTUAL = ['初音ミク','重音テト','ずんだもん','GUMI','可不','星界','裏命','歌愛ユキ','花隈千冬','知声','夏色花梨','小春六花','弦巻マキ','冥鳴ひまり','音街ウナ','IA','結月ゆかり','花譜','ヰ世界情緒','理芽','春猿火','幸祜','羽累','Hatsune Miku','Kasane Teto'];
+const KANA = /[\u3040-\u30ff]/, KANJI = /[\u4e00-\u9fff]/, LATIN = /[A-Za-z]/;
+
+function readJson(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => { try { resolve(JSON.parse(r.result)); } catch (e) { reject(e); } };
+    r.onerror = () => reject(r.error);
+    r.readAsText(file, 'utf-8');
+  });
+}
+function langOf(s) {
+  const t = s.name || '';
+  const all = t + ' ' + (s.artists || []).join(' ');
+  if (KANA.test(t)) return '日语';
+  if (KANJI.test(t) && !LATIN.test(t)) return KANA.test(all) ? '日语' : '中文';
+  if (LATIN.test(t)) return '英文/其他';
+  return '其他';
+}
+function median(arr) {
+  if (!arr.length) return null;
+  const a = arr.slice().sort((x, y) => x - y);
+  const m = Math.floor(a.length / 2);
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+}
+function zval(v) { return v == null ? '—' : (Math.round(v * 10) / 10).toFixed(1); }
+
+let state = { songs: [], enrich: {}, features: {} };
+
+function render() {
+  const out = document.getElementById('out');
+  const s = state.songs;
+  if (!s.length) { out.innerHTML = '<p class="tiny">还没有数据。上传一个歌单文件，或点「先用示例试试」。</p>'; return; }
+  const artists = {};
+  let virtualCount = 0, lang = {};
+  for (const x of s) {
+    const key = (x.artists || []).join(' / ') || '未知';
+    artists[key] = (artists[key] || 0) + 1;
+    if ((x.artists || []).some((a) => VIRTUAL.some((v) => a.includes(v)))) virtualCount++;
+    const l = langOf(x); lang[l] = (lang[l] || 0) + 1;
+  }
+  const top = Object.entries(artists).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const maxCount = top.length ? top[0][1] : 1;
+  let html = '<div class="stat">' +
+    `<div><b>${s.length}</b><span>首歌</span></div>` +
+    `<div><b>${Object.keys(artists).length}</b><span>位艺人/组合</span></div>` +
+    `<div><b>${Object.keys(artists).length > 0 ? Math.round(Object.keys(artists).length / s.length * 100) : 0}%</b><span>艺人多样度</span></div>` +
+    `<div><b>${Math.round(virtualCount / s.length * 100)}%</b><span>虚拟歌手 / 虚拟艺人</span></div>` +
+    '</div>';
+  // language
+  const langTotal = Object.values(lang).reduce((a, b) => a + b, 0);
+  html += '<h3 style="margin:14px 0 4px;font-size:15px">标题文字</h3><div class="chips">' +
+    Object.entries(lang).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="chip">${k} ${Math.round(v / langTotal * 100)}%</span>`).join('') + '</div>';
+  // year
+  const years = s.map((x) => state.enrich[x.id]).filter(Boolean);
+  if (years.length) {
+    const ys = years.slice().sort((a, b) => a - b);
+    html += `<h3 style="margin:14px 0 4px;font-size:15px">发行年代</h3><p class="tiny" style="margin:0">${ys[0]}–${ys[ys.length - 1]}，中位 ${median(ys)} 年（${years.length} 首有年份）</p>`;
+  }
+  // top artists
+  html += '<h3 style="margin:14px 0 4px;font-size:15px">最常出现的艺人</h3>';
+  for (const [name, c] of top) {
+    html += `<div class="bar"><div class="lab"><span>${name}</span><span>${c} 首</span></div><div class="track"><i style="width:${Math.round(c / maxCount * 100)}%"></i></div></div>`;
+  }
+  // sound fingerprint
+  const fids = s.map((x) => x.id).filter((id) => state.features[id]);
+  if (fids.length) {
+    const med = (key) => median(fids.map((id) => state.features[id][key]).filter((v) => typeof v === 'number'));
+    const rows = [
+      ['律动清晰度', med('pulse_clarity'), '', 0.674, 0.604, 0.737],
+      ['亮度（Hz）', med('spectral_centroid_hz'), '', 2552, 2222, 2829],
+      ['电子感/颗粒感', med('spectral_flatness'), '', 0.406, 0.339, 0.455],
+      ['动态起伏（dB）', med('dynamic_range_db'), '', 17.9, 13.9, 22.5],
+    ];
+    html += `<h3 style="margin:14px 0 4px;font-size:15px">声音指纹（中位数，${fids.length} 首有特征）</h3>`;
+    for (const [label, v, unit, ref, q1, q3] of rows) {
+      const level = v == null ? '' : (v < q1 ? '偏低' : v > q3 ? '偏高' : '中等');
+      html += `<div class="bar"><div class="lab"><span>${label}</span><span>${v == null ? '—' : (Math.abs(v) >= 100 ? Math.round(v) : v.toFixed(2))} <span class="tiny">· ${level}（参照：发起人歌单）</span></span></div><div class="track"><i style="width:${v == null ? 0 : Math.min(100, Math.max(0, ((v - q1) / (q3 - q1) * 60 + 20)))}%"></i></div></div>`;
+    }
+  } else {
+    html += '<p class="tiny" style="margin-top:12px">没带声学特征文件 → 暂时只显示歌单概览。要看到声音指纹，需要同时导入 <code>features_all.json</code>。</p>';
+  }
+  out.innerHTML = html;
+}
+document.getElementById('fSongs').onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const j = await readJson(f);
+  state.songs = Array.isArray(j) ? j : (j.songs || []);
+  render();
+};
+document.getElementById('fEnrich').onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const j = await readJson(f);
+  const arr = Array.isArray(j) ? j : (j.songs || []);
+  state.enrich = {};
+  for (const x of arr) {
+    if (x.id && x.publishTime) state.enrich[x.id] = new Date(x.publishTime).getFullYear();
+  }
+  render();
+};
+document.getElementById('fFeat').onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const j = await readJson(f);
+  state.features = j || {};
+  render();
+};
+document.getElementById('btnSample').onclick = () => {
+  state.songs = [
+    { id: 'demo1', name: '示例：晨光', artists: ['示例歌手 A'] },
+    { id: 'demo2', name: '示例：夜行', artists: ['示例歌手 B'] },
+    { id: 'demo3', name: '示例：电子雨', artists: ['示例制作人 C'] },
+    { id: 'demo4', name: '示例：虚拟之心', artists: ['初音ミク'] },
+    { id: 'demo5', name: '示例：蓝调星期六', artists: ['示例乐队 D'] },
+  ];
+  state.enrich = { demo1: 2016, demo2: 2019, demo3: 2021, demo4: 2018, demo5: 2012 };
+  const rnd = (base, span) => base + (Math.random() - 0.5) * span;
+  state.features = {
+    demo1: { pulse_clarity: rnd(0.7, 0.1), spectral_centroid_hz: rnd(2400, 400), spectral_flatness: rnd(0.4, 0.05), dynamic_range_db: rnd(18, 4) },
+    demo2: { pulse_clarity: rnd(0.6, 0.1), spectral_centroid_hz: rnd(2100, 400), spectral_flatness: rnd(0.38, 0.05), dynamic_range_db: rnd(16, 4) },
+    demo3: { pulse_clarity: rnd(0.75, 0.1), spectral_centroid_hz: rnd(3000, 500), spectral_flatness: rnd(0.46, 0.05), dynamic_range_db: rnd(20, 5) },
+    demo4: { pulse_clarity: rnd(0.68, 0.1), spectral_centroid_hz: rnd(2600, 400), spectral_flatness: rnd(0.42, 0.05), dynamic_range_db: rnd(17, 4) },
+    demo5: { pulse_clarity: rnd(0.62, 0.1), spectral_centroid_hz: rnd(2200, 400), spectral_flatness: rnd(0.36, 0.05), dynamic_range_db: rnd(15, 4) },
+  };
+  render();
+};
+document.getElementById('btnClear2').onclick = () => { state = { songs: [], enrich: {}, features: {} }; render(); };
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+[
+ {
+  "index": 1,
+  "id": "415793343",
+  "file": "data/clips/clip01.mp3",
+  "name": "Alpha Centauri",
+  "artists": [
+   "Andreas Waldetoft"
+  ],
+  "year": 2016,
+  "duration": 25
+ },
+ {
+  "index": 2,
+  "id": "2039118932",
+  "file": "data/clips/clip02.mp3",
+  "name": "あおいゆめ",
+  "artists": [
+   "存流"
+  ],
+  "year": 2023,
+  "duration": 25
+ },
+ {
+  "index": 3,
+  "id": "2158954348",
+  "file": "data/clips/clip03.mp3",
+  "name": "テルテルユー",
+  "artists": [
+   "鎖那"
+  ],
+  "year": 2024,
+  "duration": 25
+ },
+ {
+  "index": 4,
+  "id": "1907751324",
+  "file": "data/clips/clip04.mp3",
+  "name": "ARCADIA",
+  "artists": [
+   "ヰ世界情緒"
+  ],
+  "year": 2021,
+  "duration": 25
+ },
+ {
+  "index": 5,
+  "id": "1860414679",
+  "file": "data/clips/clip05.mp3",
+  "name": "SaySo",
+  "artists": [
+   "多多poi"
+  ],
+  "year": 2021,
+  "duration": 25
+ },
+ {
+  "index": 6,
+  "id": "29027770",
+  "file": "data/clips/clip06.mp3",
+  "name": "Vanity❤colon",
+  "artists": [
+   "後藤沙緒里"
+  ],
+  "year": 2014,
+  "duration": 25
+ },
+ {
+  "index": 7,
+  "id": "514774419",
+  "file": "data/clips/clip07.mp3",
+  "name": "ONE",
+  "artists": [
+   "Aimer"
+  ],
+  "year": 2017,
+  "duration": 25
+ },
+ {
+  "index": 8,
+  "id": "537167",
+  "file": "data/clips/clip08.mp3",
+  "name": "I loved you",
+  "artists": [
+   "WISE",
+   "hiroko"
+  ],
+  "year": 2011,
+  "duration": 25
+ },
+ {
+  "index": 9,
+  "id": "529824438",
+  "file": "data/clips/clip09.mp3",
+  "name": "カトラリー",
+  "artists": [
+   "初音ミク",
+   "神山羊"
+  ],
+  "year": 2007,
+  "duration": 25
+ },
+ {
+  "index": 10,
+  "id": "529305",
+  "file": "data/clips/clip10.mp3",
+  "name": "Groovin' Magic",
+  "artists": [
+   "ROUND TABLE",
+   "Nino"
+  ],
+  "year": 2006,
+  "duration": 25
+ },
+ {
+  "index": 11,
+  "id": "509098950",
+  "file": "data/clips/clip11.mp3",
+  "name": "シュテルン",
+  "artists": [
+   "鎖那"
+  ],
+  "year": 2017,
+  "duration": 25
+ },
+ {
+  "index": 12,
+  "id": "469699636",
+  "file": "data/clips/clip12.mp3",
+  "name": "マジカルスイートケーキ (Stripe.P Remix)",
+  "artists": [
+   "Aiobahn",
+   "Yunomi",
+   "ボンジュール鈴木",
+   "Stripe.P"
+  ],
+  "year": 2017,
+  "duration": 25
+ },
+ {
+  "index": 13,
+  "id": "1456214895",
+  "file": "data/clips/clip13.mp3",
+  "name": "長距離走者と水平線",
+  "artists": [
+   "BLUE DOOR RECORD"
+  ],
+  "year": 2019,
+  "duration": 25
+ },
+ {
+  "index": 14,
+  "id": "1913873767",
+  "file": "data/clips/clip14.mp3",
+  "name": "一梦千宵",
+  "artists": [
+   "苏逸_Suyi",
+   "洛天依Official"
+  ],
+  "year": 2022,
+  "duration": 25
+ },
+ {
+  "index": 15,
+  "id": "536098015",
+  "file": "data/clips/clip15.mp3",
+  "name": "HYDRA",
+  "artists": [
+   "MYTH & ROID"
+  ],
+  "year": 2018,
+  "duration": 25
+ },
+ {
+  "index": 16,
+  "id": "1911318317",
+  "file": "data/clips/clip16.mp3",
+  "name": "私論理(いよわ Remix)",
+  "artists": [
+   "花譜"
+  ],
+  "year": 2021,
+  "duration": 25
+ },
+ {
+  "index": 17,
+  "id": "1985015584",
+  "file": "data/clips/clip17.mp3",
+  "name": "ずっとシットコム",
+  "artists": [
+   "natsumi",
+   "ヒトリヨブランコ"
+  ],
+  "year": null,
+  "duration": 25
+ },
+ {
+  "index": 18,
+  "id": "407485172",
+  "file": "data/clips/clip18.mp3",
+  "name": "うみたがり",
+  "artists": [
+   "MARETU",
+   "初音ミク"
+  ],
+  "year": 2016,
+  "duration": 25
+ },
+ {
+  "index": 19,
+  "id": "1428275778",
+  "file": "data/clips/clip19.mp3",
+  "name": "あの世行きのバスに乗ってさらば。",
+  "artists": [
+   "ツユ"
+  ],
+  "year": 2020,
+  "duration": 25
+ },
+ {
+  "index": 20,
+  "id": "1922893424",
+  "file": "data/clips/clip20.mp3",
+  "name": "ファジータウン",
+  "artists": [
+   "KMNZ",
+   "ORESAMA"
+  ],
+  "year": 2021,
+  "duration": 25
+ },
+ {
+  "index": 21,
+  "id": "1360965479",
+  "file": "data/clips/clip21.mp3",
+  "name": "ウタオウヨ、ウタオウヨ",
+  "artists": [
+   "YuNi"
+  ],
+  "year": 2019,
+  "duration": 25
+ },
+ {
+  "index": 22,
+  "id": "1918891803",
+  "file": "data/clips/clip22.mp3",
+  "name": "脳味噌リジッドガール",
+  "artists": [
+   "あよ"
+  ],
+  "year": 2021,
+  "duration": 25
+ },
+ {
+  "index": 23,
+  "id": "2657083161",
+  "file": "data/clips/clip23.mp3",
+  "name": "愛♡スクリ～ム！",
+  "artists": [
+   "AiScReam"
+  ],
+  "year": 2025,
+  "duration": 25
+ },
+ {
+  "index": 24,
+  "id": "2107508288",
+  "file": "data/clips/clip24.mp3",
+  "name": "愛包ダンスホール",
+  "artists": [
+   "HIMEHINA"
+  ],
+  "year": 2023,
+  "duration": 25
+ }
+]

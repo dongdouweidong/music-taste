@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音乐偏好问卷 · 音乐偏好小站</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="inner">
+    <a class="back" href="index.html">← 返回首页</a>
+    <span class="brand">音乐偏好问卷</span>
+    <nav class="nav">
+      <a href="listen.html">听歌小实验</a>
+    </nav>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="inner">
+    <span id="progressText">已答 0 / 74</span>
+    <div class="progress"><i id="progressBar"></i></div>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <section style="padding: 30px 0 6px">
+    <span class="kicker">完整版 · 约 10 分钟</span>
+    <h1 style="font-size: 32px; margin-top: 10px">音乐偏好与个体差异小问卷</h1>
+    <p class="lead" style="font-size: 16px">没有对错，也不用想太久——按你平时的样子选就好。每题 1–5 分：<b>1 = 非常不同意</b>，<b>3 = 一般</b>，<b>5 = 非常同意</b>。</p>
+    <p class="note">为什么问这些：我们想看看「听歌偏好」和「审美/理智感、节奏倾向、人格与日常听歌方式」之间有没有关系。它是个人做的非正式探索，不是心理测量或诊断；所有答案只存在你的浏览器里。</p>
+    <div class="actions" style="margin-top: 16px">
+      <a class="btn ghost small" href="index.html">回到首页</a>
+      <a class="btn small rose" href="listen.html">下一步：去听歌 →</a>
+    </div>
+  </section>
+
+  <div class="card" id="background"></div>
+  <div id="sections"></div>
+
+  <div class="card" id="rankCard"></div>
+  <div class="card" id="openCard"></div>
+
+  <div class="actions" style="margin-top: 18px">
+    <button class="btn" id="btnCalc">计算并查看我的结果</button>
+    <button class="btn ghost" id="btnExport">导出 JSON</button>
+    <button class="btn ghost" id="btnClear">清空</button>
+  </div>
+  <p class="note" id="hint" style="margin-top: 10px">提示：记得在页面底部「计算并查看结果」→「导出 JSON」，然后把文件发给发起人。文件里只有你的答案，不含账号信息。</p>
+
+  <div id="result" class="result"></div>
+
+  <p class="footer-note">你的答题会实时保存在本机浏览器里，关掉页面再打开还在；清空即删除。</p>
+</div>
+
+<script src="assets/questions.js"></script>
+<script src="assets/survey.js"></script>
+</body>
+</html>

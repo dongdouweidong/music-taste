@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff6ec">
+<title>测测你的音乐口味 · 音乐小站</title>
+<style>
+:root { --bg:#fff8f1; --ink:#241f1a; --muted:#7b7167; --accent:#ef5b5b; --accent2:#f59e0b; --card:#ffffff; --line:#f0e6da; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font: 17px/1.7 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing: antialiased; }
+.app { max-width: 560px; margin: 0 auto; padding: 22px 20px 60px; min-height: 100vh; }
+.brandbar { display:flex; align-items:center; justify-content:space-between; margin-bottom: 24px; }
+.brand { font-weight: 800; font-size: 15px; color: var(--muted); letter-spacing: .04em; }
+.brand b { color: var(--accent); }
+.tiny { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.hide { display:none !important; }
+.kicker { display:inline-block; background:#ffe9d6; color:#b45309; font-size:13px; font-weight:700; padding:5px 12px; border-radius:999px; margin-bottom:16px; }
+.hero-emoji { font-size: 54px; line-height: 1; margin-bottom: 10px; }
+h1 { font-size: clamp(30px, 8vw, 40px); line-height: 1.2; margin: 6px 0 12px; letter-spacing: -.01em; }
+h2 { font-size: 24px; line-height: 1.35; margin: 18px 0 22px; font-weight: 800; }
+p { margin: 0 0 16px; }
+.lead { font-size: 17px; color: #51473e; }
+.big-cta { width:100%; padding: 18px 20px; font-size: 20px; font-weight: 800; border:0; border-radius: 18px; color:#fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 10px 26px rgba(239,91,91,.28); cursor:pointer; margin-top: 12px; }
+.big-cta:active { transform: scale(.99); }
+.links { display:flex; flex-wrap:wrap; gap: 10px 18px; margin-top: 22px; }
+.links a { color:#b45309; font-size: 14.5px; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+.small-btn { border:0; background:none; color:#b45309; font-size:14.5px; cursor:pointer; padding:0; font-family:inherit; }
+
+/* quiz */
+.qtop { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom: 8px; }
+.qcount { font-weight:800; color: var(--accent); font-size: 15px; }
+.dots { display:flex; gap:4px; flex:1; justify-content:flex-end; }
+.dots i { width:7px; height:7px; border-radius:50%; background:#eadfd3; display:block; }
+.dots i.on { background: var(--accent); }
+.qbar { height: 8px; background:#f0e6da; border-radius:99px; overflow:hidden; margin-bottom: 26px; }
+.qbar > i { display:block; height:100%; background: linear-gradient(90deg,var(--accent),var(--accent2)); width:0; transition: width .2s; }
+.opts { display:flex; flex-direction:column; gap: 10px; }
+.opt { width:100%; text-align:left; padding: 17px 18px; font-size: 18px; font-weight: 600; border-radius: 16px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:space-between; font-family:inherit; }
+.opt:hover { border-color:#f3b48a; }
+.opt.sel { border-color: var(--accent); background:#fff0ef; }
+.back { border:0; background:none; color: var(--muted); font-size: 14.5px; cursor:pointer; padding: 14px 0 0; font-family:inherit; }
+
+/* result */
+.res-kicker { color: var(--muted); font-weight:700; font-size: 14px; letter-spacing: .05em; margin-bottom: 6px; }
+.res-title { font-size: clamp(28px, 8vw, 38px); font-weight: 900; margin: 0 0 10px; }
+.res-desc { color:#51473e; font-size: 17px; }
+.bars { margin: 22px 0 8px; }
+.bar-row { margin: 10px 0; }
+.bar-label { display:flex; justify-content:space-between; font-size: 14px; color:#51473e; margin-bottom: 4px; }
+.bar-track { height: 10px; background:#f2e8dc; border-radius:99px; overflow:hidden; }
+.bar-track > i { display:block; height:100%; border-radius:99px; min-width: 4px; }
+.res-actions { display:flex; flex-wrap:wrap; gap: 10px; margin-top: 20px; }
+.btn { border:0; border-radius: 14px; padding: 13px 18px; font-size: 16px; font-weight: 700; background: var(--accent); color:#fff; cursor:pointer; font-family: inherit; }
+.btn.ghost { background:#fff; color: var(--ink); border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brandbar">
+    <span class="brand">🎧 音乐<b>小站</b></span>
+    <a class="small-btn" href="advanced.html">进阶玩法</a>
+  </div>
+
+  <!-- HOME -->
+  <section id="home">
+    <span class="kicker">15 道题 · 约 2 分钟</span>
+    <div class="hero-emoji">🎵</div>
+    <h1>测测你的音乐口味</h1>
+    <p class="lead">听到喜欢的歌，你是跟着节奏晃，还是被某个音色勾住？选最像你的答案，马上看看你的耳朵偏向哪一边。</p>
+    <button class="big-cta" id="start">开始测试 →</button>
+    <p class="tiny" style="margin-top:14px">没有对错，也不用想太久。结果仅供自我观察，不是心理诊断。</p>
+    <div class="links">
+      <a href="survey.html">完整版问卷（约 10 分钟）</a>
+      <a href="listen.html">听歌小实验（进阶）</a>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hide">
+    <div class="qtop">
+      <span class="qcount" id="qcount">1 / 15</span>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <h2 id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="prev">← 上一题</button>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hide">
+    <div class="res-kicker">你的音乐口味画像</div>
+    <div class="res-title" id="resTitle"></div>
+    <p class="res-desc" id="resDesc"></p>
+    <div class="bars" id="bars"></div>
+    <div class="res-actions">
+      <button class="btn" id="again">再测一次</button>
+      <button class="btn ghost" id="copy">复制结果</button>
+      <button class="btn ghost" id="save">保存结果</button>
+    </div>
+    <div class="links">
+      <a href="survey.html">做完整版问卷（约 10 分钟）</a>
+      <a href="advanced.html">进阶玩法</a>
+    </div>
+    <p class="tiny">这只是 15 道题的粗略倾向，不是心理测量，也没有常模。</p>
+  </section>
+</div>
+
+<script>
+const DIMS = {
+  A: { label: '秩序美感型', color: '#f59e0b', desc: '你喜欢结构清楚、好听、让你觉得「美」的东西。对你来说，音乐首先是一种秩序与和谐。' },
+  B: { label: '探索好奇型', color: '#3b82f6', desc: '新音色、怪编曲、小细节最容易勾住你。你喜欢「研究」一首歌，而不只是听它。' },
+  C: { label: '律动节奏型', color: '#ef4444', desc: '音乐一响，你的身体先知道。节拍、律动和推进感是你喜欢一首歌的重要理由。' },
+  D: { label: '情感共鸣型', color: '#8b5cf6', desc: '你听的既是歌，也是自己的故事。歌词、记忆和情绪是你和音乐之间最深的连接。' },
+  E: { label: '次元身份型', color: '#10b981', desc: '音乐是你和喜欢的角色、作品、社群之间的连接。虚拟歌手、动漫、游戏是你的「声音故乡」。' },
+};
+const ITEMS = [
+  { dim: 'A', text: '我喜欢旋律好听、和声舒服的歌。' },
+  { dim: 'B', text: '新奇的音色、奇怪的编曲会让我想多听几遍。' },
+  { dim: 'C', text: '听到节奏感强的歌，我会不自觉地跟着点头或抖腿。' },
+  { dim: 'D', text: '我常把音乐当情绪出口：开心也听，难过也听。' },
+  { dim: 'E', text: '我对虚拟歌手、虚拟主播或者动漫角色有亲近感。' },
+  { dim: 'A', text: '我喜欢结构清楚、重复但有变化的歌。' },
+  { dim: 'B', text: '我会注意一首歌的鼓点、贝斯、编曲这些细节。' },
+  { dim: 'C', text: '我喜欢节奏明快、能量很足的歌。' },
+  { dim: 'D', text: '歌词或歌里的故事很容易让我走心。' },
+  { dim: 'E', text: '我会因为动漫、游戏、视频才知道一首歌。' },
+  { dim: 'A', text: '一首歌打动我，往往是因为它「美」、有秩序感。' },
+  { dim: 'B', text: '我喜欢「听懂」一首歌——它的结构、层次是怎么搭起来的。' },
+  { dim: 'C', text: '我喜欢能跟着打拍子的歌。' },
+  { dim: 'D', text: '我喜欢用音乐回忆过去的时光。' },
+  { dim: 'E', text: '我的歌单能代表「我是谁」。' },
+];
+const OPTIONS = ['完全不像我', '不太像', '一半一半', '比较像我', '非常像我'];
+let answers = new Array(ITEMS.length).fill(null), cur = 0;
+const $ = (id) => document.getElementById(id);
+
+$('start').onclick = () => {
+  answers = new Array(ITEMS.length).fill(null); cur = 0;
+  $('home').classList.add('hide'); $('result').classList.add('hide'); $('quiz').classList.remove('hide');
+  render();
+};
+$('again').onclick = () => {
+  answers = new Array(ITEMS.length).fill(null); cur = 0;
+  $('result').classList.add('hide'); $('quiz').classList.remove('hide');
+  render();
+};
+$('prev').onclick = () => { if (cur > 0) { cur--; render(); } };
+
+function render() {
+  const it = ITEMS[cur];
+  $('qcount').textContent = (cur + 1) + ' / ' + ITEMS.length;
+  $('qbar').style.width = Math.round((cur / ITEMS.length) * 100) + '%';
+  $('dots').innerHTML = ITEMS.map((_, i) => '<i class="' + (i <= cur ? 'on' : '') + '"></i>').join('');
+  $('qtext').textContent = it.text;
+  const opts = $('opts'); opts.innerHTML = '';
+  OPTIONS.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt' + (answers[cur] === i ? ' sel' : '');
+    b.innerHTML = '<span>' + label + '</span><span style="color:#b9a99a">' + (i + 1) + '</span>';
+    b.onclick = () => {
+      answers[cur] = i;
+      opts.querySelectorAll('.opt').forEach((x) => x.classList.remove('sel'));
+      b.classList.add('sel');
+      setTimeout(() => {
+        if (cur < ITEMS.length - 1) { cur++; render(); }
+        else showResult();
+      }, 160);
+    };
+    opts.appendChild(b);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function scores() {
+  const s = { A: [], B: [], C: [], D: [], E: [] };
+  ITEMS.forEach((it, i) => { if (answers[i] != null) s[it.dim].push(answers[i] + 1); });
+  const out = {};
+  for (const k in s) out[k] = s[k].reduce((a, b) => a + b, 0) / s[k].length;
+  return out;
+}
+
+function showResult() {
+  const s = scores();
+  const order = Object.keys(s).sort((a, b) => s[b] - s[a]);
+  const top = order.slice(0, 2);
+  $('quiz').classList.add('hide'); $('result').classList.remove('hide');
+  $('resTitle').textContent = DIMS[top[0]].label + ' + ' + DIMS[top[1]].label;
+  $('resDesc').textContent = DIMS[top[0]].desc;
+  $('bars').innerHTML = order.map((k) => {
+    const d = DIMS[k];
+    const pct = Math.round(((s[k] - 1) / 4) * 100);
+    return '<div class="bar-row"><div class="bar-label"><span>' + d.label + '</span><span>' + s[k].toFixed(1) + '</span></div><div class="bar-track"><i style="width:' + pct + '%;background:' + d.color + '"></i></div></div>';
+  }).join('');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('copy').onclick = () => {
+  const s = scores();
+  const order = Object.keys(s).sort((a, b) => s[b] - s[a]);
+  const text = '我的音乐口味：' + DIMS[order[0]].label + ' + ' + DIMS[order[1]].label + '。你也来测测：' + location.href;
+  navigator.clipboard?.writeText(text).then(() => alert('已复制，可以直接粘贴发给朋友～')).catch(() => prompt('复制这段文字：', text));
+};
+$('save').onclick = () => {
+  const s = scores();
+  const data = {
+    instrument: 'music_taste_quick_v1',
+    exportedAt: new Date().toISOString(),
+    answers: ITEMS.map((it, i) => ({ dim: it.dim, text: it.text, answer: answers[i] == null ? null : answers[i] + 1 })),
+    scores: s,
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'music_taste_quick.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+};
+</script>
+</body>
+</html>

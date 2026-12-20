@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>听歌小实验 · 音乐偏好小站</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="inner">
+    <a class="back" href="index.html">← 返回首页</a>
+    <span class="brand">听歌小实验</span>
+    <nav class="nav">
+      <a href="survey.html">问卷</a>
+    </nav>
+  </div>
+</div>
+
+<div class="progress-wrap hidden" id="progressWrap">
+  <div class="inner">
+    <span id="progressText">0 / 24</span>
+    <div class="progress"><i id="progressBar"></i></div>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <section id="intro">
+    <span class="kicker">进阶附加 · 约 8–10 分钟</span>
+    <h1 style="font-size: 34px; margin-top: 10px">听 24 段歌，<br>看看你的耳朵偏向哪一边</h1>
+    <p class="lead" style="font-size: 16px">每段约 25 秒，画面不显示歌名与歌手——请只根据听到的声音打分。没有标准答案，选第一感觉就好。</p>
+    <div class="card" style="margin-top: 10px">
+      <ul class="clean" style="margin:0">
+        <li>每段需要给 5 个评分（1–7）：<b>喜欢、熟悉、有趣、美感、想跟着动</b>。</li>
+        <li>24 段之后有 <b>8 组二选一</b>，然后会得到一张你的「声学偏好小档案」。</li>
+        <li>建议戴耳机、安静环境；如果在手机上，别让自动锁屏打断。</li>
+        <li><b>不需要听完再打分</b>——听 10 秒左右也行，但请尽量至少播放一次。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <label class="fld">昵称或代号（可选，方便认领结果）</label>
+      <input type="text" id="pid" placeholder="例如：阿蓝">
+      <p class="note" style="margin-bottom:0">数据只在本机；最后导出的 JSON 里也只有这些评分和你的代号。</p>
+    </div>
+    <div class="actions" style="margin-top: 18px">
+      <button class="btn rose" id="btnStart">开始听歌 →</button>
+      <a class="btn ghost" href="survey.html">先去做问卷</a>
+    </div>
+    <p class="footer-note">说明：片段来自发起人的个人收藏，仅用于本项目的小范围试听；请勿公开传播音频文件。这是一个非正式探索，不是心理测量。</p>
+  </section>
+
+  <section id="trial" class="hidden"></section>
+  <section id="pair" class="hidden"></section>
+  <section id="result" class="hidden"></section>
+</div>
+
+<script src="assets/clips-data.js"></script>
+<script src="assets/listen.js"></script>
+</body>
+</html>
