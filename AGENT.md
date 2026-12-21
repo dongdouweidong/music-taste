@@ -1,4 +1,4 @@
-# AGENT.md — 给 AI 助手：生成用户的歌单画像文件
+﻿# AGENT.md — 给 AI 助手：生成用户的歌单画像文件
 
 你是用户的 AI 助手。目标：在用户的电脑上读取网易云音乐的「我喜欢的音乐」歌单，生成一个 `my_music_profile.json`，交给用户拖进  
 **https://dongdouweidong.github.io/music-taste/advanced.html**  
@@ -65,7 +65,7 @@ python export_liked_songs.py --db "<webdb.dat 的完整路径>" --out "liked_son
 
 ### 3. 可选：计算声学特征
 
-只有当用户**已有本地音频文件**时才做。脚本：
+仅在用户**已有本地音频文件**时进行。脚本：
 
 - https://dongdouweidong.github.io/music-taste/tools/audio_features.py
 

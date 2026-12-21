@@ -4,7 +4,7 @@
 
 const sections = [
   { id:'listening', title:'1. 聆听方式', items:[
-    { id:'list1', text:'我经常戴耳机专注地听歌，而不只是把它当背景音乐。' },
+    { id:'list1', text:'我经常戴耳机专注地听歌，很少只把音乐当背景音。' },
     { id:'list2', text:'同一首歌我会反复单曲循环很久。' },
     { id:'list3', text:'我会认真整理自己的歌单/「红心」收藏。' },
     { id:'list4', text:'我常因为动漫、游戏或视频而发现新歌。' },

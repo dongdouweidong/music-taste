@@ -31,7 +31,7 @@ const ITEMS = [
   {
     dim: 'A', facet: '旋律与伴奏的协调', alias: '配器嗑到了',
     a: '旋律和伴奏严丝合缝地咬在一起，我会被那种“刚好对上”的感觉击中，忍不住再听一遍。',
-    b: '一段好听到犯规的旋律就能把我带走；伴奏是漂亮的加菜，主旋律才是我的开关。',
+    b: '一段好听到犯规的旋律就能把我带走；伴奏是漂亮的加菜，主旋律就是我的开关。',
     aHigh: true,
   },
   {
@@ -60,14 +60,14 @@ const ITEMS = [
   },
   {
     dim: 'A', facet: '段落清楚、主题有变化', alias: '结构控',
-    a: '我喜欢一首歌像一段随手拐弯的散步：不按套路出牌，突然打开一片新风景才最惊喜。',
+    a: '我喜欢一首歌像一段随手拐弯的散步：不按套路出牌，突然打开一片新风景最惊喜。',
     b: '我喜欢段落清楚、主题会回来又变化的歌；熟悉的东西再次出现时，还带着一点新意，最上头。',
     aHigh: false,
   },
   {
     dim: 'B', facet: '留意声音的不同层次', alias: '层次挖掘机',
     a: '我听歌更容易被最上面那条主旋律勾走，其他声音像给旋律加的一层漂亮滤镜。',
-    b: '我会忍不住听主旋律下面发生了什么：鼓、贝斯、和声一层层叠起来，才是我最大的快乐。',
+    b: '我会忍不住听主旋律下面发生了什么：鼓、贝斯、和声一层层叠起来，就是我最大的快乐。',
     aHigh: false,
   },
   {
@@ -78,7 +78,7 @@ const ITEMS = [
   },
   {
     dim: 'D', facet: '歌词与旋律的共鸣', alias: '歌词共鸣体',
-    a: '我听歌更先被声音本身吸引，歌词像后来才慢慢长出来的注释；合口味就多一层彩蛋。',
+    a: '我听歌更先被声音本身吸引，歌词像后来慢慢长出来的注释；合口味就多一层彩蛋。',
     b: '歌词和旋律一合拍，我会觉得它在替我说出那些自己说不清的话。',
     aHigh: false,
   },
@@ -121,8 +121,8 @@ const ITEMS = [
 ];
 
 const OPTIONS = ['完全 A', '偏 A', '都像我', '偏 B', '完全 B'];
-const MEASUREMENT_NOTE = '每个分项只有 1 题；1 格差异可能只是猫毛级噪声。它记的是这一轮的你，不是永久设定。';
-const CAT_FILTER = '你看起来随和，耳朵却有一套自己的小秩序：该细腻的时候很细腻，该上头的时候绝不含糊。你可以在热闹里跟着拍手，也可以在深夜里为一个小细节循环很久。你喜欢的往往是某一秒钟刚好对上你的感觉，流派标签只是后来才贴上去的。';
+const MEASUREMENT_NOTE = '每个分项 1 题；1 分（图上 1 格）的差异可能是随机波动。这份报告只记录这一轮的选择，不预测以后。';
+const CAT_FILTER = '你看起来随和，耳朵里也有一套自己的小秩序：该细腻的时候很细腻，该上头的时候绝不含糊。你可以在热闹里跟着拍手，也可以在深夜里为一个小细节循环很久。你喜欢的往往是某一秒钟刚好对上你的感觉，流派标签更像后来贴上去的。';
 const CAT_FILTER_NOTE = '这一段是猫猫滤镜（娱乐向），夸夸不参与计分；认真结论看分项得分和方法。';
 
 const QUIZ_PROMPTS = {
@@ -139,7 +139,7 @@ const FACET_REPORT = {
     next: '下次选一首主旋律和伴奏配合很紧的歌：先只听旋律，再只听伴奏，看看哪一边先让你心软。',
   },
   '对陌生声音的好奇': {
-    text: '你的耳朵是探险型。没听过的音色、奇怪的声音处理、突然冒出来的采样，都会让你想多听两秒。新声音对你是零食，不是雷区，喵。',
+    text: '你的耳朵是探险型。没听过的音色、奇怪的声音处理、突然冒出来的采样，都会让你想多听两秒。新声音对你是零食，听着就想再来一口，喵。',
     next: '找一首音色陌生的歌，先听 30 秒，记下你最想再听一遍的那个声音。',
   },
   '身体跟着节奏动': {
@@ -163,7 +163,7 @@ const FACET_REPORT = {
     next: '选一首层次多的歌，先只听主旋律，再只追其中一层声音（鼓、贝斯或合成器）。',
   },
   '对速度与能量的偏好': {
-    text: '你的耳朵像踩了油门。快节奏、高能量、鼓点密一点，才更容易让你醒过来；慢歌是夜宵，快歌才是正餐，喵。',
+    text: '你的耳朵像踩了油门。快节奏、高能量、鼓点密一点，更容易让你醒过来；慢歌是夜宵，快歌是正餐，喵。',
     next: '找两首内容相近但速度不同的歌，各听 30 秒，比较哪一首让你更想继续。',
   },
   '歌词与旋律的共鸣': {
@@ -175,7 +175,7 @@ const FACET_REPORT = {
     next: '选一首你和某个人分享过的歌，听完记下你们共同经历里的一个细节。',
   },
   '整体结构的完整与衔接': {
-    text: '你会在意一首歌从开头到结尾有没有好好呼吸：段落怎么接、情绪怎么落、最后那一下有没有收住。整首站稳了，你才更容易服气。',
+    text: '你会在意一首歌从开头到结尾有没有好好呼吸：段落怎么接、情绪怎么落、最后那一下有没有收住。整首站稳了，你更容易服气。',
     next: '选一首段落过渡清楚的歌，从头听到尾，留意哪个过渡让你最舒服。',
   },
   '弄清歌曲如何搭建': {
@@ -183,7 +183,7 @@ const FACET_REPORT = {
     next: '选一首结构清楚的歌，边听边数它进入了哪些声音，试着说出它的搭建顺序。',
   },
   '自评的节拍把握': {
-    text: '你觉得自己能跟着拍子走，身体也更愿意回应节奏。那种“踩上了”的瞬间会让你很爽；这是你的自评，猫猫只负责转述，不负责查岗。',
+    text: '你觉得自己能跟着拍子走。那种“踩上了”的瞬间会让你很爽；这是你的自评，猫猫只负责转述，不负责验收。',
     next: '选一首节拍稳定的歌，跟着打拍子 30 秒，看看自评和实际感觉对不对得上。',
   },
   '音乐唤起过去记忆': {
@@ -191,7 +191,7 @@ const FACET_REPORT = {
     next: '选一首很久没听的老歌；如果它把你带回某个时刻，记下那个画面；如果没有，留意你当时在哪里。',
   },
   '歌单与自我身份': {
-    text: '你的歌单像一张会发声的名片。你放进去的是歌，也是“我是谁、我属于哪里”的小纸条。别人怎么看不重要，你自己听得懂才重要。',
+    text: '你的歌单像一张会发声的名片。你放进去的是歌，也是“我是谁、我属于哪里”的小纸条。别人怎么看没那么要紧，你自己听得懂就很好。',
     next: '从歌单里挑三首最能代表你的歌，看看它们一起指向哪种身份或群体。',
   },
 };
@@ -223,7 +223,6 @@ const screens = { home: $('home'), quiz: $('quiz'), result: $('result') };
 
 function show(name, keepScroll) {
   for (const k in screens) screens[k].classList.toggle('active', k === name);
-  $('topMeta').textContent = name === 'result' ? '耳朵速写 · 15 / 15' : name === 'quiz' ? '耳朵速写 · ON AIR' : '歌单画像';
   if (!keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 $('start').onclick = () => {
@@ -238,23 +237,6 @@ document.querySelectorAll('a[href="#home"], .brand').forEach((link) => {
     e.preventDefault();
     if (screens.quiz.classList.contains('active') || screens.result.classList.contains('active')) show('home');
     else window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-});
-document.querySelectorAll('a[href="#aside"]').forEach((link) => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    const target = document.getElementById('aside');
-    if (!screens.home.classList.contains('active')) {
-      show('home', true);
-      setTimeout(() => {
-        const old = document.documentElement.style.scrollBehavior;
-        document.documentElement.style.scrollBehavior = 'auto';
-        target.scrollIntoView({ block: 'start' });
-        document.documentElement.style.scrollBehavior = old;
-      }, 60);
-    } else {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
   });
 });
 
@@ -340,8 +322,8 @@ function buildResult() {
   } else if (low) {
     title = '这次相对靠前：' + titleNames;
     lead = topItems.length === 1
-      ? '这次最高分项是 ' + maxItem + ' / 5；整体读数偏轻，像在悄悄说“都可以”。'
-      : '这些分项并列为相对最高，最高得分 ' + maxItem + ' / 5；整体读数偏轻。';
+      ? '这次最高分项是 ' + maxItem + ' / 5；这一轮没有哪个分项特别突出。'
+      : '这些分项并列为相对最高，最高得分 ' + maxItem + ' / 5；这一轮没有哪个分项特别突出。';
   } else if (topItems.length === 1) {
     title = '这一轮，耳朵最偏心：' + topLabels[0];
     lead = '「' + topLabels[0] + '」拿到 ' + maxItem + ' / 5，是这一轮的最高分。猫猫先把章盖在这里，喵。';
@@ -357,10 +339,10 @@ function buildResult() {
     report = '15 个分项打成平手，猫猫第一次看到这么整齐的耳朵。这个结果没有单独把哪一格推高；换个心情，再来一次。';
     next = REPORT_FLAT.next;
   } else if (low) {
-    report = '这次相对最高的是' + shown + '，最高得分 ' + maxItem + ' / 5。猫猫先把这张快照收好，别急着给耳朵盖章；整体读数偏轻，说明这一轮你选得比较“都可以”。';
+    report = '这次相对最高的是' + shown + '，最高得分 ' + maxItem + ' / 5。猫猫先把这张快照收好，别急着给耳朵盖章；这一轮没有哪个分项特别突出。';
     next = REPORT_LOW.next;
   } else if (topItems.length === 1) {
-    report = FACET_REPORT[topLabels[0]].text;
+    report = '这一轮，' + FACET_REPORT[topLabels[0]].text;
     next = FACET_REPORT[topLabels[0]].next;
   } else {
     report = '你的耳朵同时被' + shown + '拿捏。';
@@ -388,7 +370,7 @@ function buildResult() {
   }
   let speech;
   if (flat) speech = '十五个分项端得平平的，猫猫第一次不知道该往哪边偏心。';
-  else if (low) speech = '这次声音有点轻，猫猫凑得很近才听清。先把这张快照收好，喵。';
+  else if (low) speech = '这次没有哪一项特别冒头，猫猫把耳朵贴得很近。先把这张快照收好，喵。';
   else speech = '猫猫把耳机贴过来听完啦。这一轮，你的耳朵最吃这一套，喵。';
   return {
     s, display, order, itemRows, maxItem, topItems, topLabels, topAliases, topDims: topItems.map((x) => x.it.dim),

@@ -4,23 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF4DD">
-<meta name="description" content="喵听电台：歌单画像把真实的网易云歌单变成收藏结构和听感底色；耳朵速写是 2 分钟的 15 题短体验。歌单画像是主菜，耳朵速写是开胃。">
+<meta name="description" content="喵听电台：歌单画像读取你导出的网易云「我喜欢的音乐」，给出收藏结构和可选的听感底色；耳朵速写是 2 分钟的 15 题短体验。歌单画像是主菜，耳朵速写是开胃。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>你这样听音乐 · 喵听电台</title>
 <link rel="stylesheet" href="assets/cat.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#home">
-    <span class="brand-mark" aria-hidden="true">🐾</span>
+  <div class="topbar-inner">
+  <a class="brand" href="#home" aria-label="喵听电台首页">
+    <img class="brand-paw" src="assets/paw.svg" alt="" width="44" height="44">
     <span class="brand-name">喵听电台</span>
   </a>
-  <nav class="nav" aria-label="主导航">
-    <a class="nav-b" href="advanced.html">歌单画像</a>
-    <a class="nav-a" href="#aside">耳朵速写</a>
-    <a class="nav-quiet" href="METHODS.md">认真说</a>
-  </nav>
-  <span class="top-meta" id="topMeta">歌单画像</span>
+  </div>
 </header>
 
 <main class="shell">
@@ -29,13 +25,13 @@
       <div class="hero-copy">
         <div class="hero-kicker"><span class="live-dot" aria-hidden="true"></span> 歌单画像 · 今日主菜</div>
         <h1 class="site-title">你这样听<span class="hl">音乐</span></h1>
-        <h2 class="b-headline">你的歌单，<br><span class="hl-b">才是完整的画像</span>。</h2>
-        <p class="hero-sub">耳朵速写只有 15 个二选一、两分钟；歌单画像把真实的「我喜欢的音乐」拖进来，看收藏结构、听感底色，还有 74 题完整版。猫猫更想聊这一面，喵。</p>
+        <h2 class="b-headline">你的歌单，<br><span class="hl-b">可以读成一幅画像</span>。</h2>
+        <p class="hero-sub">唔，先别急着点，猫猫把两个入口说清楚。歌单画像是拿你从网易云导出的「我喜欢的音乐」做的本地画像：把生成的 JSON 文件拖进来，猫猫先替你把收藏结构翻出来——几首歌、几位艺人、前 5 位艺人覆盖了多少首歌；要是文件里带了声学特征，就再补一层「听感底色」，也就是明亮度、律动清晰度、电子质感、动态起伏这四项的中位数。耳朵速写更短：15 道题，每题在两种说法之间选一个档位（共五档），约两分钟，只画这一轮的选择。歌单画像和耳朵速写各做各的，先点哪个都行，只做一个也可以。</p>
         <div class="hero-actions">
           <a class="btn primary btn-big" href="advanced.html">打开歌单画像 · 读我的歌单 <span aria-hidden="true">→</span></a>
           <button type="button" class="btn outline" id="quickStart">耳朵速写 · 2 分钟</button>
         </div>
-        <p class="trust">歌单画像只在本地读你拖入的文件；猫猫不偷看，也不上传。</p>
+        <p class="trust">网页只在本地读你拖入的 JSON，猫猫不偷看，也不上传；导出时若用了 AI 助手，数据处理取决于你选的助手、账号和隐私设置。</p>
       </div>
       <div class="hero-art">
         <div class="b-preview" aria-label="歌单画像示例">
@@ -44,24 +40,24 @@
             <span class="bp-tag">示例</span>
           </div>
           <div class="bp-stats">
-            <div><b>5</b><span>首歌</span></div>
-            <div><b>5</b><span>位艺人</span></div>
-            <div><b>100%</b><span>前 5 覆盖</span></div>
+            <div><b>42</b><span>首歌</span></div>
+            <div><b>18</b><span>位艺人</span></div>
+            <div><b>69%</b><span>前 5 覆盖</span></div>
             <div><b>4</b><span>项听感</span></div>
           </div>
           <div class="bp-bars">
             <div class="bp-row">
               <span>律动清晰度</span><b>0.67</b>
-              <div class="bp-track"><i style="width:66%"></i></div>
+              <div class="bp-track"><i style="width:49%"></i></div>
             </div>
             <div class="bp-row">
-              <span>明亮度</span><b>2550</b>
-              <div class="bp-track"><i style="width:58%"></i></div>
+              <span>明亮度（Hz）</span><b>2544</b>
+              <div class="bp-track"><i style="width:53%"></i></div>
             </div>
           </div>
           <div class="bp-cat">
             <img src="assets/cat-host.svg" alt="">
-            <div class="speech bp-speech">耳朵速写只是开胃；歌单才是主菜，喵。</div>
+            <div class="speech bp-speech">先看歌单画像；耳朵速写随时都能玩，喵。</div>
           </div>
         </div>
       </div>
@@ -71,9 +67,9 @@
       <div class="b-promo-head">
         <div>
           <div class="eyebrow">PLAYLIST PORTRAIT / THE MAIN COURSE</div>
-          <h2>歌单画像读出的三层</h2>
+          <h2>歌单画像读出的两层，<br>外加一份延伸问卷</h2>
         </div>
-        <p>耳朵速写只有两分钟；歌单画像把真实歌单拆开看。收藏结构、听感底色、完整版问卷，分三层摆给你。</p>
+        <p>猫猫从歌单里读两层：收藏结构、可选的听感底色；这两层都来自你拖入的文件。另有一份 74 题完整版研究问卷，它单独打开、单独进行，不读取歌单，也不影响这两层。</p>
       </div>
       <div class="b-promo-grid">
         <article class="b-promo-card">
@@ -86,10 +82,10 @@
           <h3>听感底色</h3>
           <p>明亮度、律动清晰度、电子质感、动态起伏；可选，需先用本地工具预计算。</p>
         </article>
-        <article class="b-promo-card">
-          <span class="b-num">03</span>
-          <h3>74 题完整版</h3>
-          <p>想更细，再做完整版研究问卷；它是歌单画像的深水区，不是入场券。</p>
+        <article class="b-promo-card is-extension">
+          <span class="b-num">EXT</span>
+          <h3>74 题完整版（延伸）</h3>
+          <p>想再做一份研究问卷，可以打开 74 题完整版；它单独进行，不用先完成歌单画像。</p>
         </article>
       </div>
       <div class="b-promo-foot">
@@ -100,8 +96,8 @@
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>喵喵电台 · 歌单画像</span><span>收藏结构</span><span>听感底色</span><span>74 题完整版</span><span>本地读取</span><span>耳朵速写 · 2 分钟</span><span>15 个二选一</span><span>可能的结果：前奏党 / 单曲循环怪 / 歌词考古学家 / 副歌猎手 / 低音饲养员 / 现场蹦迪选手</span>
-        <span>喵喵电台 · 歌单画像</span><span>收藏结构</span><span>听感底色</span><span>74 题完整版</span><span>本地读取</span><span>耳朵速写 · 2 分钟</span><span>15 个二选一</span><span>可能的结果：前奏党 / 单曲循环怪 / 歌词考古学家 / 副歌猎手 / 低音饲养员 / 现场蹦迪选手</span>
+        <span>喵听电台 ON AIR</span><span>耳朵速写</span><span>部分可能的结果</span><span>配器嗑到了</span><span>新声音雷达</span><span>节拍体质</span><span>音乐创可贴</span><span>场景收藏家</span><span>歌单即我</span><span>喵听电台 ON AIR</span><span>耳朵速写</span><span>部分可能的结果</span><span>配器嗑到了</span><span>新声音雷达</span><span>节拍体质</span><span>音乐创可贴</span><span>场景收藏家</span><span>歌单即我</span><span>喵听电台 ON AIR</span><span>耳朵速写</span><span>部分可能的结果</span><span>配器嗑到了</span><span>新声音雷达</span><span>节拍体质</span><span>音乐创可贴</span><span>场景收藏家</span><span>歌单即我</span><span>喵听电台 ON AIR</span><span>耳朵速写</span><span>部分可能的结果</span><span>配器嗑到了</span><span>新声音雷达</span><span>节拍体质</span><span>音乐创可贴</span><span>场景收藏家</span><span>歌单即我</span>
+        <span>喵听电台 ON AIR</span><span>耳朵速写</span><span>部分可能的结果</span><span>配器嗑到了</span><span>新声音雷达</span><span>节拍体质</span><span>音乐创可贴</span><span>场景收藏家</span><span>歌单即我</span><span>喵听电台 ON AIR</span><span>耳朵速写</span><span>部分可能的结果</span><span>配器嗑到了</span><span>新声音雷达</span><span>节拍体质</span><span>音乐创可贴</span><span>场景收藏家</span><span>歌单即我</span><span>喵听电台 ON AIR</span><span>耳朵速写</span><span>部分可能的结果</span><span>配器嗑到了</span><span>新声音雷达</span><span>节拍体质</span><span>音乐创可贴</span><span>场景收藏家</span><span>歌单即我</span><span>喵听电台 ON AIR</span><span>耳朵速写</span><span>部分可能的结果</span><span>配器嗑到了</span><span>新声音雷达</span><span>节拍体质</span><span>音乐创可贴</span><span>场景收藏家</span><span>歌单即我</span>
       </div>
     </div>
 
@@ -109,7 +105,7 @@
       <div class="a-quick-copy">
         <div class="eyebrow">耳朵速写 · 2 分钟</div>
         <h2>先给耳朵画张速写。</h2>
-        <p>15 个二选一，5 条频道；没有标准答案，猫猫把这一轮念给你听。想玩就玩，两分钟，不抢歌单画像风头。</p>
+        <p>15 道题，每题五档；5 条频道，约两分钟。答完猫猫会给你一段这一轮的读法；它只描述这一轮，不构成诊断，也不影响歌单画像。</p>
         <details class="a-quick-details">
           <summary>耳朵速写在问的五个频道</summary>
           <ul class="a-channel-list">
@@ -123,24 +119,56 @@
       </div>
     </section>
 
-    <section class="serious-compact" id="research">
-      <span class="washi serious-washi" aria-hidden="true">猫猫也要说人话</span>
-      <details>
-        <summary>研究来源、正向双端与巴纳姆局限</summary>
-        <p>五条频道各自借了音乐心理学和邻近研究的线索。A/B 两端都写成体面话，会带来社会赞许与巴纳姆效应；这些限制都写进方法页，猫猫不拿“准得可怕”当卖点。</p>
-        <ul class="source-list">
-          <li><b>形式美感</b><span>理论启发：Huron 2006 · 邻近领域：Reber et al. 2004</span></li>
-          <li><b>探索与理解</b><span>理论启发：Huron 2006 · 邻近领域：Kang et al. 2009；Litman 2005</span></li>
-          <li><b>节奏与动作</b><span>理论启发：Large &amp; Snyder 2009；Patel &amp; Iversen 2014；Grahn &amp; Brett 2007；Witek et al. 2014</span></li>
-          <li><b>情感与记忆</b><span>理论启发：Juslin &amp; Västfjäll 2008；Barrett et al. 2010；Janata 2009；Saarikallio &amp; Erkkilä 2007</span></li>
-          <li><b>情境与身份</b><span>理论启发：North &amp; Hargreaves 1999；Tekman &amp; Hortaçsu 2002</span></li>
-        </ul>
-        <div class="serious-links">
+    <section class="research" id="research">
+      <span class="washi research-washi" aria-hidden="true">猫猫也要说人话</span>
+      <div class="research-head">
+        <div>
+          <div class="eyebrow">THE SERIOUS BIT / SOURCES</div>
+          <h2>这台猫猫机，<br>下面是有地基的。</h2>
+        </div>
+        <p>猫猫负责好玩，下面这些负责别让好玩变成瞎编。五个频道各自借了音乐心理学与邻近研究的线索；逐题来源与“无直接对应”的条目写在<a href="METHODS.md">方法页</a>里。歌单画像的参考样本、隐私与 AI 数据边界，写在<a href="advanced.html#b-method">歌单画像页的读数说明</a>里。</p>
+      </div>
+      <div class="research-table-wrap">
+        <table class="research-table">
+          <caption class="visually-hidden">五个频道的理论启发与邻近领域</caption>
+          <thead>
+            <tr><th scope="col">频道</th><th scope="col">来源分工</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="research-index">01</span><span class="research-channel">形式美感</span></th>
+              <td><span class="source-tag">理论启发</span>Huron (2006)<br><span class="source-tag">邻近领域</span>Reber, Schwarz &amp; Winkielman (2004)</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="research-index">02</span><span class="research-channel">探索与理解</span></th>
+              <td><span class="source-tag">理论启发</span>Huron (2006)<br><span class="source-tag">邻近领域</span>Kang et al. (2009)、Litman (2005)</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="research-index">03</span><span class="research-channel">节奏与动作</span></th>
+              <td><span class="source-tag">理论启发</span>Witek et al. (2014)；Large &amp; Snyder (2009)、Grahn &amp; Brett (2007)、Patel &amp; Iversen (2014)<br><span class="source-tag">邻近领域</span>—</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="research-index">04</span><span class="research-channel">情感与记忆</span></th>
+              <td><span class="source-tag">理论启发</span>Juslin &amp; Västfjäll (2008)、Barrett et al. (2010)、Janata (2009)；Saarikallio &amp; Erkkilä (2007)<br><span class="source-tag">邻近领域</span>—</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="research-index">05</span><span class="research-channel">情境与身份</span></th>
+              <td><span class="source-tag">理论启发</span>North &amp; Hargreaves (1999)、Tekman &amp; Hortaçsu (2002)<br><span class="source-tag">邻近领域</span>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="research-foot">
+        <div class="research-caveat">
+          <b>边界</b>
+          <p>耳朵速写描述这一次选择，不构成体检或诊断。每个分项 1 题；1 分（图上 1 格）的差异可能是随机波动。选项两端都写成体面话，会提高社会赞许、降低区分度；结果用于自我观察。</p>
+        </div>
+        <div class="research-links">
           <a href="METHODS.md">方法与边界 →</a>
           <a href="REFERENCES.md">完整参考文献 →</a>
           <a href="advanced.html">歌单画像 →</a>
         </div>
-      </details>
+      </div>
     </section>
 
     <footer class="site-footer">
@@ -167,7 +195,7 @@
       <div class="options" id="options"></div>
       <div class="quiz-foot">
         <button class="prev" id="prev">← 退回上一格</button>
-        <span class="quiz-hint">两边都是好答案，选更像你的就行；键盘 1–5 也能选。</span>
+        <span class="quiz-hint">两种说法都是好答案，选更像你的就行；键盘 1–5 也能选。</span>
       </div>
     </div>
   </section>
@@ -180,7 +208,7 @@
         <h1 id="resTitle"></h1>
         <p class="result-alias" id="resAlias"></p>
         <p class="lead" id="resLead"></p>
-        <p class="result-caveat" id="resultCaveat">每个分项只有 1 题；1 格差异可能只是猫毛级噪声。它记的是这一轮的你，不是永久设定。</p>
+        <p class="result-caveat" id="resultCaveat">每个分项 1 题；1 分（图上 1 格）的差异可能是随机波动。这份报告只记录这一轮的选择，不预测以后。</p>
       </div>
       <div class="result-cat">
         <img class="mascot" src="assets/cat-host.svg" alt="猫猫解说员">
@@ -214,8 +242,8 @@
         <div class="radar-side">
           <div class="cat-filter">
             <div class="filter-label">猫猫滤镜 · 娱乐向</div>
-            <p id="catFilterText">你看起来随和，耳朵却有一套自己的小秩序：该细腻的时候很细腻，该上头的时候绝不含糊。你可以在热闹里跟着拍手，也可以在深夜里为一个小细节循环很久。你喜欢的往往是某一秒钟刚好对上你的感觉，流派标签只是后来才贴上去的。</p>
-            <div class="filter-note">这一段是猫猫滤镜，图个乐；分项得分和后面的方法才是本体。</div>
+            <p id="catFilterText">你看起来随和，耳朵里也有一套自己的小秩序：该细腻的时候很细腻，该上头的时候绝不含糊。你可以在热闹里跟着拍手，也可以在深夜里为一个小细节循环很久。你喜欢的往往是某一秒钟刚好对上你的感觉，流派标签更像后来贴上去的。</p>
+            <div class="filter-note">这一段是猫猫滤镜（娱乐向），不参与计分；分项得分和后面的方法负责站得住。</div>
           </div>
         </div>
       </div>
@@ -226,8 +254,8 @@
       <div class="upgrade result-bside">
         <div class="upgrade-copy">
           <div class="eyebrow">歌单画像 · 主菜</div>
-          <h2>这张报告只看了 15 个选择。真实歌单还藏着更多。</h2>
-          <p>打开歌单画像，看看你的收藏结构、听感底色，还有 74 题的完整版问卷。</p>
+          <h2>这份报告只来自 15 道题；歌单画像读的是你的真实歌单。</h2>
+          <p>打开歌单画像，查看收藏结构和可选的听感底色；想另做研究问卷，可从页内进入。</p>
         </div>
         <a class="upgrade-btn" href="advanced.html">打开歌单画像</a>
       </div>
@@ -236,7 +264,7 @@
         <div class="definition" id="definition"></div>
       </details>
       <div class="result-reminder">
-        <b>猫猫把话说清楚：</b>这张报告是这次选择的快照，不是心理诊断，也不是你的永久设定。想认真看依据，去 <a href="METHODS.md">方法与边界</a>。
+        <b>猫猫把话说清楚：</b>这份报告只记录这一次选择，不构成心理诊断，也不预测以后。想认真看依据，去 <a href="METHODS.md">方法与边界</a>。
       </div>
     </div>
 
