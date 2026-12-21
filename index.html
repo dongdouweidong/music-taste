@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF4DD">
-<meta name="description" content="喵听电台：15 个二选一，2 分钟，猫猫把你的耳朵小癖好一条条扒出来。深挖有研究托底，浅玩有猫猫陪聊。">
+<meta name="description" content="喵听电台：B 面把真实的网易云歌单变成收藏结构和听感底色，A 面是 2 分钟的 15 题快闪。B 面主菜，A 面开胃。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>你这样听音乐 · 喵听电台</title>
 <link rel="stylesheet" href="assets/cat.css">
@@ -16,132 +16,123 @@
     <span class="brand-name">喵听电台</span>
   </a>
   <nav class="nav" aria-label="主导航">
-    <a href="#home">开听</a>
-    <a class="nav-b" href="advanced.html">B 面 · 进阶版</a>
+    <a class="nav-b" href="advanced.html">B 面 · 主菜</a>
+    <a class="nav-a" href="#aside">A 面 · 2 分钟</a>
     <a class="nav-quiet" href="METHODS.md">认真说</a>
   </nav>
-  <span class="top-meta" id="topMeta">15 CHOICES · 02 MIN</span>
+  <span class="top-meta" id="topMeta">B 面 · 主菜</span>
 </header>
 
 <main class="shell">
   <section id="home" class="screen active">
     <div class="hero">
       <div class="hero-copy">
-        <div class="hero-kicker"><span class="live-dot" aria-hidden="true"></span> 猫猫电台 · 今日营业中</div>
-        <h1>你这样听<span class="hl">音乐</span></h1>
-        <p class="hero-sub">猫猫把耳朵借给你两分钟：用 15 个二选一，把你听歌时那些藏不住的小癖好一条条扒出来。没有标准答案，只有“这也太我了吧”的瞬间。</p>
-        <div class="hero-stats" aria-label="报告规模">
-          <span><b>15</b> 个二选一</span>
-          <span><b>5</b> 条频道</span>
-          <span><b>2</b> 分钟</span>
-          <span><b>0</b> 个标准答案</span>
-        </div>
+        <div class="hero-kicker"><span class="live-dot" aria-hidden="true"></span> B 面 · 今日主菜</div>
+        <h1 class="site-title">你这样听<span class="hl">音乐</span></h1>
+        <h2 class="b-headline">你的歌单，<br><span class="hl-b">才是 B 面的主菜</span>。</h2>
+        <p class="hero-sub">A 面用 15 个二选一给耳朵拍张快照；B 面把真实的「我喜欢的音乐」拖进来，看收藏结构、听感底色，还有 74 题完整版。猫猫更想聊这一面，喵。</p>
         <div class="hero-actions">
-          <button class="btn primary" id="start">开始听自己 <span aria-hidden="true">→</span></button>
-          <a class="btn outline" href="advanced.html">翻开 B 面 · 进阶版</a>
+          <a class="btn primary btn-big" href="advanced.html">翻开 B 面 · 读我的歌单 <span aria-hidden="true">→</span></a>
+          <button type="button" class="btn outline" id="quickStart">先玩 A 面 · 2 分钟快闪</button>
         </div>
-        <p class="trust">答案只留在这台设备里；猫猫不偷看，也不叼走你的歌单。</p>
+        <p class="trust">B 面只在本地读你拖入的文件；猫猫不偷看，也不上传。</p>
       </div>
       <div class="hero-art">
-        <div class="hero-ring" aria-hidden="true"></div>
-        <figure class="mascot-frame">
-          <img class="mascot" src="assets/cat-host.svg" alt="戴着耳机、抱着唱片的猫娘解说员">
-          <figcaption class="speech">把耳朵借我两分钟，喵。</figcaption>
-        </figure>
-        <span class="sticker sticker-onair" aria-hidden="true">ON AIR</span>
-        <span class="sticker sticker-paw" aria-hidden="true">喵？</span>
-        <span class="sticker sticker-note" aria-hidden="true">♪</span>
+        <div class="b-preview" aria-label="B 面歌单画像示例">
+          <div class="bp-head">
+            <span class="bp-kicker">B 面 · 歌单画像</span>
+            <span class="bp-tag">示例</span>
+          </div>
+          <div class="bp-stats">
+            <div><b>5</b><span>首歌</span></div>
+            <div><b>5</b><span>位艺人</span></div>
+            <div><b>100%</b><span>前 5 覆盖</span></div>
+            <div><b>4</b><span>项听感</span></div>
+          </div>
+          <div class="bp-bars">
+            <div class="bp-row">
+              <span>律动清晰度</span><b>0.67</b>
+              <div class="bp-track"><i style="width:66%"></i></div>
+            </div>
+            <div class="bp-row">
+              <span>明亮度</span><b>2550</b>
+              <div class="bp-track"><i style="width:58%"></i></div>
+            </div>
+          </div>
+          <div class="bp-cat">
+            <img src="assets/cat-host.svg" alt="">
+            <div class="speech bp-speech">A 面只是快闪；歌单才是主菜，喵。</div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>喵喵电台 ON AIR</span><span>15 个二选一</span><span>5 条频道</span><span>15 个耳朵小癖好</span><span>没有标准答案</span><span>猫猫不笑你</span><span>可能的结果：前奏党 / 单曲循环怪 / 歌词考古学家 / 副歌猎手 / 低音饲养员 / 现场蹦迪选手</span>
-        <span>喵喵电台 ON AIR</span><span>15 个二选一</span><span>5 条频道</span><span>15 个耳朵小癖好</span><span>没有标准答案</span><span>猫猫不笑你</span><span>可能的结果：前奏党 / 单曲循环怪 / 歌词考古学家 / 副歌猎手 / 低音饲养员 / 现场蹦迪选手</span>
-      </div>
-    </div>
-
-    <section class="channel-preview-section">
-      <div class="section-head">
+    <section class="b-promo" id="bside">
+      <div class="b-promo-head">
         <div>
-          <div class="eyebrow">FIVE LITTLE WORLDS</div>
-          <h2>五条频道，五个耳朵小宇宙</h2>
+          <div class="eyebrow">SIDE B / THE MAIN COURSE</div>
+          <h2>B 面能读到什么</h2>
         </div>
-        <p class="section-note">别被“频道”两个字吓到。猫猫只是把“你怎么听歌”拆成五个更好玩的小问题。</p>
+        <p>A 面给耳朵拍张快照；B 面把真实歌单拆开看。收藏结构、听感底色、完整版问卷，分三层摆给你。</p>
       </div>
-      <div class="channel-preview">
-        <article class="channel-preview-card tone-a">
-          <span class="cp-emoji" aria-hidden="true">🎼</span>
-          <div class="cp-name">形式美感 <small>FORM</small></div>
-          <p>旋律和伴奏有没有对上，段落有没有呼吸。</p>
-          <span class="cp-tag">耳朵的细节控</span>
+      <div class="b-promo-grid">
+        <article class="b-promo-card">
+          <span class="b-num">01</span>
+          <h3>收藏结构</h3>
+          <p>歌曲数、艺人数、前 5 位艺人覆盖，先看你的歌单骨架。</p>
         </article>
-        <article class="channel-preview-card tone-b">
-          <span class="cp-emoji" aria-hidden="true">🔭</span>
-          <div class="cp-name">探索与理解 <small>EXPLORATION</small></div>
-          <p>新声音、声音层次，还有拆开一首歌的快乐。</p>
-          <span class="cp-tag">新声音雷达</span>
+        <article class="b-promo-card">
+          <span class="b-num">02</span>
+          <h3>听感底色</h3>
+          <p>明亮度、律动清晰度、电子质感、动态起伏；可选，需先用本地工具预计算。</p>
         </article>
-        <article class="channel-preview-card tone-c">
-          <span class="cp-emoji" aria-hidden="true">🥁</span>
-          <div class="cp-name">节奏与动作 <small>RHYTHM</small></div>
-          <p>身体先动、速度能量，以及你觉得自己能不能踩上拍。</p>
-          <span class="cp-tag">身体先营业</span>
+        <article class="b-promo-card">
+          <span class="b-num">03</span>
+          <h3>74 题完整版</h3>
+          <p>想更细，再做完整版研究问卷；它是 B 面的深水区，不是入场券。</p>
         </article>
-        <article class="channel-preview-card tone-d">
-          <span class="cp-emoji" aria-hidden="true">🌙</span>
-          <div class="cp-name">情感与记忆 <small>EMOTION &amp; MEMORY</small></div>
-          <p>音乐怎么安抚你、怎么和歌词撞上、怎么把你带回过去。</p>
-          <span class="cp-tag">音乐创可贴</span>
-        </article>
-        <article class="channel-preview-card tone-e">
-          <span class="cp-emoji" aria-hidden="true">🎫</span>
-          <div class="cp-name">情境与身份 <small>CONTEXT &amp; IDENTITY</small></div>
-          <p>场景、共同经历，和你那张会发声的“自我介绍”。</p>
-          <span class="cp-tag">歌单即我</span>
-        </article>
+      </div>
+      <div class="b-promo-foot">
+        <a class="btn light" href="advanced.html">去 B 面读我的歌单 <span aria-hidden="true">→</span></a>
+        <span>本地读取，不上传；AI 助手环境请看 B 面说明。</span>
       </div>
     </section>
 
-    <section class="bside" id="bside">
-      <div class="bside-copy">
-        <span class="bside-sticker">B 面</span>
-        <div class="eyebrow">SIDE B · 进阶版</div>
-        <h2>15 题不够玩，就把真实歌单拖进来。</h2>
-        <p>进阶版会看你的收藏结构、听感底色和完整版问卷。猫猫看不懂的部分，就让你自己的歌单来说话。</p>
-        <a class="btn light" href="advanced.html">去 B 面玩真的 <span aria-hidden="true">→</span></a>
+    <section class="a-quick" id="aside">
+      <div class="a-quick-copy">
+        <div class="eyebrow">A 面 · 2 分钟快闪</div>
+        <h2>先给耳朵拍张快照。</h2>
+        <p>15 个二选一，5 条频道；没有标准答案，猫猫把这一轮念给你听。想玩就玩，两分钟，不抢 B 面风头。</p>
+        <details class="a-quick-details">
+          <summary>A 面在问的五个频道</summary>
+          <ul class="a-channel-list">
+            <li>形式美感</li><li>探索与理解</li><li>节奏与动作</li><li>情感与记忆</li><li>情境与身份</li>
+          </ul>
+        </details>
       </div>
-      <div class="bside-ticket" aria-hidden="true">
-        <span class="ticket-top">ADMIT ONE</span>
-        <b>B</b>
-        <span class="ticket-bottom">进阶版 · 真实歌单</span>
+      <div class="a-quick-action">
+        <button class="btn outline" id="start">开始听自己 <span aria-hidden="true">→</span></button>
+        <span>约 2 分钟 · 本地作答</span>
       </div>
     </section>
 
-    <section class="serious" id="research">
-      <span class="washi" aria-hidden="true">猫猫也要说人话</span>
-      <div class="serious-head">
-        <div>
-          <div class="eyebrow">THE SERIOUS BIT</div>
-          <h2>这台猫猫机，下面是有地基的。</h2>
-        </div>
-        <p>猫猫负责好玩，下面这些负责别让好玩变成瞎编。五个频道各自借了几组音乐心理学和邻近研究的线索，逐题来源写在方法页里。</p>
-      </div>
-      <ul class="source-list">
-        <li><b>形式美感</b><span>理论启发：Huron 2006 · 邻近领域：Reber et al. 2004</span></li>
-        <li><b>探索与理解</b><span>理论启发：Huron 2006 · 邻近领域：Kang et al. 2009；Litman 2005</span></li>
-        <li><b>节奏与动作</b><span>理论启发：Large &amp; Snyder 2009；Patel &amp; Iversen 2014；Grahn &amp; Brett 2007；Witek et al. 2014</span></li>
-        <li><b>情感与记忆</b><span>理论启发：Juslin &amp; Västfjäll 2008；Barrett et al. 2010；Janata 2009；Saarikallio &amp; Erkkilä 2007</span></li>
-        <li><b>情境与身份</b><span>理论启发：North &amp; Hargreaves 1999；Tekman &amp; Hortaçsu 2002</span></li>
-      </ul>
-      <div class="serious-foot">
-        <p>这是一张“这次选择”的自拍，不是体检报告。每个分项只有 1 题；1 格差异可能只是猫毛级噪声。猫猫的翻译负责好听，分项和表格负责站得住。</p>
+    <section class="serious-compact" id="research">
+      <details>
+        <summary>猫猫也要说人话：5 条频道的研究来源、正向双端与巴纳姆局限</summary>
+        <p>五条频道各自借了音乐心理学和邻近研究的线索。A/B 两端都写成体面话，会带来社会赞许与巴纳姆效应；这些限制都写进方法页，猫猫不拿“准得可怕”当卖点。</p>
+        <ul class="source-list">
+          <li><b>形式美感</b><span>理论启发：Huron 2006 · 邻近领域：Reber et al. 2004</span></li>
+          <li><b>探索与理解</b><span>理论启发：Huron 2006 · 邻近领域：Kang et al. 2009；Litman 2005</span></li>
+          <li><b>节奏与动作</b><span>理论启发：Large &amp; Snyder 2009；Patel &amp; Iversen 2014；Grahn &amp; Brett 2007；Witek et al. 2014</span></li>
+          <li><b>情感与记忆</b><span>理论启发：Juslin &amp; Västfjäll 2008；Barrett et al. 2010；Janata 2009；Saarikallio &amp; Erkkilä 2007</span></li>
+          <li><b>情境与身份</b><span>理论启发：North &amp; Hargreaves 1999；Tekman &amp; Hortaçsu 2002</span></li>
+        </ul>
         <div class="serious-links">
           <a href="METHODS.md">方法与边界 →</a>
           <a href="REFERENCES.md">完整参考文献 →</a>
-          <a href="advanced.html">B 面进阶版 →</a>
+          <a href="advanced.html">B 面主菜 →</a>
         </div>
-      </div>
+      </details>
     </section>
 
     <footer class="site-footer">
@@ -226,7 +217,7 @@
     <div class="result-extra">
       <div class="upgrade result-bside">
         <div class="upgrade-copy">
-          <div class="eyebrow">SIDE B · 进阶版</div>
+          <div class="eyebrow">SIDE B · 主菜</div>
           <h2>这张报告只看了 15 个选择。真实歌单还藏着更多。</h2>
           <p>翻到 B 面，看看你的收藏结构、听感底色，还有 74 题的完整版问卷。</p>
         </div>

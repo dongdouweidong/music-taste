@@ -1,16 +1,16 @@
-# 你这样听音乐 · 聆听报告站
+# 你这样听音乐 · 喵听电台
 
 **线上地址：<https://dongdouweidong.github.io/music-taste/>**  
 仓库：<https://github.com/dongdouweidong/music-taste>
 
-一个纯静态、无追踪的聆听报告网站。主报告是 SIDE A；真实歌单与完整版问卷构成 SIDE B 和研究附件。听后评分实验保留为本地研究附件，不随公开站发布。
+一个纯静态、无追踪的音乐聆听网站。主站以 B 面（真实歌单画像）为主菜；A 面是 2 分钟的 15 题快闪。听后评分实验保留为本地研究附件，不随公开站发布。
 
 ## 页面
 
 | 页面 | 说明 |
 |---|---|
-| `index.html` | **SIDE A 主报告**：标题「你这样听音乐」；猫猫电台主持，15 个正向 A/B 双端选择、5 个维度 × 3 个分项；首页就有 SIDE B / 进阶版入口；结果页以最高分项为 H1，附状态标记、报告正文、分项解释、下一次听什么、五频道雷达、五张频道卡片、猫猫滤镜分享卡和认真版折叠说明。 |
-| `advanced.html` | **SIDE B 进阶版**：导出网易云歌单，生成收藏结构与可选「听感底色」；AI 助手读取 `AGENT.md`，也可以手动运行工具；页面提供示例预览与本地文件读取。 |
+| `index.html` | **B 面主菜首页 + A 面快闪**：首屏主推真实歌单画像（B 面），A 面以一张紧凑卡片作为「2 分钟快闪」入口；标题「你这样听音乐」；15 个正向 A/B 双端选择、5 个维度 × 3 个分项；结果页以最高分项为 H1，附状态标记、报告正文、分项解释、下一次听什么、五频道雷达、五张频道卡片、猫猫滤镜分享卡。 |
+| `advanced.html` | **B 面主菜**：导出网易云歌单，生成收藏结构与可选「听感底色」；AI 助手读取 `AGENT.md`，也可以手动运行工具；猫猫电台视觉，示例预览、三步流程、本地文件读取。 |
 | `survey.html` | 完整版研究问卷（74 道题，约 10 分钟）；保留虚拟歌手/角色专项模块。 |
 | `listen.html` | 听后评分实验（本地研究附件，不随公开站发布）；24 段约 25 秒 + 8 组二选一；隐藏歌名与歌手，熟悉度单独评分。 |
 | `METHODS.md` | 方法、计分、来源分工、SIDE B 数据流程与边界。 |
@@ -18,11 +18,31 @@
 | `AGENT.md` | 给 AI 助手看的歌单导出与画像生成指令。 |
 | `tools/export_liked_songs.py` | 从本地网易云 `webdb.dat` 导出「我喜欢的音乐」。 |
 | `tools/audio_features.py` | 可选的本地音频特征计算（numpy + ffmpeg）。 |
-| `assets/cat.css` | SIDE A 猫猫电台的新样式与动效。 |
+| `assets/cat.css` | 首页与 A 面的猫猫电台样式与动效。 |
 | `assets/cat.js` | SIDE A 的 15 题、计分、报告、雷达与猫猫卡生成。 |
 | `assets/cat-host.svg` | 猫猫电台主持人（戴耳机的猫娘）插画。 |
-| `assets/report.css` | SIDE B 的样式与动效。 |
+| `assets/bside.css` | B 面（`advanced.html`）的猫猫电台样式与层级。 |
+| `assets/report.css` | 早期 B 面 / 其他研究附件的样式备份。 |
 | `README.md` | 本文件。 |
+
+## 页面层级与人因原则
+
+- **一个屏幕一个主行动。** 首页首屏的主按钮是 B 面「读我的歌单」；A 面的「开始听自己」降为描边次按钮。B 面页面首屏主按钮是「开始读我的歌单」，示例按钮次之。
+- **面积跟重要性走。** B 面占据首屏主标题、主视觉和下方深色主菜区；A 面收成一张紧凑的快闪卡，频道列表默认折叠。首页不再放满 5 张 A 面频道大卡和跑马灯。
+- **用大小、位置和对比建立视线顺序。** 结果按「B 面主标题 → B 面证据卡 → A 面快闪卡 → 方法折叠」排列；B 面主标题是全页最大文字，A 面标题降级。
+- **渐进披露。** 研究来源、频道清单、读数说明都放在 `<details>` 里；需要时再展开。B 面把流程拆成三步，每步只给一个当前动作。
+- **减少噪声。** 移除首页跑马灯和 A 面频道卡，保留一个主 CTA、一个次 CTA、一个主视觉；B 面主菜区和 A 面快闪卡使用不同的底色和体量。
+- **可点击目标。** 主 CTA 在桌面和手机上都保持大块、整行或足够大的点击区域；B 面关键按钮在移动端占满整行。
+
+这些取舍参考了注意力与决策架构（一个主行动、Hick 定律、渐进披露、Fitts 定律）以及视觉层级/内容密度原则：[Attention & Decision Architecture](https://raw.githubusercontent.com/Fh-Ndiritu/design-psychology-skill/refs/heads/main/references/02-attention-and-decisions.md)、[Microsoft Power Platform visual design](https://learn.microsoft.com/lb-lu/power-platform/well-architected/experience-optimization/visual-design)。
+
+## Awwwards 案例迁移
+
+参考的是 [Awwwards](https://www.awwwards.com/) 的音乐与数据叙事案例，迁移原则，不照搬外观：
+
+- [Daydream Player](https://www.awwwards.com/sites/daydream-player)：早期 2000 年代随身听式音乐播放器的怀旧触感，整体 7.25；设计 7.26，可用性 7.11。这里迁移“一个可触摸的物件母题”，落到猫猫票根、贴纸和卡片上，不追加大面积怀旧滤镜。
+- [Spotify Wrapped Party](https://www.awwwards.com/sites/spotify-wrapped-party)：把年度聆听数据变成多人游戏、排行榜和奖项，整体 7.31；设计 7.56，可用性 6.92。这里迁移“数据可以像游戏一样被读”，落到 B 面示例画像、统计大数字和会生长的读数条；但没有为了好玩牺牲路径。
+- 两个案例都由评委给出“设计和动画强、可用性相对弱”的结构，这正好说明为什么本站在 B 面坚持三步流程、一个主行动和移动端整行按钮。Awwwards 的“表现力”只用在层级、材质和反馈上，不用来藏入口或增加选择。
 
 ## SIDE A 的结构
 

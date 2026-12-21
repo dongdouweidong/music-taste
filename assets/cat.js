@@ -221,21 +221,40 @@ let answers = new Array(ITEMS.length).fill(null), cur = 0;
 const $ = (id) => document.getElementById(id);
 const screens = { home: $('home'), quiz: $('quiz'), result: $('result') };
 
-function show(name) {
+function show(name, keepScroll) {
   for (const k in screens) screens[k].classList.toggle('active', k === name);
-  $('topMeta').textContent = name === 'result' ? '15 / 15' : name === 'quiz' ? 'ON AIR' : '15 CHOICES · 02 MIN';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  $('topMeta').textContent = name === 'result' ? 'A 面 · 15 / 15' : name === 'quiz' ? 'A 面 · ON AIR' : 'B 面 · 主菜';
+  if (!keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 $('start').onclick = () => {
   answers = new Array(ITEMS.length).fill(null); cur = 0;
   show('quiz'); render();
 };
+const quickStart = $('quickStart');
+if (quickStart) quickStart.onclick = () => $('start').click();
 $('prev').onclick = () => { if (cur > 0) { cur--; render(); } };
 document.querySelectorAll('a[href="#home"], .brand').forEach((link) => {
   link.addEventListener('click', (e) => {
     e.preventDefault();
     if (screens.quiz.classList.contains('active') || screens.result.classList.contains('active')) show('home');
     else window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+document.querySelectorAll('a[href="#aside"]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.getElementById('aside');
+    if (!screens.home.classList.contains('active')) {
+      show('home', true);
+      setTimeout(() => {
+        const old = document.documentElement.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior = 'auto';
+        target.scrollIntoView({ block: 'start' });
+        document.documentElement.style.scrollBehavior = old;
+      }, 60);
+    } else {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
 });
 

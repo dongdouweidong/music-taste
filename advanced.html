@@ -3,64 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F5F0E4">
-<meta name="description" content="导出你的网易云歌单，看到收藏结构；用本地工具预计算后，再补一层听感底色。把 B 面读数和 SIDE A 的聆听报告手动对照。">
+<meta name="theme-color" content="#FFF4DD">
+<meta name="description" content="B 面是主菜：把真实的网易云歌单拖进来，读收藏结构、听感底色，还有 74 题完整版问卷。网页只在本机读取文件。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>SIDE B · 你的歌单有自己的画像</title>
-<link rel="stylesheet" href="assets/report.css">
+<title>B 面 · 你的歌单有自己的画像 · 喵听电台</title>
+<link rel="stylesheet" href="assets/cat.css">
+<link rel="stylesheet" href="assets/bside.css">
 </head>
-<body>
-<div class="shell">
-  <div class="topline">
-    <a href="index.html">← 返回</a>
-    <span class="topline-right">SIDE B · 进阶版</span>
-  </div>
-
-  <header class="b-hero">
-    <div>
-      <div class="eyebrow">SIDE B / PROFILE</div>
-      <h1>你的歌单有自己的画像</h1>
-      <p>导出你的网易云歌单，看到收藏的结构；用本地工具预计算后，再加一层听感底色：更明亮还是更偏暗、律动清晰度如何、电子质感与动态起伏。把这里的读数和 SIDE A 的聆听报告手动对照，可能会看到自己的选择与收藏之间的呼应。</p>
-    </div>
-    <div class="b-mark" aria-hidden="true">B</div>
-  </header>
-
-  <section class="b-section">
-    <h2>B 面新增的两类读数</h2>
-    <div class="b-benefits">
-      <div class="b-benefit"><b>收藏结构</b><span>歌曲数、艺人数、最常出现的艺人、前 5 位艺人覆盖。</span></div>
-      <div class="b-benefit"><b>听感底色（可选）</b><span>需要先用本地工具预计算文件里的声学特征；显示明亮度、律动清晰度、电子质感、动态起伏的中位数，并相对于一个参考样本标明偏低 / 中等 / 偏高。参考样本是作者个人 390 首收藏（353 位艺人），不是人群常模。</span></div>
-    </div>
-    <p>把这里的读数与 SIDE A 的聆听报告手动对照，可能会看到你的选择与收藏之间哪些地方互相呼应；页面不会自动合并两份报告。</p>
-  </section>
-
-  <section class="b-section">
-    <h2>把歌单导出并交给你的 AI 助手</h2>
-    <p>用能运行本地命令的 AI 助手读取这份指令文件（例如 DeepSeek Harness、Claude Code）。它会在你的电脑上导出「我喜欢的音乐」，生成一个文件；把文件拖到下方，报告会多出收藏结构，文件里带声学特征时还会多出听感底色。</p>
-    <p class="fine">不使用 AI 也可以：按 AGENT.md 里的命令在本机手动运行工具。</p>
-    <div class="b-actions">
-      <button class="btn" id="copyPrompt">复制给 AI 的指令</button>
-      <a class="b-link" href="AGENT.md" target="_blank" rel="noopener">查看指令文件 AGENT.md</a>
-    </div>
-    <div class="b-drop" id="drop" tabindex="0" role="button" aria-label="选择文件">
-      <div class="b-drop-title">把生成的文件拖到这里</div>
-      <div class="b-drop-sub">或点击选择 my_music_profile.json。网页只在本地读取。</div>
-    </div>
-    <input type="file" id="file" accept=".json,application/json" hidden>
-    <div id="out"></div>
-    <p class="fine">网页只在本机读取你拖入的文件，不会上传；AI 助手在网页之外运行时，可能读取或发送歌单数据到它的运行环境，请确认你信任该助手及其隐私设置。没有文件时，用 <a href="#" id="demo">示例预览</a>。</p>
-  </section>
-
-  <h2>B 面还有完整版问卷</h2>
-  <nav class="b-next">
-    <a class="next-item" href="survey.html">
-      <span><b>完整版问卷</b><span>74 道题，约 10 分钟，覆盖更细的聆听方式与日常性格。</span></span>
-      <span class="arrow">→</span>
-    </a>
+<body class="bside-page">
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true">🐾</span>
+    <span class="brand-name">喵听电台</span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a class="nav-b" href="advanced.html" aria-current="page">B 面 · 主菜</a>
+    <a class="nav-a" href="index.html#aside">A 面 · 2 分钟</a>
+    <a class="nav-quiet" href="METHODS.md">认真说</a>
   </nav>
+  <span class="top-meta">B 面 · 主菜</span>
+</header>
 
-  <p class="fine b-fine">网页不会上传你拖入的文件；AI 助手可能把数据发送到它的运行环境，取决于你选的助手。报告用于自我观察，不构成心理诊断。</p>
-</div>
+<main class="shell bpage">
+  <section class="bhero">
+    <div class="bhero-copy">
+      <div class="hero-kicker"><span class="live-dot" aria-hidden="true"></span> SIDE B · 歌单画像</div>
+      <h1>你的歌单，<span class="hl">有自己的画像</span>。</h1>
+      <p class="bhero-sub">A 面用 15 个二选一给耳朵拍张快照；B 面把真实的「我喜欢的音乐」拖进来，看收藏结构、听感底色，还有 74 题完整版。A 面是开胃，B 面才是主菜，喵。</p>
+      <div class="bhero-actions">
+        <a class="btn primary btn-big" href="#b-flow">开始读我的歌单 <span aria-hidden="true">↓</span></a>
+        <button class="btn outline" id="demo">先看示例</button>
+      </div>
+      <p class="trust">网页只在本机读取你拖入的 JSON；AI 助手在网页之外运行时，数据边界由你选的助手决定。</p>
+    </div>
+    <div class="bhero-art">
+      <div class="bhero-ticket" aria-hidden="true"><span>ADMIT ONE</span><b>B</b><span>主菜</span></div>
+      <figure class="bhero-cat">
+        <img src="assets/cat-host.svg" alt="拿着唱片的猫娘解说员">
+        <figcaption class="speech">A 面只是快闪；你的歌单才是主菜，喵。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="b-block" id="b-benefits">
+    <div class="b-block-head">
+      <div>
+        <div class="eyebrow">WHAT B-SIDE READS</div>
+        <h2>B 面能读到什么</h2>
+      </div>
+      <p>不分析音频，只读你拖入的文件：收藏结构一定能看，听感底色要文件带 features 才会出现。</p>
+    </div>
+    <div class="b-benefit-grid">
+      <article class="b-benefit-card">
+        <span class="b-num">01</span>
+        <h3>收藏结构</h3>
+        <p>歌曲数、艺人数、最常出现的艺人、前 5 位艺人覆盖。</p>
+        <small>来自你的 songs 数组，不需要音频。</small>
+      </article>
+      <article class="b-benefit-card">
+        <span class="b-num">02</span>
+        <h3>听感底色（可选）</h3>
+        <p>明亮度、律动清晰度、电子质感、动态起伏的中位数，并标出偏低 / 中等 / 偏高。</p>
+        <small>需先用本地工具预计算 features；参考样本是作者 390 首收藏（353 位艺人），不是人群常模。</small>
+      </article>
+      <article class="b-benefit-card">
+        <span class="b-num">03</span>
+        <h3>74 题完整版</h3>
+        <p>更细的聆听方式与日常性格，放在完整版研究问卷里。</p>
+        <small>它是 B 面的深水区，不是入场券；想认真看再去。</small>
+      </article>
+    </div>
+  </section>
+
+  <section class="b-block b-flow" id="b-flow">
+    <div class="b-flow-head">
+      <div class="eyebrow">THREE STEPS</div>
+      <h2>三步，把歌单读成画像</h2>
+      <p>没有文件也能先看示例；有文件就直接拖。每一步都只在本机发生，页面不上传。</p>
+    </div>
+
+    <div class="b-step">
+      <div class="b-step-num">01</div>
+      <div class="b-step-body">
+        <h3>复制给 AI 的指令</h3>
+        <p>把指令贴给能运行本地命令的 AI 助手（例如 DeepSeek Harness、Claude Code）。它会在你的电脑上导出「我喜欢的音乐」，生成一个 my_music_profile.json。</p>
+        <div class="b-step-actions">
+          <button class="btn primary" id="copyPrompt">复制给 AI 的指令</button>
+          <a class="b-link" href="AGENT.md" target="_blank" rel="noopener">查看指令文件 AGENT.md</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="b-step">
+      <div class="b-step-num">02</div>
+      <div class="b-step-body">
+        <h3>把文件拖进来</h3>
+        <p>已经生成 JSON？拖进下面，或者点一下选择文件。文件里带 features 时，会多出听感底色。</p>
+        <div class="b-drop" id="drop" tabindex="0" role="button" aria-label="选择文件">
+          <span class="b-drop-paw" aria-hidden="true">🐾</span>
+          <div class="b-drop-title">把 my_music_profile.json 拖到这里</div>
+          <div class="b-drop-sub">或点击选择文件 · 网页只在本地读取</div>
+        </div>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+
+    <div class="b-step">
+      <div class="b-step-num">03</div>
+      <div class="b-step-body">
+        <h3>听结果</h3>
+        <p>收藏结构会立刻出现；文件里带声学特征时，听感底色也会出现。页面不会自动合并 A 面的报告，两份结果留给你自己对照。</p>
+        <div id="out" class="b-out"><p class="profile-note">把生成的 JSON 拖进来；或者先点上方“先看示例”，看看 B 面会读成什么样。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="b-survey" id="b-survey">
+    <div>
+      <div class="eyebrow">B 面 · 深水区</div>
+      <h2>想更细，就去 74 题完整版。</h2>
+      <p>完整版覆盖更细的聆听方式与日常性格，约 10 分钟；它是研究附件，不替代这里的歌单画像。</p>
+    </div>
+    <a class="btn outline" href="survey.html">去做完整版 <span aria-hidden="true">→</span></a>
+  </section>
+
+  <details class="b-method">
+    <summary>猫猫读数说明：参考样本、隐私、AI 助手的边界</summary>
+    <p>“听感底色”是一组中位特征值，并非唯一识别或人格指纹。偏低 / 中等 / 偏高的对照来自项目作者的 390 首网易云喜欢歌单（353 位艺人 / 组合）；特征由 tools/audio_features.py 在本地从音频提取。四项的参考分位数（Q1 / 中位 / Q3）是：律动清晰度 0.604 / 0.675 / 0.738；明亮度 2222.6 / 2552.3 / 2832.9 Hz；电子质感 0.340 / 0.406 / 0.455；动态起伏 13.9 / 17.9 / 22.6 dB。它们是这个个人样本的描述性统计，不是人群常模。</p>
+    <p>网页不会上传你拖入的文件；AI 助手可能把数据发送到它的运行环境，取决于你选的助手、账号和隐私设置。报告用于自我观察，不构成心理诊断。完整方法与来源见 <a href="METHODS.md">METHODS.md</a>。</p>
+  </details>
+
+  <footer class="bpage-footer">
+    <span>喵听电台 · B 面 · A 面只是 2 分钟快闪</span>
+    <span><a href="index.html#aside">回去玩 A 面</a> · <a href="METHODS.md">方法与边界</a> · <a href="REFERENCES.md">参考文献</a></span>
+  </footer>
+</main>
 
 <script>
 const SITE = 'https://dongdouweidong.github.io/music-taste/';
@@ -110,7 +187,9 @@ function renderProfile(songs, features, isDemo) {
     ['电子质感', 'spectral_flatness', 0.406, 0.340, 0.455],
     ['动态起伏', 'dynamic_range_db', 17.9, 13.9, 22.6],
   ];
-  let html = (isDemo ? '<p class="profile-note">这是一个示例；拖入你自己的文件后会显示你的数据。</p>' : '');
+  const resultTitle = isDemo ? '示例歌单画像' : '你的歌单画像';
+  let html = '<div class="b-result-head"><div class="eyebrow">B SIDE PROFILE</div><h3>' + resultTitle + '</h3></div>';
+  if (isDemo) html += '<p class="profile-note">这是一个示例；拖入你自己的文件后会显示你的数据。</p>';
   html += '<div class="stats">' +
     '<div class="stat"><b>' + songs.length + '</b><span>首歌</span></div>' +
     '<div class="stat"><b>' + Object.keys(artistCount).length + '</b><span>位艺人 / 组合</span></div>' +
