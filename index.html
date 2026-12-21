@@ -3,512 +3,257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F5F0E4">
-<meta name="description" content="15 个选择、2 分钟，生成一张五频道的聆听报告。音乐心理学与邻近领域的五组研究，被收进五个频道：形式、探索、节奏、情绪与记忆、情境与身份。">
+<meta name="theme-color" content="#FFF4DD">
+<meta name="description" content="喵听电台：15 个二选一，2 分钟，猫猫把你的耳朵小癖好一条条扒出来。深挖有研究托底，浅玩有猫猫陪聊。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>你这样听音乐</title>
-<link rel="stylesheet" href="assets/report.css">
+<title>你这样听音乐 · 喵听电台</title>
+<link rel="stylesheet" href="assets/cat.css">
 </head>
 <body>
-<div class="shell">
-  <div class="topline">
-    <span class="topline-left"><span class="dot" aria-hidden="true"></span> LISTENING REPORT / SIDE A</span>
-    <span class="topline-right" id="topMeta">15 CHOICES · 02 MIN</span>
-  </div>
+<header class="topbar">
+  <a class="brand" href="#home">
+    <span class="brand-mark" aria-hidden="true">🐾</span>
+    <span class="brand-name">喵听电台</span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="#home">开听</a>
+    <a class="nav-b" href="advanced.html">B 面 · 进阶版</a>
+    <a class="nav-quiet" href="METHODS.md">认真说</a>
+  </nav>
+  <span class="top-meta" id="topMeta">15 CHOICES · 02 MIN</span>
+</header>
 
+<main class="shell">
   <section id="home" class="screen active">
     <div class="hero">
       <div class="hero-copy">
-        <h1>你这样听音乐</h1>
-        <p class="intro">这份聆听报告受音乐心理学与邻近领域的五组研究启发。它把聆听拆成五个频道：形式、探索、节奏、情绪与记忆、情境与身份，每个频道下有三个具体分项。你用 15 个选择，在每条线索上留下位置；两分钟后，你拿到一张五频道、十五个分项的聆听报告。</p>
-        <button class="cta" id="start">生成我的聆听报告</button>
-        <p class="note">答案只留在这台设备上。完整方法与边界见下方「研究底座」。</p>
-      </div>
-      <div class="hero-visual">
-        <div class="record-wrap" aria-hidden="true">
-          <div class="record">
-            <span class="record-label">SIDE A<b>NO. 01</b></span>
-          </div>
-          <svg class="tonearm" viewBox="0 0 100 200" aria-hidden="true">
-            <circle cx="76" cy="24" r="13" fill="#18181A"/>
-            <circle cx="76" cy="24" r="4.5" fill="#B68B3F"/>
-            <path d="M76 37 L42 154" stroke="#18181A" stroke-width="5" stroke-linecap="round"/>
-            <g transform="rotate(22 42 154)">
-              <rect x="25" y="146" width="34" height="17" rx="2" fill="#7C2E2E"/>
-              <line x1="32" y1="163" x2="32" y2="180" stroke="#B68B3F" stroke-width="2"/>
-              <circle cx="32" cy="181" r="2.2" fill="#B68B3F"/>
-            </g>
-          </svg>
+        <div class="hero-kicker"><span class="live-dot" aria-hidden="true"></span> 猫猫电台 · 今日营业中</div>
+        <h1>你这样听<span class="hl">音乐</span></h1>
+        <p class="hero-sub">猫猫把耳朵借给你两分钟：用 15 个二选一，把你听歌时那些藏不住的小癖好一条条扒出来。没有标准答案，只有“这也太我了吧”的瞬间。</p>
+        <div class="hero-stats" aria-label="报告规模">
+          <span><b>15</b> 个二选一</span>
+          <span><b>5</b> 条频道</span>
+          <span><b>2</b> 分钟</span>
+          <span><b>0</b> 个标准答案</span>
         </div>
+        <div class="hero-actions">
+          <button class="btn primary" id="start">开始听自己 <span aria-hidden="true">→</span></button>
+          <a class="btn outline" href="advanced.html">翻开 B 面 · 进阶版</a>
+        </div>
+        <p class="trust">答案只留在这台设备里；猫猫不偷看，也不叼走你的歌单。</p>
+      </div>
+      <div class="hero-art">
+        <div class="hero-ring" aria-hidden="true"></div>
+        <figure class="mascot-frame">
+          <img class="mascot" src="assets/cat-host.svg" alt="戴着耳机、抱着唱片的猫娘解说员">
+          <figcaption class="speech">把耳朵借我两分钟，喵。</figcaption>
+        </figure>
+        <span class="sticker sticker-onair" aria-hidden="true">ON AIR</span>
+        <span class="sticker sticker-paw" aria-hidden="true">喵？</span>
+        <span class="sticker sticker-note" aria-hidden="true">♪</span>
       </div>
     </div>
 
-    <section class="method">
-      <div class="eyebrow">研究底座 / METHOD</div>
-      <h2>五条线索，五个频道</h2>
-      <p>五条线索参考了五组研究；短版在每个维度上给 3 个 A/B 选择。部分题目对应具体音乐研究，部分是对研究主题的原创改写；逐题来源见 METHODS。题目提供相对位置，不构成正式心理测量。</p>
-      <ol class="channel-list">
-        <li class="channel">
-          <span class="channel-num">01</span>
-          <div class="channel-body">
-            <div class="channel-name"><b>形式美感</b><em>FORM</em></div>
-            <p class="channel-desc">旋律、伴奏和段落安排是否协调。</p>
-            <p class="channel-source">理论启发：Huron 2006 · 邻近领域：Reber et al. 2004</p>
-          </div>
-        </li>
-        <li class="channel">
-          <span class="channel-num">02</span>
-          <div class="channel-body">
-            <div class="channel-name"><b>探索与理解</b><em>EXPLORATION</em></div>
-            <p class="channel-desc">新的声音、声音层次和歌曲构造。</p>
-            <p class="channel-source">理论启发：Huron 2006 · 邻近领域：Kang et al. 2009; Litman 2005</p>
-          </div>
-        </li>
-        <li class="channel">
-          <span class="channel-num">03</span>
-          <div class="channel-body">
-            <div class="channel-name"><b>节奏与动作</b><em>RHYTHM</em></div>
-            <p class="channel-desc">身体反应、速度/能量偏好与自评节拍把握。</p>
-            <p class="channel-source">理论启发：Large &amp; Snyder 2009; Patel &amp; Iversen 2014; Grahn &amp; Brett 2007; Witek et al. 2014</p>
-          </div>
-        </li>
-        <li class="channel">
-          <span class="channel-num">04</span>
-          <div class="channel-body">
-            <div class="channel-name"><b>情感与记忆</b><em>EMOTION &amp; MEMORY</em></div>
-            <p class="channel-desc">情绪调节、歌词/旋律共鸣和自传体记忆。</p>
-            <p class="channel-source">理论启发：Juslin &amp; Västfjäll 2008; Barrett et al. 2010; Janata 2009; Saarikallio &amp; Erkkilä 2007</p>
-          </div>
-        </li>
-        <li class="channel">
-          <span class="channel-num">05</span>
-          <div class="channel-body">
-            <div class="channel-name"><b>情境与身份</b><em>CONTEXT &amp; IDENTITY</em></div>
-            <p class="channel-desc">故事、人际经历和自我身份。</p>
-            <p class="channel-source">理论启发：North &amp; Hargreaves 1999; Tekman &amp; Hortaçsu 2002</p>
-          </div>
-        </li>
-      </ol>
-      <div class="method-links">
-        <a href="METHODS.md">方法与边界 →</a>
-        <a href="REFERENCES.md">完整参考文献 →</a>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>喵喵电台 ON AIR</span><span>15 个二选一</span><span>5 条频道</span><span>15 个耳朵小癖好</span><span>没有标准答案</span><span>猫猫不笑你</span><span>可能的结果：前奏党 / 单曲循环怪 / 歌词考古学家 / 副歌猎手 / 低音饲养员 / 现场蹦迪选手</span>
+        <span>喵喵电台 ON AIR</span><span>15 个二选一</span><span>5 条频道</span><span>15 个耳朵小癖好</span><span>没有标准答案</span><span>猫猫不笑你</span><span>可能的结果：前奏党 / 单曲循环怪 / 歌词考古学家 / 副歌猎手 / 低音饲养员 / 现场蹦迪选手</span>
+      </div>
+    </div>
+
+    <section class="channel-preview-section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">FIVE LITTLE WORLDS</div>
+          <h2>五条频道，五个耳朵小宇宙</h2>
+        </div>
+        <p class="section-note">别被“频道”两个字吓到。猫猫只是把“你怎么听歌”拆成五个更好玩的小问题。</p>
+      </div>
+      <div class="channel-preview">
+        <article class="channel-preview-card tone-a">
+          <span class="cp-emoji" aria-hidden="true">🎼</span>
+          <div class="cp-name">形式美感 <small>FORM</small></div>
+          <p>旋律和伴奏有没有对上，段落有没有呼吸。</p>
+          <span class="cp-tag">耳朵的细节控</span>
+        </article>
+        <article class="channel-preview-card tone-b">
+          <span class="cp-emoji" aria-hidden="true">🔭</span>
+          <div class="cp-name">探索与理解 <small>EXPLORATION</small></div>
+          <p>新声音、声音层次，还有拆开一首歌的快乐。</p>
+          <span class="cp-tag">新声音雷达</span>
+        </article>
+        <article class="channel-preview-card tone-c">
+          <span class="cp-emoji" aria-hidden="true">🥁</span>
+          <div class="cp-name">节奏与动作 <small>RHYTHM</small></div>
+          <p>身体先动、速度能量，以及你觉得自己能不能踩上拍。</p>
+          <span class="cp-tag">身体先营业</span>
+        </article>
+        <article class="channel-preview-card tone-d">
+          <span class="cp-emoji" aria-hidden="true">🌙</span>
+          <div class="cp-name">情感与记忆 <small>EMOTION &amp; MEMORY</small></div>
+          <p>音乐怎么安抚你、怎么和歌词撞上、怎么把你带回过去。</p>
+          <span class="cp-tag">音乐创可贴</span>
+        </article>
+        <article class="channel-preview-card tone-e">
+          <span class="cp-emoji" aria-hidden="true">🎫</span>
+          <div class="cp-name">情境与身份 <small>CONTEXT &amp; IDENTITY</small></div>
+          <p>场景、共同经历，和你那张会发声的“自我介绍”。</p>
+          <span class="cp-tag">歌单即我</span>
+        </article>
       </div>
     </section>
+
+    <section class="bside" id="bside">
+      <div class="bside-copy">
+        <span class="bside-sticker">B 面</span>
+        <div class="eyebrow">SIDE B · 进阶版</div>
+        <h2>15 题不够玩，就把真实歌单拖进来。</h2>
+        <p>进阶版会看你的收藏结构、听感底色和完整版问卷。猫猫看不懂的部分，就让你自己的歌单来说话。</p>
+        <a class="btn light" href="advanced.html">去 B 面玩真的 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="bside-ticket" aria-hidden="true">
+        <span class="ticket-top">ADMIT ONE</span>
+        <b>B</b>
+        <span class="ticket-bottom">进阶版 · 真实歌单</span>
+      </div>
+    </section>
+
+    <section class="serious" id="research">
+      <span class="washi" aria-hidden="true">猫猫也要说人话</span>
+      <div class="serious-head">
+        <div>
+          <div class="eyebrow">THE SERIOUS BIT</div>
+          <h2>这台猫猫机，下面是有地基的。</h2>
+        </div>
+        <p>猫猫负责好玩，下面这些负责别让好玩变成瞎编。五个频道各自借了几组音乐心理学和邻近研究的线索，逐题来源写在方法页里。</p>
+      </div>
+      <ul class="source-list">
+        <li><b>形式美感</b><span>理论启发：Huron 2006 · 邻近领域：Reber et al. 2004</span></li>
+        <li><b>探索与理解</b><span>理论启发：Huron 2006 · 邻近领域：Kang et al. 2009；Litman 2005</span></li>
+        <li><b>节奏与动作</b><span>理论启发：Large &amp; Snyder 2009；Patel &amp; Iversen 2014；Grahn &amp; Brett 2007；Witek et al. 2014</span></li>
+        <li><b>情感与记忆</b><span>理论启发：Juslin &amp; Västfjäll 2008；Barrett et al. 2010；Janata 2009；Saarikallio &amp; Erkkilä 2007</span></li>
+        <li><b>情境与身份</b><span>理论启发：North &amp; Hargreaves 1999；Tekman &amp; Hortaçsu 2002</span></li>
+      </ul>
+      <div class="serious-foot">
+        <p>这是一张“这次选择”的自拍，不是体检报告。每个分项只有 1 题；1 格差异可能只是猫毛级噪声。猫猫的翻译负责好听，分项和表格负责站得住。</p>
+        <div class="serious-links">
+          <a href="METHODS.md">方法与边界 →</a>
+          <a href="REFERENCES.md">完整参考文献 →</a>
+          <a href="advanced.html">B 面进阶版 →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>喵听电台 · 你这样听音乐</span>
+      <span>报告只供自我观察，不构成心理诊断。<a href="METHODS.md">方法</a></span>
+    </footer>
   </section>
 
-  <section id="quiz" class="screen quiz">
-    <div class="quiz-head">
-      <span class="qnum" id="qnum">01 / 15</span>
-      <span class="qchannel" id="qchannel"></span>
+  <section id="quiz" class="screen quiz" data-channel="A">
+    <div class="quiz-wrap">
+      <div class="quiz-top">
+        <span class="qnum" id="qnum">01 / 15</span>
+        <span class="qchannel" id="qchannel"></span>
+      </div>
+      <div class="progress"><i id="progress"></i></div>
+      <div class="quiz-host">
+        <img class="quiz-cat" src="assets/cat-host.svg" alt="">
+        <div class="speech quiz-speech" id="quizPrompt">凭第一感觉，选一句更像你的。猫猫不笑你。</div>
+      </div>
+      <div class="pair" id="pair">
+        <div class="pole pole-a"><span class="pole-tag">A</span><p class="pole-text" id="poleA"></p></div>
+        <div class="pole pole-b"><span class="pole-tag">B</span><p class="pole-text" id="poleB"></p></div>
+      </div>
+      <div class="options" id="options"></div>
+      <div class="quiz-foot">
+        <button class="prev" id="prev">← 退回上一格</button>
+        <span class="quiz-hint">两边都是好答案，选更像你的就行；键盘 1–5 也能选。</span>
+      </div>
     </div>
-    <div class="progress"><i id="progress"></i></div>
-    <p class="pair-prompt">两种说法，选更像你的一边。</p>
-    <div class="pair" id="pair">
-      <div class="pole"><span class="pole-tag">A</span><p class="pole-text" id="poleA"></p></div>
-      <div class="pole"><span class="pole-tag">B</span><p class="pole-text" id="poleB"></p></div>
-    </div>
-    <div class="options" id="options"></div>
-    <button class="prev" id="prev">← 上一题</button>
   </section>
 
   <section id="result" class="screen result">
-    <div class="result-head">
-      <div>
-        <div class="kicker">REPORT 01 / 你的聆听报告</div>
+    <div class="result-hero">
+      <div class="result-copy">
+        <div class="eyebrow">REPORT 01 / 猫猫鉴定书</div>
+        <div class="result-badge" id="resultBadge">这一轮的你</div>
         <h1 id="resTitle"></h1>
+        <p class="result-alias" id="resAlias"></p>
         <p class="lead" id="resLead"></p>
-        <p class="result-caveat" id="resultCaveat">每个分项只有 1 题；分项得分只描述这次选择，1 格差异可能是噪声。</p>
+        <p class="result-caveat" id="resultCaveat">每个分项只有 1 题；1 格差异可能只是猫毛级噪声。它记的是这一轮的你，不是永久设定。</p>
       </div>
-      <div class="stamp" aria-hidden="true"><span>LISTENING</span><b>REPORT</b><span>NO. 01</span></div>
+      <div class="result-cat">
+        <img class="mascot" src="assets/cat-host.svg" alt="猫猫解说员">
+        <div class="speech" id="resultSpeech">猫猫把耳机贴过来听完啦。</div>
+      </div>
     </div>
-    <div class="report-block">
-      <p class="report-text" id="reportText"></p>
-      <p class="report-facet" id="reportFacet"></p>
-      <div class="report-next">
-        <span class="next-label">下一次听什么</span>
+
+    <div class="report-grid">
+      <div class="report-card">
+        <div class="card-label">猫猫宣读</div>
+        <p class="report-text" id="reportText"></p>
+        <p class="report-facet" id="reportFacet"></p>
+      </div>
+      <div class="next-card">
+        <div class="card-label">下一首，猫猫递给你</div>
         <p id="nextListen"></p>
+        <div class="mini-record" aria-hidden="true"><span></span></div>
       </div>
     </div>
-    <section class="channel-profile">
-      <div class="eyebrow">CHANNEL / FACET PROFILE</div>
-      <h2>五条频道，十五个分项</h2>
-      <p class="profile-note">频道汇总是三个分项的均值；每行是一个分项的得分（1–5）。</p>
+
+    <section class="radar-section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">CHANNEL RADAR</div>
+          <h2>五条频道的耳朵形状</h2>
+        </div>
+        <p class="section-note">均值图只做索引；真正的结论看上面的最高分项。</p>
+      </div>
+      <div class="radar-layout">
+        <div class="radar" id="radar"></div>
+        <div class="radar-side">
+          <div class="cat-filter">
+            <div class="filter-label">猫猫滤镜 · 娱乐向</div>
+            <p id="catFilterText">你看起来随和，耳朵却有一套自己的小秩序：该细腻的时候很细腻，该上头的时候绝不含糊。你可以在热闹里跟着拍手，也可以在深夜里为一个小细节循环很久。你喜欢的往往是某一秒钟刚好对上你的感觉，流派标签只是后来才贴上去的。</p>
+            <div class="filter-note">这一段是猫猫滤镜，图个乐；分项得分和后面的方法才是本体。</div>
+          </div>
+        </div>
+      </div>
       <div class="channel-cards" id="readings"></div>
     </section>
-    <div class="upgrade">
-      <div>
-        <div class="kicker">SIDE B · 进阶版</div>
-        <h2>把 15 个选择换成你真实的歌单。</h2>
-        <p>导出你的网易云歌单，看到收藏结构；用本地工具预计算后，再补一层听感底色。完整版问卷保留为研究附件，可以继续填写。</p>
-        <a class="upgrade-btn" href="advanced.html">翻到 B 面</a>
+
+    <div class="result-extra">
+      <div class="upgrade result-bside">
+        <div class="upgrade-copy">
+          <div class="eyebrow">SIDE B · 进阶版</div>
+          <h2>这张报告只看了 15 个选择。真实歌单还藏着更多。</h2>
+          <p>翻到 B 面，看看你的收藏结构、听感底色，还有 74 题的完整版问卷。</p>
+        </div>
+        <a class="upgrade-btn" href="advanced.html">翻开 B 面</a>
       </div>
-      <div class="upgrade-letter" aria-hidden="true">B</div>
+      <details class="serious-details">
+        <summary>猫猫认真版：五条频道在聊什么</summary>
+        <div class="definition" id="definition"></div>
+      </details>
+      <div class="result-reminder">
+        <b>猫猫把话说清楚：</b>这张报告是这次选择的快照，不是心理诊断，也不是你的永久设定。想认真看依据，去 <a href="METHODS.md">方法与边界</a>。
+      </div>
     </div>
-    <section class="channel-notes">
-      <div class="eyebrow">CHANNEL NOTES</div>
-      <h2>五条频道，各自的三个分项</h2>
-      <div class="definition" id="definition"></div>
-    </section>
+
     <div class="result-actions">
-      <button class="btn-ghost" id="again">再听一遍</button>
-      <button class="btn-ghost" id="copy">复制报告</button>
-      <button class="btn-ghost" id="save">保存数据</button>
-      <button class="btn-ghost" id="shareCard">保存分享卡</button>
+      <button class="btn outline" id="again">再听一遍</button>
+      <button class="btn outline" id="copy">复制报告</button>
+      <button class="btn outline" id="save">保存数据</button>
+      <button class="btn primary" id="shareCard">保存猫猫卡</button>
     </div>
-    <p class="note">报告用于自我观察，不构成心理诊断。<a href="METHODS.md">方法与边界 →</a></p>
+    <footer class="site-footer">
+      <span>喵听电台 · 报告只供自我观察</span>
+      <span>不构成心理诊断。<a href="METHODS.md">方法与边界 →</a></span>
+    </footer>
   </section>
-</div>
-
-<script>
-const DIMS = {
-  A: { name: '形式美感', label: 'FORM', desc: '这个频道包含三个分项：旋律与伴奏的协调、段落清楚与主题变化、整体结构的完整与衔接。频道汇总是三项的均值，只作索引。' },
-  B: { name: '探索与理解', label: 'EXPLORATION', desc: '这个频道包含三个分项：对陌生声音的好奇、留意声音的不同层次、弄清歌曲如何搭建。频道汇总是三项的均值，只作索引。' },
-  C: { name: '节奏与动作', label: 'RHYTHM', desc: '这个频道包含三个分项：身体跟随、速度与能量偏好、自评的节拍把握。三者可以不一致；频道汇总是均值，只作索引。' },
-  D: { name: '情感与记忆', label: 'EMOTION & MEMORY', desc: '这个频道包含三个分项：用音乐安抚情绪、歌词与旋律的共鸣、音乐唤起过去记忆。频道汇总是三项的均值，只作索引。' },
-  E: { name: '情境与身份', label: 'CONTEXT & IDENTITY', desc: '这个频道包含三个分项：故事、场景或时刻的联结；与人、群体或共同经历的联结；歌单与自我身份。频道汇总是三项的均值，只作索引。' },
-};
-const ORDER = ['A', 'B', 'C', 'D', 'E'];
-const ITEMS = [
-  { dim: 'A', facet: '旋律与伴奏的协调', a: '旋律和伴奏是否协调，会明显影响我喜不喜欢一首歌。', b: '只要旋律抓耳就够了；伴奏和旋律协不协调，我不太在意。', aHigh: true },
-  { dim: 'B', facet: '对陌生声音的好奇', a: '听到没听过的声音或声音处理方式，我会想继续听下去。', b: '听到陌生的声音，我通常会马上换回熟悉的歌。', aHigh: true },
-  { dim: 'C', facet: '身体跟着节奏动', a: '听到节奏鲜明的歌，我的身体会自然跟着动。', b: '听节奏鲜明的歌时，我更愿意安静地听，身体不太会跟着动。', aHigh: true },
-  { dim: 'D', facet: '用音乐安抚情绪', a: '情绪起来时，我常常找音乐来安抚自己。', b: '情绪起来时，我很少会用音乐来安抚自己。', aHigh: true },
-  { dim: 'E', facet: '故事、场景或时刻的联结', a: '一首歌如果出现在我喜欢的故事、场景或时刻里，我会更容易喜欢它。', b: '一首歌被放在什么故事、场景或时刻里，基本不影响我喜不喜欢。', aHigh: true },
-  { dim: 'A', facet: '段落清楚、主题有变化', a: '我不太在意歌曲有没有清楚的段落，随性一点更好。', b: '我喜欢段落清楚的歌：主题会反复出现，又有所变化。', aHigh: false },
-  { dim: 'B', facet: '留意声音的不同层次', a: '我通常只听主旋律，不太留意其他层次的声音。', b: '我会留意歌曲里不同层次的声音怎样叠在一起。', aHigh: false },
-  { dim: 'C', facet: '对速度与能量的偏好', a: '我更喜欢速度慢一些、安静一些的歌。', b: '我更喜欢节奏快、能量充沛的歌。', aHigh: false },
-  { dim: 'D', facet: '歌词与旋律的共鸣', a: '歌词和旋律不太容易让我产生共鸣。', b: '歌词和旋律很容易让我产生共鸣。', aHigh: false },
-  { dim: 'E', facet: '与人、群体或共同经历的联结', a: '我喜欢的歌主要靠它本身打动我；是谁分享的、在哪个圈子流行，关系不大。', b: '一首歌如果和某个人、某个群体或某段共同经历有关，我会对它更有感情。', aHigh: false },
-  { dim: 'A', facet: '整体结构的完整与衔接', a: '一首歌整体结构完整、衔接自然，我会觉得它更美。', b: '一首歌哪怕结构不完整，只要有一个好听的片段就够了。', aHigh: true },
-  { dim: 'B', facet: '弄清歌曲如何搭建', a: '我不太关心一首歌是怎样一步步搭起来的，听起来顺耳就行。', b: '我喜欢弄清一首歌是怎样一步步搭起来的。', aHigh: false },
-  { dim: 'C', facet: '自评的节拍把握', a: '我能很快跟上歌曲的节拍。', b: '我常常跟不上歌曲的节拍。', aHigh: true },
-  { dim: 'D', facet: '音乐唤起过去记忆', a: '听歌对我来说主要是当下的娱乐，很少联想到过去。', b: '听到某首歌，我会立刻想起过去的某个时刻。', aHigh: false },
-  { dim: 'E', facet: '歌单与自我身份', a: '我的歌单只是随手收藏，和我是什么样的人没有太大关系。', b: '我的歌单在某种程度上代表了我怎样看自己、属于哪些群体。', aHigh: false },
-];
-const OPTIONS = ['完全更像 A', '比较像 A', '介于两者之间', '比较像 B', '完全更像 B'];
-const MEASUREMENT_NOTE = '每个分项只有 1 题；分项得分只描述这次选择，1 格差异可能是噪声。';
-
-const FACET_REPORT = {
-  '旋律与伴奏的协调': { text: '你的回答把「旋律与伴奏的协调」放在高位。你更容易因为旋律与伴奏贴合而喜欢一首歌；协调与否会影响你的喜欢程度。', next: '下一次，选一首主旋律与伴奏配合很紧的歌，先只听旋律，再只听伴奏，比较两者的关系。' },
-  '对陌生声音的好奇': { text: '你的回答把「对陌生声音的好奇」放在高位。你更容易被没听过的声音或声音处理方式吸引，想继续听下去。', next: '下一次，找一首音色陌生的歌，先听 30 秒，记下你最想再听一遍的那个声音。' },
-  '身体跟着节奏动': { text: '你的回答把「身体跟着节奏动」放在高位。你更容易被节奏唤起身体反应，想跟着动或打拍子。', next: '下一次，选一首节奏明确的歌，只听 30 秒，让身体先回应，再判断你喜不喜欢。' },
-  '用音乐安抚情绪': { text: '你的回答把「用音乐安抚情绪」放在高位。你更容易在情绪起来时找音乐来安抚自己。', next: '下一次，情绪起来时先不选歌，等 30 秒，再选一首你平时会用来安抚自己的歌，比较前后的感受。' },
-  '故事、场景或时刻的联结': { text: '你的回答把「故事、场景或时刻的联结」放在高位。一首歌如果出现在你喜欢的故事、场景或时刻里，你更容易喜欢它。', next: '下一次，选一首你在某个场景里第一次听到的歌，回想那个场景，再听一遍，比较两次的感觉。' },
-  '段落清楚、主题有变化': { text: '你的回答把「段落清楚、主题有变化」放在高位。你喜欢能听出段落、主题会回来又变化的歌；这种结构感本身会加分。', next: '下一次，选一首主题明显回来、编配又有所变化的歌，标出它第一次和第二次出现的位置。' },
-  '留意声音的不同层次': { text: '你的回答把「留意声音的不同层次」放在高位。你会注意到主旋律之外的声音层，愿意听它们怎样叠在一起。', next: '下一次，选一首层次多的歌，先只听主旋律，再只追踪其中一层声音（鼓、贝斯或合成器）。' },
-  '对速度与能量的偏好': { text: '你的回答把「对速度与能量的偏好」放在高位。你更靠近快速、能量充沛的一侧；速度和能量会影响你的喜欢程度。', next: '下一次，找两首内容相近但速度不同的歌，各听 30 秒，比较哪一首让你更想继续。' },
-  '歌词与旋律的共鸣': { text: '你的回答把「歌词与旋律的共鸣」放在高位。歌词和旋律更容易让你产生共鸣。', next: '下一次，选一首你熟悉的中文歌，先只看歌词听一遍，再闭眼只听旋律，比较两种感受。' },
-  '与人、群体或共同经历的联结': { text: '你的回答把「与人、群体或共同经历的联结」放在高位。一首歌如果和某个人、某个群体或某段共同经历有关，你更容易对它产生感情。', next: '下一次，选一首你和某个人分享过的歌，听完写下你们共同经历的一个细节。' },
-  '整体结构的完整与衔接': { text: '你的回答把「整体结构的完整与衔接」放在高位。你会注意一首歌从开头到结尾是否连得起来，整体是否站得住。', next: '下一次，选一首段落过渡清楚的歌，从头听完，留意你在哪个过渡处最舒服。' },
-  '弄清歌曲如何搭建': { text: '你的回答把「弄清歌曲如何搭建」放在高位。你会想知道一首歌怎样一步步搭出来。', next: '下一次，选一首结构清楚的歌，边听边数它进入了哪些声音，看看你能否说出它的搭建顺序。' },
-  '自评的节拍把握': { text: '你的回答把「自评的节拍把握」放在高位。你觉得自己能跟上歌曲的节拍；这是自评，受练习和自信影响。', next: '下一次，选一首节拍稳定的歌，试着跟着打拍子 30 秒，看看你的自评与实际感觉是否一致。' },
-  '音乐唤起过去记忆': { text: '你的回答把「音乐唤起过去记忆」放在高位。听到某首歌时，你更容易想起过去的某个时刻。', next: '下一次，选一首很久没听的老歌；如果它把你带回某个时刻，记下那个画面；如果没有，也留意你当时在哪里。' },
-  '歌单与自我身份': { text: '你的回答把「歌单与自我身份」放在高位。你的歌单更容易被你视为自己的一部分，并在某种程度上代表你怎样看自己、属于哪些群体。', next: '下一次，从你的歌单里挑三首最能代表你的歌，看看它们共同指向哪一种身份或群体。' },
-};
-const FACET_GLOSS = {
-  '旋律与伴奏的协调': '你更容易因为旋律与伴奏贴合而喜欢一首歌',
-  '对陌生声音的好奇': '你容易被没听过的声音吸引',
-  '身体跟着节奏动': '你的身体更容易跟着节奏回应',
-  '用音乐安抚情绪': '你更容易用音乐安抚情绪',
-  '故事、场景或时刻的联结': '故事、场景或时刻更容易让你喜欢一首歌',
-  '段落清楚、主题有变化': '你喜欢主题会回来又变化的段落',
-  '留意声音的不同层次': '你会留意主旋律以外的声音层',
-  '对速度与能量的偏好': '你更靠近快速、能量充沛的一侧',
-  '歌词与旋律的共鸣': '歌词和旋律更容易让你共鸣',
-  '与人、群体或共同经历的联结': '与某个人或群体的共同经历更容易让你对歌产生感情',
-  '整体结构的完整与衔接': '你在意整首歌是否连得起来',
-  '弄清歌曲如何搭建': '你想知道一首歌怎样搭起来',
-  '自评的节拍把握': '你觉得自己能跟上节拍（自评）',
-  '音乐唤起过去记忆': '音乐更容易唤起过去的记忆',
-  '歌单与自我身份': '你的歌单更容易被你看作自我的一部分',
-};
-const REPORT_LOW = { next: '下一次，选两首风格差异明显的歌，各听 30 秒，只留意自己先被什么抓住：结构、声音、节拍、情绪、场景。' };
-const REPORT_FLAT = { next: '下一次，选两首风格差异明显的歌，各听 30 秒，只留意自己先被什么抓住；再回来重做一遍这 15 个选择，比较两次的差异。' };
-
-let answers = new Array(ITEMS.length).fill(null), cur = 0;
-const $ = (id) => document.getElementById(id);
-const screens = { home: $('home'), quiz: $('quiz'), result: $('result') };
-
-function show(name) {
-  for (const k in screens) screens[k].classList.toggle('active', k === name);
-  $('topMeta').textContent = name === 'result' ? '15 / 15' : '15 CHOICES · 02 MIN';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-$('start').onclick = () => {
-  answers = new Array(ITEMS.length).fill(null); cur = 0;
-  show('quiz'); render();
-};
-$('prev').onclick = () => { if (cur > 0) { cur--; render(); } };
-
-function render() {
-  const it = ITEMS[cur];
-  $('qnum').textContent = String(cur + 1).padStart(2, '0') + ' / ' + ITEMS.length;
-  $('qchannel').textContent = DIMS[it.dim].name;
-  $('progress').style.width = Math.round((cur / ITEMS.length) * 100) + '%';
-  $('poleA').textContent = it.a;
-  $('poleB').textContent = it.b;
-  const box = $('options'); box.innerHTML = '';
-  OPTIONS.forEach((label, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'option' + (answers[cur] === i ? ' selected' : '');
-    b.setAttribute('aria-pressed', answers[cur] === i ? 'true' : 'false');
-    b.innerHTML = '<span>' + label + '</span><span class="k">' + (i + 1) + '</span>';
-    b.onclick = () => {
-      answers[cur] = i;
-      box.querySelectorAll('.option').forEach((x) => x.classList.remove('selected'));
-      box.querySelectorAll('.option').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-      b.classList.add('selected');
-      b.setAttribute('aria-pressed', 'true');
-      setTimeout(() => {
-        if (cur < ITEMS.length - 1) { cur++; render(); }
-        else showResult();
-      }, 150);
-    };
-    box.appendChild(b);
-  });
-  const pair = $('pair');
-  pair.classList.remove('bump');
-  void pair.offsetWidth;
-  pair.classList.add('bump');
-}
-
-function highScore(it, value) {
-  const pick = value + 1;
-  return it.aHigh ? 6 - pick : pick;
-}
-function scores() {
-  const s = { A: [], B: [], C: [], D: [], E: [] };
-  ITEMS.forEach((it, i) => {
-    if (answers[i] != null) s[it.dim].push(highScore(it, answers[i]));
-  });
-  const out = {};
-  for (const k in s) out[k] = s[k].reduce((a, b) => a + b, 0) / s[k].length;
-  return out;
-}
-function buildResult() {
-  const s = scores();
-  const display = {};
-  ORDER.forEach((k) => { display[k] = Math.round(s[k] * 10) / 10; });
-  const order = ORDER.slice().sort((a, b) => display[b] - display[a] || ORDER.indexOf(a) - ORDER.indexOf(b));
-  const itemRows = ITEMS.map((it, i) => ({ it, i, score: highScore(it, answers[i]) }));
-  const maxItem = Math.max(...itemRows.map((x) => x.score));
-  const topItems = itemRows.filter((x) => x.score === maxItem);
-  const topLabels = topItems.map((x) => x.it.facet);
-  const flat = topItems.length === ITEMS.length;
-  const low = maxItem <= 3 && !flat;
-  const level = maxItem >= 4 ? '偏高' : maxItem <= 2 ? '偏低' : '居中';
-  const names = topLabels.join('、');
-  const quoted = topLabels.map((label) => '「' + label + '」');
-  const shown = topItems.length === 1 ? quoted[0] : topItems.length === 2 ? quoted[0] + '和' + quoted[1] : quoted[0] + quoted[1] + ' 等 ' + topItems.length + ' 项';
-  const titleNames = topItems.length > 3 ? topLabels[0] + '、' + topLabels[1] + ' 等 ' + topItems.length + ' 项' : names;
-  let title, lead;
-  if (flat) {
-    title = '15 项并列';
-    lead = '15 个分项的得分相同（' + maxItem + ' / 5）。';
-  } else if (low) {
-    title = '相对最高：' + titleNames;
-    lead = topItems.length === 1
-      ? '这次最高分项得分 ' + maxItem + ' / 5；读数整体位于中线或以下。'
-      : '这些分项并列为相对最高，最高得分 ' + maxItem + ' / 5；读数整体位于中线或以下。';
-  } else if (topItems.length === 1) {
-    title = '这次最靠前：' + topLabels[0];
-    lead = '这条分项在这次回答里得分最高（' + maxItem + ' / 5）。';
-  } else if (topItems.length === 2) {
-    title = '这次最靠前：' + names;
-    lead = '这两条分项在这次回答里并列最高（' + maxItem + ' / 5）。';
-  } else {
-    title = '这次最靠前：' + titleNames;
-    lead = '这些分项在这次回答里并列最高（' + maxItem + ' / 5）。';
-  }
-  let report, next, facetLine = '';
-  if (flat) {
-    report = '15 个分项的得分相同，读数整体' + level + '。这次选择没有单独把某一分项推高；15 个分项以相同得分并列。';
-    next = REPORT_FLAT.next;
-  } else if (low) {
-    report = '这次最高的是' + shown + '，最高得分 ' + maxItem + ' / 5。15 个分项的得分整体位于中线或以下；这份报告记录的是这次选择里的相对位置。';
-    next = REPORT_LOW.next;
-  } else if (topItems.length === 1) {
-    report = FACET_REPORT[topLabels[0]].text;
-    next = FACET_REPORT[topLabels[0]].next;
-  } else {
-    report = '你的回答同时把' + shown + '放在高位。';
-    const glosses = topItems.slice(0, 3).map((x) => '「' + x.it.facet + '」：' + FACET_GLOSS[x.it.facet] + '。').join('');
-    facetLine = glosses + (topItems.length > 3 ? ' 其余 ' + (topItems.length - 3) + ' 个并列分项见上方频道读数。' : '');
-    next = '下一次，各选一首分别以「' + topLabels[0] + '」和「' + topLabels[1] + '」为突出点的歌，各听 30 秒，先判断哪一首更让你想继续。';
-  }
-  return { s, display, order, itemRows, maxItem, topItems, topLabels, flat, low, title, lead, report, facetLine, next, names };
-}
-
-function renderReadings(r) {
-  const top = new Map(r.topItems.map((x) => [x.i, true]));
-  const highlight = r.maxItem >= 4 && !r.flat;
-  const dots = (score) => {
-    let out = '';
-    for (let i = 1; i <= 5; i++) out += '<i' + (i <= score ? ' class="on"' : '') + '></i>';
-    return out;
-  };
-  $('readings').innerHTML = ORDER.map((k) => {
-    const rows = r.itemRows.filter((x) => x.it.dim === k);
-    const html = rows.map((x) => '<div class="facet-line' + (highlight && top.has(x.i) ? ' top' : '') + '"><span class="facet-label">' + x.it.facet + '</span><span class="facet-dots">' + dots(x.score) + '</span><span class="facet-score">' + x.score + '</span></div>').join('');
-    return '<div class="channel-card"><div class="channel-card-head"><span class="channel-card-name">' + DIMS[k].name + '</span><span class="channel-card-mean">频道汇总 ' + r.display[k].toFixed(1) + '</span></div><div class="channel-facets">' + html + '</div></div>';
-  }).join('');
-}
-function renderDefinition() {
-  $('definition').innerHTML = ORDER.map((k) => '<div class="item"><h3>' + DIMS[k].name + '</h3><p>' + DIMS[k].desc + '</p></div>').join('');
-}
-function showResult() {
-  const r = buildResult();
-  $('resTitle').textContent = r.title;
-  $('resLead').textContent = r.lead;
-  $('reportText').textContent = r.report;
-  $('reportFacet').textContent = r.facetLine;
-  $('reportFacet').style.display = r.facetLine ? 'block' : 'none';
-  $('nextListen').textContent = r.next;
-  renderReadings(r);
-  renderDefinition();
-  show('result');
-}
-
-function copyText(text, okMessage) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => alert(okMessage)).catch(() => prompt('复制这段文字：', text));
-  } else {
-    prompt('复制这段文字：', text);
-  }
-}
-$('again').onclick = () => {
-  answers = new Array(ITEMS.length).fill(null); cur = 0;
-  show('quiz'); render();
-};
-$('copy').onclick = () => {
-  const r = buildResult();
-  let text = '我的聆听报告：' + r.title + '\n' + r.lead + '\n' + MEASUREMENT_NOTE + '\n' + r.report;
-  if (r.facetLine) text += '\n' + r.facetLine;
-  text += '\n下一次听什么：' + r.next + '\n报告用于自我观察，不构成心理诊断。\n你也来试试：' + location.href;
-  copyText(text, '已复制，可以粘贴发给朋友。');
-};
-$('save').onclick = () => {
-  const r = buildResult();
-  const data = {
-    instrument: 'listening_report_v5',
-    exportedAt: new Date().toISOString(),
-    title: r.title,
-    lead: r.lead,
-    measurementNote: MEASUREMENT_NOTE,
-    reportText: r.report,
-    facetNotes: r.facetLine,
-    nextListen: r.next,
-    topFacets: r.topItems.map((x) => ({ dim: x.it.dim, facet: x.it.facet, score: x.score })),
-    topFacetScore: r.maxItem,
-    flat: r.flat,
-    lowProfile: r.low,
-    scores: r.s,
-    displayedScores: r.display,
-    answers: ITEMS.map((it, i) => ({
-      dim: it.dim, facet: it.facet, a: it.a, b: it.b, aHigh: it.aHigh,
-      value: answers[i] == null ? null : answers[i] + 1,
-      valueLabel: answers[i] == null ? null : OPTIONS[answers[i]],
-      highScore: answers[i] == null ? null : highScore(it, answers[i]),
-    })),
-  };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'listening-report.json';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-};
-$('shareCard').onclick = () => {
-  const r = buildResult();
-  const c = document.createElement('canvas');
-  c.width = 1080; c.height = 1440;
-  const x = c.getContext('2d');
-  if (!x) { alert('这个浏览器无法生成图片。'); return; }
-  const bg = '#f3eee2', ink = '#1c1b19', muted = '#6e6356', burgundy = '#6b1f2a', gold = '#a8874e';
-  const sans = '"Avenir Next", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif';
-  const serif = '"Noto Serif SC", "Songti SC", "SimSun", serif';
-  x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height);
-  const wrap = (text, maxWidth, maxLines) => {
-    const lines = []; let line = '';
-    const noStart = '，。；：！？、）》」』】…—';
-    for (const ch of text) {
-      const test = line + ch;
-      if (x.measureText(test).width > maxWidth && line) {
-        if (noStart.includes(ch)) { line = test; }
-        else { lines.push(line); line = ch; }
-      }
-      else line = test;
-    }
-    if (line) lines.push(line);
-    if (lines.length > maxLines) {
-      const cut = lines.slice(0, maxLines);
-      cut[maxLines - 1] = cut[maxLines - 1].slice(0, -1) + '…';
-      return cut;
-    }
-    return lines;
-  };
-  const drawLines = (lines, px, y, lineHeight) => lines.forEach((line, i) => x.fillText(line, px, y + i * lineHeight));
-
-  x.fillStyle = gold; x.fillRect(86, 68, 58, 3);
-  x.font = '600 22px ' + sans; x.fillStyle = gold;
-  x.fillText('LISTENING REPORT / SIDE A', 86, 112);
-  x.font = '600 58px ' + serif; x.fillStyle = ink;
-  x.fillText('你这样听音乐', 86, 186);
-  x.font = '22px ' + sans; x.fillStyle = muted;
-  x.fillText('十五个选择，一份此刻的聆听报告', 86, 232);
-  x.fillStyle = 'rgba(28,27,25,.16)'; x.fillRect(86, 262, 908, 1);
-
-  x.font = '600 58px ' + serif; x.fillStyle = ink;
-  let lines = wrap(r.title, 908, 3);
-  drawLines(lines, 86, 342, 74);
-
-  x.font = '28px ' + sans; x.fillStyle = muted;
-  lines = wrap(r.lead, 908, 2);
-  drawLines(lines, 86, 556, 38);
-
-  x.fillStyle = burgundy; x.fillRect(86, 618, 4, 58);
-  x.font = '21px ' + sans; x.fillStyle = burgundy;
-  lines = wrap(MEASUREMENT_NOTE, 866, 2);
-  drawLines(lines, 108, 640, 30);
-
-  x.font = '600 20px ' + sans; x.fillStyle = gold;
-  x.fillText('CHANNEL INDEX', 86, 728);
-
-  ORDER.forEach((k, i) => {
-    const yy = 792 + i * 76;
-    x.font = '27px ' + sans; x.fillStyle = ink;
-    x.fillText(DIMS[k].name, 86, yy);
-    x.fillStyle = '#e2d7c4'; x.fillRect(430, yy - 21, 430, 13);
-    x.fillStyle = burgundy; x.fillRect(430, yy - 21, 430 * (r.display[k] / 5), 13);
-    x.textAlign = 'right'; x.font = '700 27px ' + sans; x.fillStyle = ink;
-    x.fillText(r.display[k].toFixed(1), 986, yy);
-    x.textAlign = 'left';
-  });
-
-  x.fillStyle = '#e9e0cf'; x.fillRect(86, 1138, 908, 176);
-  x.fillStyle = gold; x.fillRect(86, 1138, 4, 176);
-  x.font = '600 21px ' + sans; x.fillStyle = gold;
-  x.fillText('下一次听什么', 112, 1177);
-  x.font = '25px ' + sans; x.fillStyle = ink;
-  lines = wrap(r.next, 828, 3);
-  drawLines(lines, 112, 1218, 34);
-
-  x.fillStyle = 'rgba(28,27,25,.16)'; x.fillRect(86, 1350, 908, 1);
-  x.font = '20px ' + sans; x.fillStyle = muted;
-  x.fillText('https://dongdouweidong.github.io/music-taste/', 86, 1388);
-  x.font = '18px ' + sans; x.fillStyle = muted;
-  x.fillText('报告用于自我观察，不构成心理诊断。', 86, 1418);
-
-  c.toBlob((blob) => {
-    if (!blob) { alert('分享卡生成失败，请换一个浏览器再试。'); return; }
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = '我的聆听报告-分享卡.png';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  }, 'image/png');
-};
-</script>
+</main>
+<div id="confetti" class="confetti-layer" aria-hidden="true"></div>
+<script src="assets/cat.js"></script>
 </body>
 </html>
