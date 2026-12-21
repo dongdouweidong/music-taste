@@ -34,7 +34,7 @@
 - 五个维度参考五组研究线索；每条线索标出「理论启发」与「邻近领域」。第 04 维度的情绪调节（用音乐安抚情绪）参考 Saarikallio & Erkkilä (2007)；它是质性研究，不是量表来源。
 - 逐题来源表标出理论启发、邻近领域与「无直接对应（原题）」；短版尚未作为五维框架验证，每个分项只有 1 题，没有临床常模。
 - 第 03 维度的第 13 题是自评节拍把握，受练习、自信和情境影响；报告把它作为分项显示。
-- 本工具与 Rentfrow & Gosling (2003)、Rentfrow, Goldberg & Levitin (2011) 的 MUSIC 音乐偏好五因素模型不同；它组织聆听方式，不测量流派偏好。
+- 本工具不同于 Rentfrow & Gosling (2003) 的四因素音乐偏好结构，也不同于 Rentfrow, Goldberg & Levitin (2011) 的 MUSIC 五因素模型；它组织聆听方式，不测量流派偏好。
 - 详见 [METHODS.md](METHODS.md) 与 [REFERENCES.md](REFERENCES.md)。
 
 ## SIDE B 的数据流程
@@ -49,9 +49,10 @@
 
 站点是纯静态文件。SIDE A 与 SIDE B 共用 `assets/report.css`；研究附件使用 `assets/style.css`。公开构建会排除 `listen.html`、`assets/listen.js`、`assets/clips-data.js` 和 `data/`（听后评分实验及个人音频仅保留在本地研究附件）。
 
-- 公开构建必须排除 `listen.html`、`assets/listen.js`、`assets/clips-data.js` 和 `data/`；`deploy_github.cjs` 已按这个公开构建清单处理。不要直接上传整个 `music-study` 文件夹，以免把个人音频发布出去。
-- 将**公开构建**推送到 `main` 分支即可由 GitHub Pages 发布；Pages 源为 `main` 根目录。
-- 上级工作区的 `deploy_github.cjs` 可通过 GitHub API 上传更新；需要 `GH_TOKEN_FILE`。
+- 公开构建必须排除 `listen.html`、`assets/listen.js`、`assets/clips-data.js` 和 `data/`；`deploy_github.cjs` 会从 `music-study` 收集其余文件、确认 `.nojekyll` 存在，再通过 GitHub API 创建干净的公开树并提交到 `main`。这是当前部署方式。
+- 不要从本地目录直接 `git push`，也不要上传整个 `music-study` 文件夹，因为里面仍包含这些本地研究附件。
+- GitHub Pages 源为 `main` 根目录；如果需要更完整的编辑历史，可以另建 `public/` 暂存目录。
+- 上级工作区的 `deploy_github.cjs` 需要 `GH_TOKEN_FILE`；脚本只推送它的公开树。
 
 ## 隐私与版权
 

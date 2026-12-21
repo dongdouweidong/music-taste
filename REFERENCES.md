@@ -42,6 +42,8 @@
 - Rentfrow, P. J., & Gosling, S. D. (2006). Message in a ballad: The role of music preferences in interpersonal perception. *Psychological Science, 17*(3), 236–242.
 - Rentfrow, P. J., Goldberg, L. R., & Levitin, D. J. (2011). The structure of musical preferences: A five-factor model. *Journal of Personality and Social Psychology, 100*(6), 1139–1157.
 
+注：Rentfrow & Gosling (2003) 报告的是四因素结构；Rentfrow, Goldberg & Levitin (2011) 报告的是 MUSIC 五因素模型。两者都不等同于本工具的五维聆听框架。
+
 ## 说明
 
 - 短版每个频道只有 3 个分项、每个分项只有 1 题，尚未作为五维框架验证，也没有临床常模。

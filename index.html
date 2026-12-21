@@ -117,7 +117,7 @@
         <div class="kicker">REPORT 01 / 你的聆听报告</div>
         <h1 id="resTitle"></h1>
         <p class="lead" id="resLead"></p>
-        <p class="result-caveat" id="resultCaveat">分项得分只描述这次选择；1 格差异可能是噪声。</p>
+        <p class="result-caveat" id="resultCaveat">每个分项只有 1 题；分项得分只描述这次选择，1 格差异可能是噪声。</p>
       </div>
       <div class="stamp" aria-hidden="true"><span>LISTENING</span><b>REPORT</b><span>NO. 01</span></div>
     </div>
@@ -185,7 +185,7 @@ const ITEMS = [
   { dim: 'E', facet: '歌单与自我身份', a: '我的歌单只是随手收藏，和我是什么样的人没有太大关系。', b: '我的歌单在某种程度上代表了我怎样看自己、属于哪些群体。', aHigh: false },
 ];
 const OPTIONS = ['完全更像 A', '比较像 A', '介于两者之间', '比较像 B', '完全更像 B'];
-const MEASUREMENT_NOTE = '分项得分只描述这次选择；1 格差异可能是噪声。';
+const MEASUREMENT_NOTE = '每个分项只有 1 题；分项得分只描述这次选择，1 格差异可能是噪声。';
 
 const FACET_REPORT = {
   '旋律与伴奏的协调': { text: '你的回答把「旋律与伴奏的协调」放在高位。你更容易因为旋律与伴奏贴合而喜欢一首歌；协调与否会影响你的喜欢程度。', next: '下一次，选一首主旋律与伴奏配合很紧的歌，先只听旋律，再只听伴奏，比较两者的关系。' },
