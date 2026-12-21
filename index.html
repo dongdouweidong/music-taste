@@ -152,7 +152,8 @@
     <div class="result-actions">
       <button class="btn-ghost" id="again">再听一遍</button>
       <button class="btn-ghost" id="copy">复制报告</button>
-      <button class="btn-ghost" id="save">保存报告</button>
+      <button class="btn-ghost" id="save">保存数据</button>
+      <button class="btn-ghost" id="shareCard">保存分享卡</button>
     </div>
     <p class="note">报告用于自我观察，不构成心理诊断。<a href="METHODS.md">方法与边界 →</a></p>
   </section>
@@ -417,6 +418,96 @@ $('save').onclick = () => {
   a.download = 'listening-report.json';
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+};
+$('shareCard').onclick = () => {
+  const r = buildResult();
+  const c = document.createElement('canvas');
+  c.width = 1080; c.height = 1440;
+  const x = c.getContext('2d');
+  if (!x) { alert('这个浏览器无法生成图片。'); return; }
+  const bg = '#f3eee2', ink = '#1c1b19', muted = '#6e6356', burgundy = '#6b1f2a', gold = '#a8874e';
+  const sans = '"Avenir Next", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif';
+  const serif = '"Noto Serif SC", "Songti SC", "SimSun", serif';
+  x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height);
+  const wrap = (text, maxWidth, maxLines) => {
+    const lines = []; let line = '';
+    const noStart = '，。；：！？、）》」』】…—';
+    for (const ch of text) {
+      const test = line + ch;
+      if (x.measureText(test).width > maxWidth && line) {
+        if (noStart.includes(ch)) { line = test; }
+        else { lines.push(line); line = ch; }
+      }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    if (lines.length > maxLines) {
+      const cut = lines.slice(0, maxLines);
+      cut[maxLines - 1] = cut[maxLines - 1].slice(0, -1) + '…';
+      return cut;
+    }
+    return lines;
+  };
+  const drawLines = (lines, px, y, lineHeight) => lines.forEach((line, i) => x.fillText(line, px, y + i * lineHeight));
+
+  x.fillStyle = gold; x.fillRect(86, 68, 58, 3);
+  x.font = '600 22px ' + sans; x.fillStyle = gold;
+  x.fillText('LISTENING REPORT / SIDE A', 86, 112);
+  x.font = '600 58px ' + serif; x.fillStyle = ink;
+  x.fillText('你这样听音乐', 86, 186);
+  x.font = '22px ' + sans; x.fillStyle = muted;
+  x.fillText('十五个选择，一份此刻的聆听报告', 86, 232);
+  x.fillStyle = 'rgba(28,27,25,.16)'; x.fillRect(86, 262, 908, 1);
+
+  x.font = '600 64px ' + serif; x.fillStyle = ink;
+  let lines = wrap(r.title, 908, 3);
+  drawLines(lines, 86, 342, 78);
+
+  x.font = '28px ' + sans; x.fillStyle = muted;
+  lines = wrap(r.lead, 908, 2);
+  drawLines(lines, 86, 556, 38);
+
+  x.fillStyle = burgundy; x.fillRect(86, 618, 4, 58);
+  x.font = '21px ' + sans; x.fillStyle = burgundy;
+  lines = wrap(MEASUREMENT_NOTE, 866, 2);
+  drawLines(lines, 108, 640, 30);
+
+  x.font = '600 20px ' + sans; x.fillStyle = gold;
+  x.fillText('CHANNEL INDEX', 86, 728);
+
+  ORDER.forEach((k, i) => {
+    const yy = 792 + i * 76;
+    x.font = '27px ' + sans; x.fillStyle = ink;
+    x.fillText(DIMS[k].name, 86, yy);
+    x.fillStyle = '#e2d7c4'; x.fillRect(430, yy - 21, 430, 13);
+    x.fillStyle = burgundy; x.fillRect(430, yy - 21, 430 * (r.display[k] / 5), 13);
+    x.textAlign = 'right'; x.font = '700 27px ' + sans; x.fillStyle = ink;
+    x.fillText(r.display[k].toFixed(1), 986, yy);
+    x.textAlign = 'left';
+  });
+
+  x.fillStyle = '#e9e0cf'; x.fillRect(86, 1138, 908, 176);
+  x.fillStyle = gold; x.fillRect(86, 1138, 4, 176);
+  x.font = '600 21px ' + sans; x.fillStyle = gold;
+  x.fillText('下一次听什么', 112, 1177);
+  x.font = '25px ' + sans; x.fillStyle = ink;
+  lines = wrap(r.next, 828, 3);
+  drawLines(lines, 112, 1218, 34);
+
+  x.fillStyle = 'rgba(28,27,25,.16)'; x.fillRect(86, 1350, 908, 1);
+  x.font = '20px ' + sans; x.fillStyle = muted;
+  x.fillText('https://dongdouweidong.github.io/music-taste/', 86, 1388);
+  x.font = '18px ' + sans; x.fillStyle = muted;
+  x.fillText('报告用于自我观察，不构成心理诊断。', 86, 1418);
+
+  c.toBlob((blob) => {
+    if (!blob) { alert('分享卡生成失败，请换一个浏览器再试。'); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '我的聆听报告-分享卡.png';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }, 'image/png');
 };
 </script>
 </body>
