@@ -119,9 +119,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 <script>
 const SITE = 'https://dongdouweidong.github.io/music-taste/';
-const VIRTUAL = ['初音ミク','重音テト','ずんだもん','GUMI','可不','星界','裏命','歌愛ユキ','花隈千冬','知声','夏色花梨','小春六花','弦巻マキ','冥鳴ひまり','音街ウナ','IA','結月ゆかり','花譜','ヰ世界情緒','理芽','春猿火','幸祜','羽累','Hatsune Miku','Kasane Teto'];
-const KANA = /[\u3040-\u30ff]/, KANJI = /[\u4e00-\u9fff]/, LATIN = /[A-Za-z]/;
-
 const promptText = '请阅读 ' + SITE + 'AGENT.md，按里面的步骤帮我导出网易云的「我喜欢的音乐」，并生成 my_music_profile.json。完成后请告诉我文件保存在哪里。';
 document.getElementById('copyPrompt').onclick = () => {
   navigator.clipboard?.writeText(promptText).then(() => alert('已复制，可以粘贴给你的 AI 助手。')).catch(() => prompt('复制这段文字：', promptText));
@@ -144,13 +141,14 @@ function renderProfile(songs, features, isDemo) {
     return;
   }
   const artistCount = {};
-  let virtualCount = 0;
   const featuresById = features || {};
   for (const s of songs) {
     for (const a of (s.artists || [])) artistCount[a] = (artistCount[a] || 0) + 1;
-    if ((s.artists || []).some((a) => VIRTUAL.some((v) => a.includes(v)))) virtualCount++;
   }
   const top = Object.entries(artistCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const topSet = new Set(top.map((x) => x[0]));
+  const covered = songs.filter((s) => (s.artists || []).some((a) => topSet.has(a))).length;
+  const coverage = songs.length ? Math.round(covered / songs.length * 100) : 0;
   const max = top.length ? top[0][1] : 1;
   const ids = songs.map((s) => String(s.id)).filter((id) => featuresById[id]);
   const metrics = [
@@ -163,7 +161,7 @@ function renderProfile(songs, features, isDemo) {
   html += '<div class="stats">' +
     '<div class="stat"><b>' + songs.length + '</b><span>首歌</span></div>' +
     '<div class="stat"><b>' + Object.keys(artistCount).length + '</b><span>位艺人 / 组合</span></div>' +
-    '<div class="stat"><b>' + Math.round(virtualCount / songs.length * 100) + '%</b><span>虚拟歌手 / 虚拟艺人</span></div>' +
+    '<div class="stat"><b>' + coverage + '%</b><span>前 5 位艺人覆盖</span></div>' +
     '</div>';
   html += '<div class="block-title">最常出现的艺人</div>';
   html += top.map(([name, c]) => '<div class="bar"><div class="lab"><span>' + escapeHtml(name) + '</span><span>' + c + ' 首</span></div><div class="track"><i style="width:' + Math.round(c / max * 100) + '%"></i></div></div>').join('');
@@ -211,7 +209,7 @@ function renderSample() {
     { id: 'demo1', name: '晨光', artists: ['示例歌手 A'] },
     { id: 'demo2', name: '夜行', artists: ['示例歌手 B'] },
     { id: 'demo3', name: '电子雨', artists: ['示例制作人 C'] },
-    { id: 'demo4', name: '虚拟之心', artists: ['初音ミク'] },
+    { id: 'demo4', name: '星夜', artists: ['示例歌手 E'] },
     { id: 'demo5', name: '蓝调星期六', artists: ['示例乐队 D'] },
   ];
   const f = {

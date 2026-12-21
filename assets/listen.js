@@ -255,7 +255,7 @@ function computeAndShow() {
     </div>
     <div class="card">
       <h2 style="margin-top:0">接下来</h2>
-      <p>把这份结果导出，发给发起人（跟问卷的 JSON 一起）。</p>
+      <p>把这份结果导出，发给邀请你参与的人（跟问卷的 JSON 一起）。</p>
       <div class="actions">
         <button class="btn" id="btnExport">导出我的听歌结果</button>
         <button class="btn ghost" id="btnAgain">再玩一次</button>

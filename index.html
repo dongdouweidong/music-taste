@@ -36,23 +36,34 @@ body { background: var(--paper); color: var(--ink); font: 17px/1.8 var(--sans); 
 .cta:hover { background: var(--accent-dark); }
 .cta::after { content: "→"; font-size: 1.05em; letter-spacing: 0; }
 .note { color: var(--muted); font-size: 13.5px; line-height: 1.7; margin: 18px 0 0; max-width: 48ch; }
-.advanced-link { display: inline-block; margin-top: 52px; padding-top: 16px; border-top: 1px solid var(--line-soft); width: 100%; color: var(--muted); font-size: 14px; letter-spacing: .06em; text-decoration: none; }
-.advanced-link:hover { color: var(--accent); }
+.basis { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 28px; }
+.basis h2 { font-family: var(--serif); font-weight: 600; font-size: 24px; margin: 0 0 10px; letter-spacing: .01em; }
+.basis > p { color: var(--ink-soft); font-size: 14.5px; line-height: 1.8; margin: 0 0 18px; max-width: 62ch; }
+.basis-list { display: flex; flex-direction: column; }
+.basis-list > div { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+.basis-list b { font-family: var(--serif); font-weight: 600; font-size: 15px; white-space: nowrap; }
+.basis-list span { color: var(--muted); font-size: 12.5px; text-align: right; line-height: 1.6; }
+.ref-link { display: inline-block; margin-top: 16px; color: var(--muted); font-size: 13px; text-decoration: none; letter-spacing: .04em; }
+.ref-link:hover { color: var(--accent); }
 .screen { display: none; }
 .screen.active { display: block; }
 .quiz { padding-top: 22px; }
 .quiz-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
 .qnum { font-family: var(--serif); font-size: 14px; color: var(--muted); letter-spacing: .08em; }
 .qdim { font-size: 12.5px; color: var(--muted); letter-spacing: .10em; }
-.progress { height: 2px; background: var(--line); margin-bottom: 48px; }
+.progress { height: 2px; background: var(--line); margin-bottom: 44px; }
 .progress > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .22s ease; }
-.question { font-family: var(--serif); font-weight: 600; font-size: clamp(24px, 3.3vw, 32px); line-height: 1.55; margin: 0 0 34px; letter-spacing: .01em; }
-.options { display: flex; flex-direction: column; gap: 12px; }
-.option { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 1px solid var(--line); background: rgba(255,253,248,.55); padding: 17px 20px; font: inherit; font-size: 16.5px; color: var(--ink); text-align: left; cursor: pointer; border-radius: 3px; transition: background .12s ease, border-color .12s ease; }
+.pair-prompt { font-family: var(--serif); font-size: 15px; color: var(--muted); margin: 0 0 18px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 28px; }
+.pole { border: 1px solid var(--line); background: rgba(255,253,248,.55); padding: 20px 22px; position: relative; min-height: 120px; }
+.pole-tag { display: inline-block; font-family: var(--serif); font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: .06em; margin-bottom: 8px; }
+.pole-text { font-family: var(--serif); font-weight: 600; font-size: 19px; line-height: 1.55; margin: 0; }
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 1px solid var(--line); background: rgba(255,253,248,.55); padding: 15px 20px; font: inherit; font-size: 16px; color: var(--ink); text-align: left; cursor: pointer; border-radius: 3px; transition: background .12s ease, border-color .12s ease; }
 .option:hover { background: #FFFDF8; border-color: #BEB5A2; }
 .option .k { font-family: var(--serif); font-size: 13px; color: var(--muted); margin-left: 16px; }
 .option.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
-.prev { margin-top: 22px; padding: 8px 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; letter-spacing: .04em; }
+.prev { margin-top: 16px; padding: 8px 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; letter-spacing: .04em; }
 .prev:hover { color: var(--accent); }
 .result { padding-top: 22px; }
 .result .kicker { font-size: 12.5px; color: var(--muted); letter-spacing: .14em; }
@@ -65,6 +76,13 @@ body { background: var(--paper); color: var(--ink); font: 17px/1.8 var(--sans); 
 .dim .fill { display: block; height: 100%; background: var(--ink); }
 .dim.top .fill { background: var(--accent); }
 .dim.top .head { color: var(--accent-dark); }
+.upgrade { background: var(--accent); color: #F8F2E6; padding: 26px 28px; margin: 0 0 36px; }
+.upgrade .kicker { color: rgba(248,242,230,.72); font-size: 11.5px; letter-spacing: .16em; margin-bottom: 8px; }
+.upgrade h2 { font-family: var(--serif); font-weight: 600; font-size: 23px; line-height: 1.45; margin: 0 0 8px; color: #F8F2E6; }
+.upgrade p { color: rgba(248,242,230,.82); font-size: 14px; line-height: 1.75; margin: 0 0 18px; }
+.upgrade-btn { display: inline-flex; align-items: center; gap: 10px; background: #F8F2E6; color: var(--accent-dark); font-size: 14.5px; font-weight: 600; letter-spacing: .04em; padding: 11px 18px; text-decoration: none; }
+.upgrade-btn::after { content: "→"; }
+.upgrade-btn:hover { background: #fff; }
 .definition { border-top: 1px solid var(--line); padding-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 34px; }
 .definition .item h3 { font-family: var(--serif); font-weight: 600; font-size: 15px; margin: 0 0 4px; }
 .definition .item p { color: var(--muted); font-size: 13.5px; line-height: 1.7; margin: 0; }
@@ -77,9 +95,13 @@ body { background: var(--paper); color: var(--ink); font: 17px/1.8 var(--sans); 
   .vinyl { display: none; }
   .hero h1 { margin-bottom: 20px; }
   .topline { font-size: 11.5px; }
+  .pair { grid-template-columns: 1fr; gap: 10px; }
+  .pole { min-height: 0; padding: 16px 18px; }
+  .pole-text { font-size: 18px; }
+  .basis-list > div { flex-direction: column; gap: 2px; }
+  .basis-list span { text-align: left; }
   .definition { grid-template-columns: 1fr; }
-  .question { margin-bottom: 28px; }
-  .option { padding: 16px 18px; font-size: 16px; }
+  .option { padding: 15px 18px; font-size: 15.5px; }
 }
 </style>
 </head>
@@ -95,13 +117,25 @@ body { background: var(--paper); color: var(--ink); font: 17px/1.8 var(--sans); 
     <div class="hero">
       <div>
         <h1>你怎样听音乐</h1>
-        <p class="intro">这是一个关于音乐聆听方式的小测试。它不问你听什么风格，而是看你在听音乐时更留意什么：旋律与结构、新的声音、节奏、情感与记忆，还是音乐与身份的关系。15 道题，约 2 分钟；做完后，你会看到自己在五个维度上的相对倾向。</p>
+        <p class="intro">这是一个关于音乐聆听方式的小测试。它不问你听什么风格，而是看你在听音乐时更留意什么：旋律与结构、新的声音、节奏、情感与记忆，还是音乐与情境、身份的关系。15 道题，约 2 分钟；每题给出两种相反的说法，选更接近你的那一边。做完后，你会看到自己在五个维度上的相对倾向。</p>
         <button class="cta" id="start">开始</button>
         <p class="note">没有标准答案，也不存在“对的”音乐口味。结果只描述你此刻的听歌方式，不是心理诊断。</p>
       </div>
       <div class="vinyl" aria-hidden="true"></div>
     </div>
-    <a class="advanced-link" href="advanced.html">进阶版 →</a>
+
+    <section class="basis">
+      <h2>这个测试的依据</h2>
+      <p>五个维度来自音乐心理学里关于“人为什么会被声音打动”的几条研究线索，每类线索压缩成 3 道题。题目是对这些研究的通俗改写；它不是一份经过完整信效度检验的量表。</p>
+      <div class="basis-list">
+        <div><b>形式美感</b><span>加工流畅与音乐期待 · Reber et al. 2004; Huron 2006</span></div>
+        <div><b>探索与理解</b><span>好奇心与信息寻求 · Kang et al. 2009; Litman 2005</span></div>
+        <div><b>节奏与动作</b><span>节奏同步与听觉—运动耦合 · Large &amp; Snyder 2009; Patel &amp; Iversen 2014</span></div>
+        <div><b>情感与记忆</b><span>音乐情绪与自传体记忆 · Juslin &amp; Västfjäll 2008; Barrett et al. 2010</span></div>
+        <div><b>情境与身份</b><span>音乐、情境与社会认同 · Janata 2009; North &amp; Hargreaves 1999</span></div>
+      </div>
+      <a class="ref-link" href="REFERENCES.md" target="_blank" rel="noopener">完整参考文献 →</a>
+    </section>
   </section>
 
   <!-- 答题 -->
@@ -111,7 +145,11 @@ body { background: var(--paper); color: var(--ink); font: 17px/1.8 var(--sans); 
       <span class="qdim" id="qdim"></span>
     </div>
     <div class="progress"><i id="progress"></i></div>
-    <h2 class="question" id="question"></h2>
+    <p class="pair-prompt">下面两种说法，哪一种更像你？</p>
+    <div class="pair">
+      <div class="pole"><span class="pole-tag">A</span><p class="pole-text" id="poleA"></p></div>
+      <div class="pole"><span class="pole-tag">B</span><p class="pole-text" id="poleB"></p></div>
+    </div>
     <div class="options" id="options"></div>
     <button class="prev" id="prev">← 上一题</button>
   </section>
@@ -122,13 +160,21 @@ body { background: var(--paper); color: var(--ink); font: 17px/1.8 var(--sans); 
     <h1 id="resTitle"></h1>
     <p class="lead" id="resLead"></p>
     <div class="dims" id="dims"></div>
+
+    <div class="upgrade">
+      <div class="kicker">进阶版</div>
+      <h2>想看看你真实的歌单，在声音上是什么样？</h2>
+      <p>用 AI 助手接入你的网易云歌单，或者做一次盲听小实验，看到更具体的偏好。</p>
+      <a class="upgrade-btn" href="advanced.html">进入进阶版</a>
+    </div>
+
     <div class="definition" id="definition"></div>
     <div class="result-actions">
       <button class="btn-ghost" id="again">再测一次</button>
       <button class="btn-ghost" id="copy">复制结果</button>
       <button class="btn-ghost" id="save">保存结果</button>
     </div>
-    <p class="note" style="margin-top:26px">五个维度不是互斥的：你可以在不同程度上同时拥有它们，也会在不同情境下有所偏重。这只是描述，不是标签。</p>
+    <p class="note" style="margin-top:26px">每一题的两端是相反倾向；这里显示的是你更靠近哪一端。五个维度不是互斥的：你可以在不同程度上同时拥有它们，也会在不同情境下有所偏重。这只是描述，不是标签。</p>
   </section>
 </div>
 
@@ -138,26 +184,27 @@ const DIMS = {
   B: { name: '探索与理解', desc: '你容易被新的声音吸引，也会留意歌曲是怎样搭建起来的。听歌对你来说，有一部分是“弄明白”。' },
   C: { name: '节奏与动作', desc: '节拍、速度和推进感对你很重要。音乐一响，你的身体往往比意识先回应。' },
   D: { name: '情感与记忆', desc: '你通过音乐体验情绪，也通过音乐保存记忆。歌词和旋律很容易把你带回某个具体的情境。' },
-  E: { name: '身份与归属', desc: '音乐是你与喜欢的角色、作品、圈子的连接，也是你表达自己的一种方式。' },
+  E: { name: '情境与身份', desc: '音乐常常和某个人、某个群体或某段经历绑在一起。它也让你确认自己是谁、属于哪里。' },
 };
+// A/B 是每题两端的说法；aHigh 表示 A 端代表该维度较高的一端。
 const ITEMS = [
-  { dim: 'A', text: '旋律和伴奏搭在一起是否协调，会明显影响我喜不喜欢一首歌。' },
-  { dim: 'B', text: '听到没听过的声音或声音处理方式，我会想继续听下去。' },
-  { dim: 'C', text: '听到节奏鲜明的歌，我的身体会自然跟着动。' },
-  { dim: 'D', text: '情绪起来时，我常常找音乐来安放它。' },
-  { dim: 'E', text: '我对虚拟歌手、虚拟主播或动漫角色会产生亲近感。' },
-  { dim: 'A', text: '我喜欢有清楚段落安排的歌：主题会反复出现，但每次都有变化。' },
-  { dim: 'B', text: '我会留意歌曲里不同层次的声音怎样叠在一起。' },
-  { dim: 'C', text: '我喜欢节奏快、能量充沛的歌。' },
-  { dim: 'D', text: '歌词里的情感和情境容易让我投入。' },
-  { dim: 'E', text: '我的许多歌来自动画、游戏或视频。' },
-  { dim: 'A', text: '一首歌如果整体结构完整、各部分衔接自然，我会觉得它更美。' },
-  { dim: 'B', text: '我喜欢弄清一首歌是怎么一步步搭起来的。' },
-  { dim: 'C', text: '我能很快跟上歌曲的节拍。' },
-  { dim: 'D', text: '听到某首歌，我会立刻想起过去的某个时刻。' },
-  { dim: 'E', text: '我的歌单在很大程度上代表了我是怎样的人。' },
+  { dim: 'A', a: '旋律和伴奏是否协调，会明显影响我喜不喜欢一首歌。', b: '只要旋律抓耳就够了；伴奏和旋律协不协调，我不太在意。', aHigh: true },
+  { dim: 'B', a: '听到没听过的声音或声音处理方式，我会想继续听下去。', b: '听到陌生的声音，我通常会马上换回熟悉的歌。', aHigh: true },
+  { dim: 'C', a: '听到节奏鲜明的歌，我的身体会自然跟着动。', b: '听节奏鲜明的歌时，我更愿意安静地听，身体不太会跟着动。', aHigh: true },
+  { dim: 'D', a: '情绪起来时，我常常找音乐来安放它。', b: '情绪起来时，我很少想到用音乐来调节。', aHigh: true },
+  { dim: 'E', a: '一首歌如果出现在我喜欢的故事、场景或时刻里，我会更容易喜欢它。', b: '一首歌被放在什么故事或场景里，基本不影响我喜不喜欢。', aHigh: true },
+  { dim: 'A', a: '我不太在意歌曲有没有清楚的段落，随性一点更好。', b: '我喜欢段落清楚的歌：主题会反复出现，又有所变化。', aHigh: false },
+  { dim: 'B', a: '我通常只听主旋律，不太留意其他层次的声音。', b: '我会留意歌曲里不同层次的声音怎样叠在一起。', aHigh: false },
+  { dim: 'C', a: '我更喜欢速度慢一些、安静一些的歌。', b: '我更喜欢节奏快、能量充沛的歌。', aHigh: false },
+  { dim: 'D', a: '歌词和旋律很难让我特别投入。', b: '歌词里的情感和情境容易让我投入。', aHigh: false },
+  { dim: 'E', a: '我喜欢的歌主要靠它本身打动我，和谁分享、在哪个圈子流行关系不大。', b: '一首歌如果和某个人、某个群体或某段共同经历有关，我会对它更有感情。', aHigh: false },
+  { dim: 'A', a: '一首歌整体结构完整、衔接自然，我会觉得它更美。', b: '一首歌哪怕结构不完整，只要有一个好听的片段就够了。', aHigh: true },
+  { dim: 'B', a: '我不太关心一首歌怎么做出来，听起来顺耳就行。', b: '我喜欢弄清一首歌是怎样一步步搭起来的。', aHigh: false },
+  { dim: 'C', a: '我能很快跟上歌曲的节拍。', b: '我常听不出歌曲的拍子在哪里。', aHigh: true },
+  { dim: 'D', a: '听歌对我来说主要是当下的娱乐，很少联想到过去。', b: '听到某首歌，我会立刻想起过去的某个时刻。', aHigh: false },
+  { dim: 'E', a: '我的歌单只是随手收藏，和我是什么样的人没有太大关系。', b: '我的歌单在某种程度上代表了我怎样看自己、属于哪些群体。', aHigh: false },
 ];
-const OPTIONS = ['完全不符合', '不太符合', '一般', '比较符合', '非常符合'];
+const OPTIONS = ['完全更像 A', '比较像 A', '介于两者之间', '比较像 B', '完全更像 B'];
 let answers = new Array(ITEMS.length).fill(null), cur = 0;
 const $ = (id) => document.getElementById(id);
 const screens = { home: $('home'), quiz: $('quiz'), result: $('result') };
@@ -175,7 +222,8 @@ function render() {
   $('qnum').textContent = (cur + 1) + ' / ' + ITEMS.length;
   $('qdim').textContent = DIMS[it.dim].name;
   $('progress').style.width = Math.round((cur / ITEMS.length) * 100) + '%';
-  $('question').textContent = it.text;
+  $('poleA').textContent = it.a;
+  $('poleB').textContent = it.b;
   const box = $('options'); box.innerHTML = '';
   OPTIONS.forEach((label, i) => {
     const b = document.createElement('button');
@@ -194,9 +242,16 @@ function render() {
     box.appendChild(b);
   });
 }
+function highScore(it, value) {
+  // value: 0..4 (0 = completely A, 4 = completely B)
+  const pick = value + 1; // 1..5
+  return it.aHigh ? 6 - pick : pick;
+}
 function scores() {
   const s = { A: [], B: [], C: [], D: [], E: [] };
-  ITEMS.forEach((it, i) => { if (answers[i] != null) s[it.dim].push(answers[i] + 1); });
+  ITEMS.forEach((it, i) => {
+    if (answers[i] != null) s[it.dim].push(highScore(it, answers[i]));
+  });
   const out = {};
   for (const k in s) out[k] = s[k].reduce((a, b) => a + b, 0) / s[k].length;
   return out;
@@ -227,9 +282,14 @@ $('copy').onclick = () => {
 $('save').onclick = () => {
   const s = scores();
   const data = {
-    instrument: 'music_listening_quick_v2',
+    instrument: 'music_listening_quick_v3',
     exportedAt: new Date().toISOString(),
-    answers: ITEMS.map((it, i) => ({ dim: it.dim, text: it.text, answer: answers[i] == null ? null : answers[i] + 1 })),
+    answers: ITEMS.map((it, i) => ({
+      dim: it.dim, a: it.a, b: it.b, aHigh: it.aHigh,
+      value: answers[i] == null ? null : answers[i] + 1,
+      valueLabel: answers[i] == null ? null : OPTIONS[answers[i]],
+      highScore: answers[i] == null ? null : highScore(it, answers[i]),
+    })),
     scores: s,
   };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
