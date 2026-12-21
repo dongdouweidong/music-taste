@@ -42,7 +42,7 @@ body { background: var(--paper); color: var(--ink); font: 17px/1.8 var(--sans); 
 .basis-list { display: flex; flex-direction: column; }
 .basis-list > div { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
 .basis-list b { font-family: var(--serif); font-weight: 600; font-size: 15px; white-space: nowrap; }
-.basis-list span { color: var(--muted); font-size: 12.5px; text-align: right; line-height: 1.6; }
+.basis-list span { color: var(--muted); font-size: 13px; text-align: right; line-height: 1.6; }
 .ref-link { display: inline-block; margin-top: 16px; color: var(--muted); font-size: 13px; text-decoration: none; letter-spacing: .04em; }
 .ref-link:hover { color: var(--accent); }
 .screen { display: none; }
@@ -67,7 +67,7 @@ body { background: var(--paper); color: var(--ink); font: 17px/1.8 var(--sans); 
 .prev:hover { color: var(--accent); }
 .result { padding-top: 22px; }
 .result .kicker { font-size: 12.5px; color: var(--muted); letter-spacing: .14em; }
-.result h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(32px, 4.6vw, 46px); line-height: 1.3; margin: 14px 0 16px; letter-spacing: .01em; }
+.result h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(28px, 4.6vw, 46px); line-height: 1.3; margin: 14px 0 16px; letter-spacing: .01em; }
 .result .lead { color: var(--ink-soft); font-size: 16.5px; line-height: 1.8; margin: 0 0 36px; }
 .dims { display: flex; flex-direction: column; gap: 17px; margin-bottom: 36px; }
 .dim .head { display: flex; justify-content: space-between; gap: 12px; font-family: var(--serif); font-size: 15px; margin-bottom: 7px; }
@@ -126,13 +126,13 @@ body { background: var(--paper); color: var(--ink); font: 17px/1.8 var(--sans); 
 
     <section class="basis">
       <h2>这个测试的依据</h2>
-      <p>五个维度来自音乐心理学里关于“人为什么会被声音打动”的几条研究线索，每类线索压缩成 3 道题。题目是对这些研究的通俗改写；它不是一份经过完整信效度检验的量表。</p>
+      <p>五个维度来自音乐心理学里关于“人为什么会被声音打动”的几条研究线索，两分钟版本中每类线索对应 3 道题。题目是对这些研究的通俗改写；它不是一份经过完整信效度检验的量表。</p>
       <div class="basis-list">
         <div><b>形式美感</b><span>加工流畅与音乐期待 · Reber et al. 2004; Huron 2006</span></div>
         <div><b>探索与理解</b><span>好奇心与信息寻求 · Kang et al. 2009; Litman 2005</span></div>
         <div><b>节奏与动作</b><span>节奏同步与听觉—运动耦合 · Large &amp; Snyder 2009; Patel &amp; Iversen 2014</span></div>
-        <div><b>情感与记忆</b><span>音乐情绪与自传体记忆 · Juslin &amp; Västfjäll 2008; Barrett et al. 2010</span></div>
-        <div><b>情境与身份</b><span>音乐、情境与社会认同 · Janata 2009; North &amp; Hargreaves 1999</span></div>
+        <div><b>情感与记忆</b><span>音乐情绪与自传体记忆 · Juslin &amp; Västfjäll 2008; Barrett et al. 2010; Janata 2009</span></div>
+        <div><b>情境与身份</b><span>音乐、情境与社会认同 · North &amp; Hargreaves 1999; Tekman &amp; Hortaçsu 2002</span></div>
       </div>
       <a class="ref-link" href="REFERENCES.md" target="_blank" rel="noopener">完整参考文献 →</a>
     </section>
@@ -174,32 +174,32 @@ body { background: var(--paper); color: var(--ink); font: 17px/1.8 var(--sans); 
       <button class="btn-ghost" id="copy">复制结果</button>
       <button class="btn-ghost" id="save">保存结果</button>
     </div>
-    <p class="note" style="margin-top:26px">每一题的两端是相反倾向；这里显示的是你更靠近哪一端。五个维度不是互斥的：你可以在不同程度上同时拥有它们，也会在不同情境下有所偏重。这只是描述，不是标签。</p>
+    <p class="note" style="margin-top:26px">每一题的两端是相反倾向；这里显示的是你更靠近哪一端，不是能力高低。五个维度不是互斥的：你可以在不同程度上同时拥有它们，也会在不同情境下有所偏重。这只是描述，不是标签。</p>
   </section>
 </div>
 
 <script>
 const DIMS = {
-  A: { name: '形式美感', desc: '你对音乐的整体形式很敏感：旋律、伴奏和段落安排是否协调。你喜欢听起来完整、舒展的歌。' },
-  B: { name: '探索与理解', desc: '你容易被新的声音吸引，也会留意歌曲是怎样搭建起来的。听歌对你来说，有一部分是“弄明白”。' },
-  C: { name: '节奏与动作', desc: '节拍、速度和推进感对你很重要。音乐一响，你的身体往往比意识先回应。' },
-  D: { name: '情感与记忆', desc: '你通过音乐体验情绪，也通过音乐保存记忆。歌词和旋律很容易把你带回某个具体的情境。' },
-  E: { name: '情境与身份', desc: '音乐常常和某个人、某个群体或某段经历绑在一起。它也让你确认自己是谁、属于哪里。' },
+  A: { name: '形式美感', desc: '这个维度看的是：旋律、伴奏和段落安排是否协调，对你有多重要。分数越高，越接近“重视整体形式”的一端。' },
+  B: { name: '探索与理解', desc: '这个维度看的是：新的声音、声音层次和歌曲构造对你有多大的吸引力。分数越高，越接近“喜欢探索与理解”的一端。' },
+  C: { name: '节奏与动作', desc: '这个维度看的是：节拍、速度和推进感在多大程度上驱动你的身体。分数越高，越接近“跟着节奏动”的一端。' },
+  D: { name: '情感与记忆', desc: '这个维度看的是：音乐在多大程度上唤起你的情绪、情境和回忆。分数越高，越接近“容易被音乐打动和带回过去”的一端。' },
+  E: { name: '情境与身份', desc: '这个维度看的是：音乐与故事、场景、人际经历及自我身份的联结程度。分数越高，越接近“音乐和情境、身份绑在一起”的一端。' },
 };
 // A/B 是每题两端的说法；aHigh 表示 A 端代表该维度较高的一端。
 const ITEMS = [
   { dim: 'A', a: '旋律和伴奏是否协调，会明显影响我喜不喜欢一首歌。', b: '只要旋律抓耳就够了；伴奏和旋律协不协调，我不太在意。', aHigh: true },
   { dim: 'B', a: '听到没听过的声音或声音处理方式，我会想继续听下去。', b: '听到陌生的声音，我通常会马上换回熟悉的歌。', aHigh: true },
   { dim: 'C', a: '听到节奏鲜明的歌，我的身体会自然跟着动。', b: '听节奏鲜明的歌时，我更愿意安静地听，身体不太会跟着动。', aHigh: true },
-  { dim: 'D', a: '情绪起来时，我常常找音乐来安放它。', b: '情绪起来时，我很少想到用音乐来调节。', aHigh: true },
-  { dim: 'E', a: '一首歌如果出现在我喜欢的故事、场景或时刻里，我会更容易喜欢它。', b: '一首歌被放在什么故事或场景里，基本不影响我喜不喜欢。', aHigh: true },
+  { dim: 'D', a: '情绪起来时，我常常找音乐来安抚自己。', b: '情绪起来时，我很少会用音乐来安抚自己。', aHigh: true },
+  { dim: 'E', a: '一首歌如果出现在我喜欢的故事、场景或时刻里，我会更容易喜欢它。', b: '一首歌被放在什么故事、场景或时刻里，基本不影响我喜不喜欢。', aHigh: true },
   { dim: 'A', a: '我不太在意歌曲有没有清楚的段落，随性一点更好。', b: '我喜欢段落清楚的歌：主题会反复出现，又有所变化。', aHigh: false },
   { dim: 'B', a: '我通常只听主旋律，不太留意其他层次的声音。', b: '我会留意歌曲里不同层次的声音怎样叠在一起。', aHigh: false },
   { dim: 'C', a: '我更喜欢速度慢一些、安静一些的歌。', b: '我更喜欢节奏快、能量充沛的歌。', aHigh: false },
-  { dim: 'D', a: '歌词和旋律很难让我特别投入。', b: '歌词里的情感和情境容易让我投入。', aHigh: false },
-  { dim: 'E', a: '我喜欢的歌主要靠它本身打动我，和谁分享、在哪个圈子流行关系不大。', b: '一首歌如果和某个人、某个群体或某段共同经历有关，我会对它更有感情。', aHigh: false },
+  { dim: 'D', a: '歌词和旋律不太容易让我产生共鸣。', b: '歌词和旋律很容易让我产生共鸣。', aHigh: false },
+  { dim: 'E', a: '我喜欢的歌主要靠它本身打动我；是谁分享的、在哪个圈子流行，关系不大。', b: '一首歌如果和某个人、某个群体或某段共同经历有关，我会对它更有感情。', aHigh: false },
   { dim: 'A', a: '一首歌整体结构完整、衔接自然，我会觉得它更美。', b: '一首歌哪怕结构不完整，只要有一个好听的片段就够了。', aHigh: true },
-  { dim: 'B', a: '我不太关心一首歌怎么做出来，听起来顺耳就行。', b: '我喜欢弄清一首歌是怎样一步步搭起来的。', aHigh: false },
+  { dim: 'B', a: '我不太关心一首歌是怎样一步步搭起来的，听起来顺耳就行。', b: '我喜欢弄清一首歌是怎样一步步搭起来的。', aHigh: false },
   { dim: 'C', a: '我能很快跟上歌曲的节拍。', b: '我常听不出歌曲的拍子在哪里。', aHigh: true },
   { dim: 'D', a: '听歌对我来说主要是当下的娱乐，很少联想到过去。', b: '听到某首歌，我会立刻想起过去的某个时刻。', aHigh: false },
   { dim: 'E', a: '我的歌单只是随手收藏，和我是什么样的人没有太大关系。', b: '我的歌单在某种程度上代表了我怎样看自己、属于哪些群体。', aHigh: false },
@@ -256,15 +256,31 @@ function scores() {
   for (const k in s) out[k] = s[k].reduce((a, b) => a + b, 0) / s[k].length;
   return out;
 }
+function topDimensions(s) {
+  const order = Object.keys(s).sort((a, b) => s[b] - s[a]);
+  const max = s[order[0]];
+  return order.filter((k) => Math.abs(s[k] - max) < 1e-9);
+}
+function summarizeTop(top) {
+  const names = top.map((k) => DIMS[k].name).join('、');
+  if (top.length === 5) return { title: '五个维度相差不大', lead: '五个维度之间的差距很小，没有哪一项明显更突出。' };
+  if (top.length === 4) return { title: '四项并列突出', lead: '并列的是：' + names + '。' };
+  if (top.length === 3) return { title: '三项并列突出', lead: '并列的是：' + names + '。' };
+  if (top.length === 2) return { title: names, lead: '这两项在你身上相对更突出。' };
+  return { title: DIMS[top[0]].name, lead: '这一项在你身上相对更突出。' };
+}
 function showResult() {
   const s = scores();
   const order = Object.keys(s).sort((a, b) => s[b] - s[a]);
+  const top = topDimensions(s);
+  const summary = summarizeTop(top);
   show('result');
-  $('resTitle').textContent = DIMS[order[0]].name + '，' + DIMS[order[1]].name;
-  $('resLead').textContent = '这两项在你身上相对更突出。';
-  $('dims').innerHTML = order.map((k, i) => {
+  $('resTitle').textContent = summary.title;
+  $('resLead').textContent = summary.lead;
+  $('dims').innerHTML = order.map((k) => {
     const pct = Math.round(((s[k] - 1) / 4) * 100);
-    return '<div class="dim' + (i < 2 ? ' top' : '') + '"><div class="head"><span>' + DIMS[k].name + '</span><span class="v">' + s[k].toFixed(1) + '</span></div><div class="track"><i class="fill" style="width:' + pct + '%"></i></div></div>';
+    const isTop = top.length < 5 && top.includes(k);
+    return '<div class="dim' + (isTop ? ' top' : '') + '"><div class="head"><span>' + DIMS[k].name + '</span><span class="v">' + s[k].toFixed(1) + '</span></div><div class="track"><i class="fill" style="width:' + pct + '%"></i></div></div>';
   }).join('');
   $('definition').innerHTML = order.map((k) => '<div class="item"><h3>' + DIMS[k].name + '</h3><p>' + DIMS[k].desc + '</p></div>').join('');
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -273,17 +289,29 @@ $('again').onclick = () => {
   answers = new Array(ITEMS.length).fill(null); cur = 0;
   show('quiz'); render();
 };
+function copyText(text, okMessage) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => alert(okMessage)).catch(() => prompt('复制这段文字：', text));
+  } else {
+    prompt('复制这段文字：', text);
+  }
+}
 $('copy').onclick = () => {
   const s = scores();
-  const order = Object.keys(s).sort((a, b) => s[b] - s[a]);
-  const text = '我的聆听倾向：' + DIMS[order[0]].name + ' · ' + DIMS[order[1]].name + '。你也来试试：' + location.href;
-  navigator.clipboard?.writeText(text).then(() => alert('已复制，可以粘贴发给朋友。')).catch(() => prompt('复制这段文字：', text));
+  const top = topDimensions(s);
+  let label;
+  if (top.length === 5) label = '五个维度相差不大';
+  else if (top.length >= 3) label = (top.length === 4 ? '四项' : '三项') + '并列突出（' + top.map((k) => DIMS[k].name).join('、') + '）';
+  else label = top.map((k) => DIMS[k].name).join('、');
+  copyText('我的聆听倾向：' + label + '。你也来试试：' + location.href, '已复制，可以粘贴发给朋友。');
 };
 $('save').onclick = () => {
   const s = scores();
+  const top = topDimensions(s);
   const data = {
     instrument: 'music_listening_quick_v3',
     exportedAt: new Date().toISOString(),
+    topDimensions: top,
     answers: ITEMS.map((it, i) => ({
       dim: it.dim, a: it.a, b: it.b, aHigh: it.aHigh,
       value: answers[i] == null ? null : answers[i] + 1,

@@ -82,7 +82,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
     <h2>你会得到什么</h2>
     <div class="benefits">
       <div class="benefit"><b>你的“声音指纹”</b><span>歌单整体偏明亮还是偏温暖、节奏感强不强、电子质感与动态起伏如何。</span></div>
-      <div class="benefit"><b>你的收藏结构</b><span>反复出现的歌手、你最集中的审美取向，以及歌单里那些长期不变的偏好。</span></div>
+      <div class="benefit"><b>你的收藏结构</b><span>反复出现的歌手，以及你的收藏里最突出的听感倾向。</span></div>
       <div class="benefit"><b>更清楚的自我认识</b><span>下一次按下播放键时，你会更知道自己为什么喜欢这种声音。</span></div>
     </div>
   </section>
@@ -121,9 +121,17 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 const SITE = 'https://dongdouweidong.github.io/music-taste/';
 const promptText = '请阅读 ' + SITE + 'AGENT.md，按里面的步骤帮我导出网易云的「我喜欢的音乐」，并生成 my_music_profile.json。完成后请告诉我文件保存在哪里。';
 document.getElementById('copyPrompt').onclick = () => {
-  navigator.clipboard?.writeText(promptText).then(() => alert('已复制，可以粘贴给你的 AI 助手。')).catch(() => prompt('复制这段文字：', promptText));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(promptText).then(() => alert('已复制，可以粘贴给你的 AI 助手。')).catch(() => prompt('复制这段文字：', promptText));
+  } else {
+    prompt('复制这段文字：', promptText);
+  }
 };
-document.getElementById('demo').onclick = (e) => { e.preventDefault(); renderSample(); };
+document.getElementById('demo').onclick = (e) => {
+  e.preventDefault();
+  renderSample();
+  document.getElementById('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
 
 function median(a) {
   if (!a.length) return null;
