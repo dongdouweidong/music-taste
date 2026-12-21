@@ -59,8 +59,8 @@ h1 .grad { color: var(--accent); }
 .btn:hover { transform: translateY(-1px); text-decoration: none; background: #5E2020; }
 .btn.ghost { background: #fff; color: var(--ink); border-color: var(--line); box-shadow: none; }
 .btn.ghost:hover { background: #FFFDF8; }
-.btn.rose { background: var(--accent-2); box-shadow: 0 8px 18px rgba(47,74,67,.16); }
-.btn.rose:hover { background: #253B35; }
+.btn.rose { background: var(--accent); box-shadow: 0 8px 18px rgba(122,46,46,.16); }
+.btn.rose:hover { background: var(--accent-dark); }
 .btn.small { padding: 8px 14px; font-size: 14px; border-radius: 10px; }
 .btn.block { width: 100%; }
 .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
