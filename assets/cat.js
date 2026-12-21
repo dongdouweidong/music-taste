@@ -1,4 +1,4 @@
-const DIMS = {
+﻿const DIMS = {
   A: {
     name: '形式美感', label: 'FORM', emoji: '🎼', short: '形式', tone: 'a', vibe: '耳朵的细节控',
     desc: '旋律和伴奏有没有对上？段落有没有呼吸？耳朵的细节雷达在这里。',
@@ -223,7 +223,7 @@ const screens = { home: $('home'), quiz: $('quiz'), result: $('result') };
 
 function show(name, keepScroll) {
   for (const k in screens) screens[k].classList.toggle('active', k === name);
-  $('topMeta').textContent = name === 'result' ? 'A 面 · 15 / 15' : name === 'quiz' ? 'A 面 · ON AIR' : 'B 面 · 主菜';
+  $('topMeta').textContent = name === 'result' ? '耳朵速写 · 15 / 15' : name === 'quiz' ? '耳朵速写 · ON AIR' : '歌单画像';
   if (!keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 $('start').onclick = () => {

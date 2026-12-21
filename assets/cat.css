@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --cream: #fff4dd;
   --paper: #fffdf6;
   --ink: #251d23;
@@ -514,3 +514,12 @@ p { margin: 0; }
 .b-promo-card:hover, .b-benefit-card:hover { transform: translateY(-4px) rotate(-.5deg); box-shadow: 5px 6px 0 rgba(0, 0, 0, .28); }
 .bp-track i { transform-origin: left; animation: barGrow .8s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Restored playful motifs, now serving the 歌单画像 hero */
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.bp-cat img { width: 108px; height: auto; border: 0; border-radius: 0; background: transparent; object-fit: contain; object-position: center; }
+.serious-compact { position: relative; margin-top: 25px; }
+.serious-washi { position: absolute; top: -13px; left: 22px; z-index: 2; padding: 4px 9px; border: 2px solid var(--ink); background: var(--mint); font: 700 11px/1 var(--round); transform: rotate(-2deg); box-shadow: 2px 2px 0 var(--ink); }
+@media (max-width: 620px) {
+  .bp-cat img { width: 86px; }
+}
