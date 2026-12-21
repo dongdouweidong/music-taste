@@ -1,4 +1,4 @@
-# AGENT.md — 给 AI 助手：生成用户的音乐画像文件
+# AGENT.md — 给 AI 助手：生成用户的歌单画像文件
 
 你是用户的 AI 助手。目标：在用户的电脑上读取网易云音乐的「我喜欢的音乐」歌单，生成一个 `my_music_profile.json`，交给用户拖进  
 **https://dongdouweidong.github.io/music-taste/advanced.html**  
@@ -17,7 +17,7 @@
 }
 ```
 
-`features` 是可选字段。没有它也能生成画像（只显示歌单概览）；有它则多一个「声音指纹」。
+`features` 是可选字段。没有它也能生成收藏结构（只显示歌单概览）；有它则多一个「听感底色」。
 
 ## 硬约束
 

@@ -129,7 +129,7 @@ function renderResult(scores) {
   document.getElementById('result').innerHTML = `
     <div class="card">
       <h2 style="margin-top:0">你的自评均值</h2>
-      <p class="note">下面是你在各个维度上的平均分（1–5，已处理反向题）。这些只是<b>你自己的自评</b>，没有常模、也不是诊断；请把它当成一次自我观察，而不是「你是什么样的人」的结论。</p>
+      <p class="note">下面是你在各个维度上的平均分（1–5，已处理反向题）。这些只是<b>你自己的自评</b>，没有常模，不构成诊断。请把它当成一次自我观察，不把它读成关于「你是什么样的人」的结论。</p>
       ${rows}
       <p class="note" style="margin-top:14px">已答题数：${answered}/${TOTAL}。如果没答完，分数会只按已答题目计算。</p>
     </div>`;
