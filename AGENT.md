@@ -1,104 +1,56 @@
-﻿# AGENT.md — 给 AI 助手：生成用户的歌单画像文件
+# AGENT.md · 本机生成歌单画像文件
 
-你是用户的 AI 助手。目标：在用户的电脑上读取网易云音乐的「我喜欢的音乐」歌单，生成一个 `my_music_profile.json`，交给用户拖进  
-**https://dongdouweidong.github.io/music-taste/advanced.html**  
-查看结果。
+在用户明确授权后，仅在其设备上操作本地网易云音乐「我喜欢的音乐」歌单。不要上传内容、通行凭据、数据库或音频到任何外部服务；不要读取其他人的账号、替换歌单或分析未授权内容。页面：[歌单画像](advanced.html)。
 
-## 最终产物
+## 目标
 
 ```json
-{
-  "songs": [
-    { "id": "123", "name": "歌名", "artists": ["歌手"], "album": "专辑" }
-  ],
-  "features": {
-    "123": { "pulse_clarity": 0.68, "spectral_centroid_hz": 2550, "spectral_flatness": 0.41, "dynamic_range_db": 18 }
-  }
-}
+{"songs":[{"id":"123","name":"虚构歌名","artists":["虚构艺人"],"album":"虚构专辑","albumId":"456"}],"features":{"123":{"rhythm_method":"spectral-change-events-v1","rhythm_analysis_frames":4300,"rhythm_analysis_duration_sec":99.846,"rhythm_status":"measured","spectral_event_count":160,"spectral_event_rate_per_sec":1.601,"duration_sec":100.0,"rhythm_span_fraction":0.9,"pulse_clarity":0.68,"spectral_event_repetition_per_min":106.2,"spectral_centroid_hz":2550,"spectral_flatness":0.41,"dynamic_range_db":18}}}
 ```
 
-`features` 是可选字段。没有它也能生成收藏结构（只显示歌单概览）；有它则多一个「听感底色」。
+普通导出为歌曲数组，直接在歌单画像页选择该文件便能生成收藏地图，无需合并或准备音频。专辑编号（albumId）为可选字段，来自歌曲本身的明确信息；无编号时不以同名专辑猜测身份。声音特征同样为可选项。
 
-## 硬约束
+## 1. 导出明确授权的「我喜欢的音乐」
 
-- 只读写本机；**不要上传任何用户数据**，不要把数据发给第三方服务。
-- 先复制 `webdb.dat` 到临时文件再读；**不要修改原始数据库**。
-- 未经用户同意不要安装软件。运行脚本前先说明需要 Python / numpy / ffmpeg。
-- 不要自动下载或分发音乐音频；声学特征是可选项，只在用户已有本地音频时计算。
-- 如果无法读取数据，如实说明，并让用户决定下一步。
+Windows 常见数据库目录：`%LOCALAPPDATA%\Netease\CloudMusic\Library\webdb.dat`。如不存在，请让用户确认客户端和路径；不要检索或导出其他歌单代替。用户可检查脚本后本地运行；不抓取账号、令牌或在线服务。
 
-## 步骤
-
-### 1. 找到网易云音乐的数据
-
-Windows 默认路径：
-
-```
-%LOCALAPPDATA%\Netease\CloudMusic\Library\webdb.dat
-```
-
-如果找不到，搜索名为 `webdb.dat` 的文件；或让用户确认网易云已安装并登录。其他系统请让用户确认数据路径，不要猜测。
-
-### 2. 导出「我喜欢的音乐」
-
-从本页下载脚本（或让用户下载）：
-
-- https://dongdouweidong.github.io/music-taste/tools/export_liked_songs.py
-
-PowerShell 示例：
+[通用本机导出脚本](tools/export_liked_songs.py) 使用 Python 3 标准库。先建立不冲突的唯一临时副本，再以只读模式查询标记为「我喜欢的音乐」的歌单及其歌曲元数据。按收藏标记或准确歌单名称匹配；两个条件指向不同歌单编号、无匹配或存在其他歧义时停止，临时副本自动清除，不修改原数据库。输出为本地 JSON 数组。
 
 ```powershell
-Invoke-WebRequest -Uri "https://dongdouweidong.github.io/music-taste/tools/export_liked_songs.py" -OutFile "export_liked_songs.py"
-python export_liked_songs.py --db "<webdb.dat 的完整路径>" --out "liked_songs.json"
+# 将上方同站点的导出脚本检查并保存至本机新文件夹后运行：
+python export_liked_songs.py --db "<用户授权的 webdb.dat 路径>" --out "liked_songs.json"
 ```
 
-脚本会：把数据库复制到临时文件 → 在 `web_playlist` 里找 `specialType == 5` 的「我喜欢的音乐」→ 从 `playlistTrackIds` 读取曲目 id → 从 `web_track`/`dbTrack` 取歌名、歌手、专辑。
+已有同名输出时选择新文件或由用户显式允许覆盖。工具不会自动安装软件。如数据库被占用，可请用户决定是否关闭应用后再试。导出成功后告诉用户本机 liked_songs.json 的保存位置：无需声音数据时直接导入该文件，流程结束。
 
-如果脚本失败，可按下表自己实现（SQLite）：
+## 2. 可选：处理用户合法持有的本地音频
 
-| 表 | 结构 / 用途 |
-|---|---|
-| `web_playlist` | `pid`, `playlist`（JSON；`specialType` 为 5 的是「我喜欢的音乐」） |
-| `playlistTrackIds` | `id`（歌单 id）, `jsonStr`（JSON，内含 `trackIds: [{id}]`） |
-| `web_track` | `tid`, `version`, `track`（JSON，含 `name`, `artists`, `album`） |
-| `dbTrack` | `id`, `jsonStr`（JSON，含 `name`, `artists`, `album`） |
-
-### 3. 可选：计算声学特征
-
-仅在用户**已有本地音频文件**时进行。脚本：
-
-- https://dongdouweidong.github.io/music-taste/tools/audio_features.py
+仅在用户实际提供已有本地音频的路径并授权时执行。不要下载音乐、绕过访问限制、兜售或分发音频。用 [通用本机声音特征工具](tools/audio_features.py) 处理已有文件；依赖 Python 3、NumPy 和 FFmpeg（工具会用 PATH 或用户指定位置），需要安装时先征得用户同意。每次在唯一临时目录解码，原文件不修改。
 
 ```powershell
-python audio_features.py --audio "<音频文件夹>" --out "features.json"
+# 将上方同站点的声音工具检查并保存至本机新文件夹后运行：
+python audio_features.py --audio "<用户授权的音频文件夹>" --out "features-verified.json"
 ```
 
-要求 `numpy`，以及可用的 `ffmpeg`（脚本会找 PATH、`FFMPEG_PATH` 或 `--ffmpeg` 参数）。文件建议用歌曲 id 命名，这样和 `liked_songs.json` 的 id 对得上。  
-如果用不了音频，**跳过这一步**，只输出 `songs`。
+仅处理已确认合法持有且确知对应曲目的本地文件；可使用以确切歌曲 id 命名的文件副本，确认每个文件名与对应歌单条目吻合后再合并。不要用歌曲名猜测编号或重命名用户源文件。若无法确认对应、无音频或分析失败，保留缺失数据，不补造。纯数字静音、非有限采样、两道完整分析窗内没有有效信号或过短的文件不提供声音特征；频谱变化事件相关字段还需要足够长的记录并满足特定检测条件，无法计算时留空。新工具附加 rhythm_method= spectral-change-events-v1 及分析帧数、时段和状态。合并时不要改写或编造这些字段，也不要把旧值伪装成新方法。未标版本的旧文件仍可读，但原始律动值独立呈现；每分钟频谱事件重复次数并非音乐 BPM。详见 [方法说明](METHODS.md)。有效录音的数学零值仍保留。无效曲目会单独跳过，不影响其他有效曲目。
 
-### 4. 合并成 `my_music_profile.json`
+## 3. 选做：成功提取声音后合并为本地画像文件
 
 ```python
 import json
-songs = json.load(open("liked_songs.json", encoding="utf-8"))
-try:
-    features = json.load(open("features.json", encoding="utf-8"))
-except FileNotFoundError:
-    features = {}
-json.dump({"songs": songs, "features": features},
-          open("my_music_profile.json", "w", encoding="utf-8"),
-          ensure_ascii=False, indent=1)
+from pathlib import Path
+songs = json.loads(Path("liked_songs.json").read_text(encoding="utf-8"))
+# 必须来自刚执行、且已确认每个编号对应曲目的那次本机提取。
+features_path = Path("features-verified.json")
+measured_features = json.loads(features_path.read_text(encoding="utf-8"))
+song_ids = {str(s["id"]) for s in songs}
+features = {k: v for k, v in measured_features.items() if k in song_ids}
+target = Path("my_music_profile.json")
+with target.open("x", encoding="utf-8") as out:
+    json.dump({"songs": songs, "features": features}, out, ensure_ascii=False, indent=1)
 ```
 
-### 5. 交付给用户
+如果输出已存在，选择别的文件名。告诉用户导出文件的本机位置；让用户在歌单画像页选中该文件。网页本机读取，不上传。没有有效曲目信息时如实报告，不能编造歌曲、音频特征或错选其他歌单。
 
-1. 告诉用户 `my_music_profile.json` 的完整路径；
-2. 让用户打开 https://dongdouweidong.github.io/music-taste/advanced.html ，把文件拖进页面；
-3. 如果当前环境具备浏览器控制能力且用户同意，可代为拖入并截图；否则只告诉用户路径即可。
 
-## 完成标准
-
-- `my_music_profile.json` 存在；
-- `songs` 非空，每首有 `id`、`name`；
-- 如果计算了 `features`，键是歌曲 id；
-- 用户已经知道文件在哪里、以及怎么在 advanced.html 里使用。
+Windows 工具只接受本机固定或可移除磁盘上的普通绝对或相对路径，不接受网络映射盘、UNC、设备名、符号链接、目录联接/重解析点、硬链接的输入文件、或非本机 FFmpeg。脚本下载需访问公开站，但脚本运行不上传数据；只使用用户授权、已安装、可信的本地工具。其他系统须确保路径和临时目录确实在本机磁盘，不接受网络挂载。

@@ -1,0 +1,46 @@
+
+/* B-only V9: visible return link, evidence-led within-collection contrast. */
+.bpage .v9-b-return-top{padding:25px 0 0;display:flex;justify-content:flex-start}
+.bpage .v9-b-return-top .return-sticker{min-height:40px;padding:7px 14px}
+.bpage .v9-b-summary,.bpage .v9-b-research{min-width:0;background:#352c57;border:1px solid #bb9bd6;border-radius:16px;padding:clamp(15px,3vw,32px);margin:18px 0;overflow-wrap:anywhere;color:#fff2ff}
+.bpage .v9-b-summary h3,.bpage .v9-b-research h2{font-size:clamp(22px,3vw,32px);line-height:1.35;margin:6px 0 12px;color:#fbe8ff}
+.bpage .v9-b-summary p,.bpage .v9-b-research p{font-size:14px;line-height:1.7;color:#efe6fa;margin:9px 0}
+.bpage .v9-b-summary .v9-b-summary-intro{font-size:clamp(15px,2vw,18px);color:#fef6ff;margin-bottom:16px}
+.bpage .v9-b-summary .v9-b-summary-note{font-size:12px;color:#e0d9f2}
+.bpage .v9-b-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.bpage .v9-b-song{min-width:0;border:1px solid #bba3d5;border-radius:10px;background:#433665;padding:11px;overflow-wrap:anywhere;line-height:1.45}
+.bpage .v9-b-song span,.bpage .v9-b-song strong,.bpage .v9-b-song small{display:block}
+.bpage .v9-b-song strong{font-size:clamp(16px,2vw,21px);color:#fff3fd;margin:3px 0}
+.bpage .v9-b-song span,.bpage .v9-b-song small{font-size:12px}
+.bpage .v9-b-song.pink{border-color:#ff9dcf}.bpage .v9-b-song.cyan{border-color:#92e7ed}
+.bpage .v9-b-song.pink span,.bpage .v9-b-ranks .pink,.bpage .v9-b-preview-pair .pink{color:#ffb6df}
+.bpage .v9-b-song.cyan span,.bpage .v9-b-ranks .cyan,.bpage .v9-b-preview-pair .cyan{color:#a8f0f3}
+.bpage .v9-b-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bpage .v9-b-lane{min-width:0;background:#41345d;border:1px solid #9685b6;border-radius:10px;padding:clamp(11px,1.8vw,18px);overflow-wrap:anywhere}
+.bpage .v9-b-lane h4{margin:0 0 3px;font-size:16px;color:#fff1fd}
+.bpage .v9-b-ref{display:block;font-size:11px;color:#d7d0e8}
+.bpage .v9-b-lane .v9-b-message{font-size:14px;color:#fff3fd}
+.bpage .v9-b-lane .v9-b-missing{font-size:13px;color:#e0d5eb}
+.bpage .v9-b-relative-track{height:18px;border-radius:7px;border:1px solid #9f89bc;background:#302749;position:relative;margin:8px 7px 5px;box-sizing:border-box}
+.bpage .v9-b-relative-track:before{content:"";position:absolute;left:50%;height:100%;width:1px;background:#8a7ca2}
+.bpage .v9-b-relative-track i{position:absolute;width:12px;height:12px;display:block;border-radius:50%;box-sizing:border-box;border:1px solid #f7efff;transform:translate(-50%,-50%)}
+.bpage .v9-b-relative-track i.pink{top:29%;background:#ff9fcb;box-shadow:0 0 7px #ff9fcb66}
+.bpage .v9-b-relative-track i.cyan{top:71%;border-radius:2px;background:#8de9e9;box-shadow:0 0 7px #8de9e966}
+.bpage .v9-b-relative-ends,.bpage .v9-b-ranks{display:flex;justify-content:space-between;gap:10px;min-width:0;font-size:11px;line-height:1.45}
+.bpage .v9-b-relative-ends span,.bpage .v9-b-ranks span{min-width:0;overflow-wrap:anywhere}
+.bpage .v9-b-relative-ends span:last-child,.bpage .v9-b-ranks span:last-child{text-align:right}
+.bpage .v9-b-relative-ends{color:#e2d6f1}
+.bpage .v9-b-ranks{margin:9px 0 0;font-size:12px;font-weight:600}
+.bpage .v9-b-research-link{display:inline-block;margin:8px 0;color:#b5f5f6;font-weight:700;line-height:1.6}
+.bpage .v9-b-research{scroll-margin-top:85px}
+.bpage .v9-b-research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+.bpage .v9-b-research-grid article{background:#463663;border:1px solid #a38abb;border-radius:10px;padding:15px;min-width:0}
+.bpage .v9-b-research-grid h3{color:#f4e9ff;margin:0 0 6px;font-size:17px}
+.bpage .v9-b-preview-pair{display:flex;flex-wrap:wrap;gap:10px;font-weight:700;font-size:14px;margin:12px 0}
+.bpage .v9-b-preview-lane{padding:8px 0;border-bottom:1px solid #aa94c250}
+.bpage .v9-b-preview-lane b{color:#e9dcfa;font-size:13px}
+.bpage .v9-b-mock p{font-size:12px;line-height:1.6;color:#e4d5ee}
+@media(max-width:780px){.bpage .v9-b-lanes,.bpage .v9-b-research-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:350px){.bpage .v9-b-pair{grid-template-columns:minmax(0,1fr)}.bpage .v9-b-return-top{padding-top:17px}}
+
+.bpage .v9-b-summary .v9-b-takeaway{padding:12px 14px;background:#483e66;border-left:3px solid #a9ecf0;border-radius:6px;color:#fff3fc;font-size:clamp(14px,1.6vw,16px);font-weight:600;margin:15px 0 12px}

@@ -2,7 +2,7 @@
 
 这份短版报告的五个维度借用以下研究线索；题目是对这些研究的通俗改写，不直接对应原量表。结果只用于自我观察，方法与边界见 [METHODS.md](METHODS.md)。
 
-每组的条目分为 **理论启发** 与 **邻近领域**。标为“启发”表示它们为频道或题目提供概念线索，不表示题目经过原量表验证；逐题来源与“无直接对应”的说明见 [METHODS.md](METHODS.md)。末尾另列背景阅读，不作为频道来源。
+每组的条目分为 **理论启发** 与 **邻近领域**。标为“启发”表示它们为频道或题目提供概念线索，不表示题目经过原量表验证；按五个主题及具体题序的概念启发与原创延伸说明见 [METHODS.md](METHODS.md)。末尾另列背景阅读，不作为频道来源。
 
 ## 1. 形式美感：加工流畅与音乐期待
 
@@ -50,4 +50,30 @@
 - 本工具的五维框架与 Rentfrow & Gosling (2003) 以及 Rentfrow, Goldberg & Levitin (2011) 的 MUSIC 音乐偏好五因素模型不同；它组织的是聆听方式，不测量流派偏好。
 - 题目采用“双端说法”的形式：每题给出两个相反倾向，选更接近自己的一端；方向在 A/B 两侧都有分布，计分时统一到同一方向。
 - 第 03 维度的第 13 题是自评节拍把握，受练习、自信和情境影响；报告同时显示三个分项，不把它当作客观能力测验。
-- 完整版问卷（`survey.html`）包含更多条目，用于更细致的研究性探索；它保留虚拟歌手/角色专项模块，定位为研究附件。
+- 完整版问卷（旧入口 `survey.html`，现为 `deep/`）包含更多条目，用于更细致的体验式探索；保留虚拟歌手/角色专项模块与逐题证据。
+
+
+## 完整体验新增的概念线索（非原量表复刻）
+
+- Graf & Landwehr (2015), Pleasure–Interest Model of Aesthetic Liking：[PIA 理论](https://doi.org/10.1177/1088868315574978)。用于区别加工容易与探索兴趣的概念，不能当作已验证音乐量表。
+- Mas-Herrero et al. (2013), 音乐奖赏体验：[BMRQ 邻近研究](https://doi.org/10.1525/mp.2013.31.2.118)。
+- Saarikallio (2012), 音乐情绪调节：[B-MMR 邻近研究](https://doi.org/10.1525/mp.2012.30.1.97)。
+- Schäfer et al. (2013), 音乐聆听的心理功能：[研究文章](https://doi.org/10.3389/fpsyg.2013.00511)。
+- Witek et al. (2014), 律动、切分和动作愉悦：[研究文章](https://doi.org/10.1371/journal.pone.0094446)。
+- Janata (2009), 音乐与自传体记忆：[研究文章](https://doi.org/10.1093/cercor/bhp008)；Barrett et al. (2010), 音乐怀旧：[研究文章](https://doi.org/10.1037/a0019006)。
+- Healthy-Unhealthy Music Scale (2015)：[HUMS 邻近研究](https://doi.org/10.1111/camh.12109)。本站访谈用来描述用途，不将某种策略贴健康或病理标签。
+
+音色数据方法：librosa [spectral centroid](https://librosa.org/doc/1.1.0/api/generated/librosa.feature.spectral_centroid.html)、[spectral flatness](https://librosa.org/doc/0.11.0/generated/librosa.feature.spectral_flatness.html) 的术语说明；项目的本机工具实现自己的采样、频谱与中位比较。
+
+以上来源均为理论与概念参考，本站所有题目为原创探索性自评或改写。没有外部常模或验证系数；详见 [方法与边界](METHODS.md)。
+
+## V5 选填原创试听设计的补充参考
+
+- Graf, L. K. M., & Landwehr, J. R. (2015). A dual-process perspective on fluency-based aesthetics: The pleasure-interest model of aesthetic liking. *Personality and Social Psychology Review, 19*(4), 395–410. https://doi.org/10.1177/1088868315574978 。该模型提供愉悦与兴趣可区分的美学理论线索；本站并未验证该理论或测量原量表。
+- Witek, M. A. G., Clarke, E. F., Wallentin, M., Kringelbach, M. L., & Vuust, P. (2014). Syncopation, body-movement and pleasure in groove music. *PLoS ONE, 9*(4), e94446. https://doi.org/10.1371/journal.pone.0094446 。该研究为并置节奏编排与主观体验提供线索。本站的弱拍移位合成音序不是原论文刺激，不据此推断每人的最佳切分或运动能力。
+
+试验材料为本机原创音序，只有 6 个匹配配对，呈现个体内本轮评分的描述性对比。无常模、推断统计或客观音乐能力测试；具体数字信号及分析方法见 [METHODS.md](METHODS.md)。
+
+## V6 试听证据解释的情境依据
+
+- Greb, F., Steffens, J., & Schlotz, W. (2019). Modeling music-selection behavior in everyday life: A multilevel statistical learning approach and mediation analysis of experience sampling data. *Frontiers in Psychology, 10*, 390. https://doi.org/10.3389/fpsyg.2019.00390 。119 位参与者使用移动端每日情境抽样；研究提示实际音乐选择与具体情况有关，不能把本站一次短音序评分直接解释成固定人格。研究中的群体数据未用于本站计分、删一检查或常模。

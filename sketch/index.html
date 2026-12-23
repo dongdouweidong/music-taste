@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' data: blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'">
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>音乐速写 · Neko电台</title>
+  <meta name="description" content="用 15 道题，画一张听歌偏好速写。">
+  <link rel="icon" href="../assets/favicon-flat.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../report.css">
+  <link rel="stylesheet" href="../v3.css">
+  <link rel="stylesheet" href="../v4.css">
+  <link rel="stylesheet" href="../v9.css">
+  <link rel="stylesheet" href="../sketch-v9.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="station-edge" aria-hidden="true"><i></i><i></i><i></i></span>
+      <a class="brand" href="../" aria-label="Neko电台首页">
+        <img class="brand-paw" src="../assets/paw-flat.svg" alt="" width="42" height="42">
+        <span>Neko电台</span>
+      </a>
+      <span class="topbar-tagline" aria-hidden="true">暮色频道</span>
+      <span class="sr-only">暮色频道，FM 92.2，正在播出。</span>
+      <div class="station-status" aria-hidden="true">
+        <span class="station-freq">FM 92.2</span>
+        <span class="station-eq"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="station-on">ON AIR</span>
+      </div>
+    </div>
+  </header>
+<main class="shell quiz"><section aria-labelledby="title">
+<div class="qtop"><div><a class="return-sticker" href="../#a-entry"><span aria-hidden="true">⌂</span> 返回电台</a><h1 id="title">音乐速写</h1></div><img id="quiz-mascot" data-sketch-art="quiz" src="../assets/cat-v9-a-quiz.png" width="448" height="503" decoding="async" alt=""></div>
+<div id="questions">
+<div class="sketch-progress-head"><p id="counter" tabindex="-1"></p><p id="answered-count"></p></div><progress id="quiz-progress" max="15" value="0" aria-label="已回答题数"></progress>
+<p class="sketch-jump" id="missing-panel" hidden><span id="missing-status"></span><button type="button" id="jump-missing">补答第一道漏题</button></p>
+<p id="quiz-notice" class="sketch-notice" role="status" aria-live="polite"></p>
+<div id="question-card">
+<h2>听歌的时候，哪边更像你？</h2>
+<p class="privacy-line">这两种描述并非严格互斥。凭此刻的感受选更接近的一边；两边接近或难以决定可选中间档。点选后会自动进入下一题，也可暂时跳过，最后补齐。</p>
+<div class="poles"><p id="one"></p><p id="two"></p></div>
+<div id="answers" role="group" aria-label="从完全 A 到完全 B 选一档"></div>
+</div>
+<div class="qnav sketch-nav"><button type="button" id="back" class="sketch-back"><span aria-hidden="true">←</span> 上一题</button><button type="button" class="btn btn-primary sketch-next" id="next">跳过，下一题 <span aria-hidden="true">→</span></button></div>
+</div>
+<div id="reading" hidden><header class="sketch-result-hero"><div><p class="sketch-result-kicker">FM 92.2 · 你的聆听速写</p><h2 tabindex="-1">这一轮，你的听歌偏好</h2><p id="lead"></p></div><figure data-sketch-art="result" class="sketch-result-art"><img src="../assets/cat-v9-a-result.png" width="448" height="560" decoding="async" alt="黄发猫耳主持举着音乐速写报告"></figure></header>
+<div id="dims"></div><p class="sketch-method-note">小小的说明：每个频道汇总三个选择，百分比仅是本轮相对倾向的换算，不代表人口百分位或人格分数。每个分项只有一题；细微差异未必稳定。这份趣味速写不是心理诊断。</p>
+<div class="qnav result-actions"><button id="restart" class="btn btn-primary">重新画一张</button><a class="return-sticker research-sticker-link" href="../#research"><span aria-hidden="true">▤</span> 查阅研究来源</a><a class="return-sticker" href="../#a-entry"><span aria-hidden="true">⌂</span> 返回电台</a></div></div>
+</section></main><script src="../sketch.js"></script></body></html>
+
+
+

@@ -1,0 +1,66 @@
+/* V9 A: independent questionnaire and listening-sketch result */
+.quiz [hidden]{display:none!important}
+.quiz .qtop{align-items:flex-end}
+.quiz .qtop #quiz-mascot{object-fit:contain}
+.quiz .sketch-progress-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.quiz #counter{min-width:0;margin:8px 0;color:#f6ddff;font-weight:750;outline-offset:5px}
+.quiz #answered-count{margin:8px 0;white-space:nowrap;font-size:.88rem;color:#e9d9f3;font-weight:650}
+.quiz #quiz-progress{width:100%;height:10px;accent-color:#9868b0}
+.quiz .sketch-jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0;padding:8px 11px;background:#fff6d7;border:1px solid #d8b867;border-radius:11px;color:#6b4b27;font-size:.88rem}
+.quiz #jump-missing{min-height:36px;border:1px solid #986632;border-radius:8px;background:#fff;color:#674016;padding:6px 11px;font-weight:750;cursor:pointer}
+.quiz .sketch-notice{margin:10px 0;color:#8c4b25;background:#fff5d1;border-left:3px solid #c79e4b;padding:9px 12px;font-weight:650;font-size:.9rem}
+.quiz .sketch-notice:empty{display:none}
+.quiz #question-card{padding-top:8px}
+.quiz #question-card.sketch-enter{animation:sketch-enter .24s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sketch-enter{from{opacity:.83;transform:translateX(5px)}to{opacity:1;transform:none}}
+.quiz #answers button{min-height:48px;transition:background .16s,border-color .16s,box-shadow .16s,transform .16s;position:relative}
+.quiz #answers button[aria-pressed="true"]{border-color:#754b92!important;box-shadow:inset 0 0 0 2px #754b92!important;transform:translateY(-1px)}
+.quiz #answers button[aria-pressed="true"]::after{content:"✓";position:absolute;right:5px;top:0;font-size:12px;line-height:1.8;color:inherit}
+.quiz .sketch-nav{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.quiz .sketch-back,.quiz .sketch-next{min-height:47px;cursor:pointer;font-weight:750}
+.quiz .sketch-back{padding:10px 18px;border-radius:11px;border:1px solid #b4a1bd;color:#573b65;background:#f4eef8;box-shadow:none}
+.quiz .sketch-back:hover:not(:disabled){background:#e9d9f4}
+.quiz .sketch-back:disabled{opacity:.5;cursor:not-allowed}
+.quiz .sketch-next{min-width:min(186px,100%);border-radius:11px}
+.quiz #answers button:focus-visible,.quiz .sketch-back:focus-visible,.quiz .sketch-next:focus-visible,.quiz #jump-missing:focus-visible,.quiz .sketch-facet-details>summary:focus-visible{outline:3px solid #8954ad;outline-offset:3px}
+.quiz .sketch-result-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,210px);gap:20px;align-items:center;padding:18px 0 24px}
+.quiz .sketch-result-kicker{font-weight:800;color:#ffdc9c;font-size:.85rem;letter-spacing:.06em;margin:0 0 9px}
+.quiz .sketch-result-hero h2{margin:0 0 9px}
+.quiz .sketch-result-art{margin:0;min-width:0;display:grid;place-items:center}
+.quiz .sketch-result-art img{width:100%;max-height:190px;object-fit:contain;display:block}
+.quiz .sketch-art-placeholder{width:104px;aspect-ratio:1;display:grid;place-items:center;font-size:54px;color:#9568a8;background:#fff5ce;border:2px dashed #c7a2cf;border-radius:50%}
+.quiz #dims{display:grid;gap:24px}
+.quiz #dims>.channel-sides{padding:clamp(17px,3vw,28px);border-radius:15px;border:1px solid #d5bbdb;box-shadow:0 3px 0 #2d1748}
+.quiz #dims>.channel-sides>h3{font-size:clamp(21px,3.2vw,27px);margin:0 0 16px}
+.quiz #dims>.channel-sides>.result-interpretation{font-size:1rem!important;line-height:1.85!important;background:transparent;padding:3px 0 3px 12px;margin:15px 0 17px!important;color:inherit}
+.quiz .sketch-facet-details{border:0;background:transparent;box-shadow:none;padding:6px 0 0;margin-top:10px}
+.quiz .sketch-facet-details>summary{font-size:.91rem;font-weight:700;color:inherit;cursor:pointer;padding:9px 0;list-style-position:inside}
+.quiz .sketch-facet-list{padding-left:16px;border-left:2px solid #c2accf;margin:6px 0 10px;display:grid;gap:14px}
+.quiz .sketch-facet-list>.facet-sides{background:transparent;border:0;border-bottom:1px solid #c2accf55;border-radius:0;box-shadow:none;padding:2px 0 14px;margin:0}
+.quiz .sketch-facet-list>.facet-sides:last-child{border-bottom:0}
+.quiz .sketch-facet-list h4{font-size:.9rem;margin:0 0 7px;font-weight:650}
+.quiz .sketch-facet-list .bipolar-labels{font-size:.78rem}
+.quiz .sketch-facet-list .bipolar-track{height:7px}
+.quiz .sketch-facet-list .bipolar-marker{transform:translate(-50%,-50%) scale(.75);transform-origin:center}
+.quiz .sketch-facet-list .bipolar-verdict{font-size:.78rem}
+.quiz .sketch-facet-list .result-interpretation{font-size:.86rem!important;font-weight:400!important;background:transparent;color:inherit;border:none;padding:0;margin:7px 0 0!important;line-height:1.65!important}
+.quiz .sketch-research-link{font-size:.82rem;display:inline-block;margin:5px 0 2px 17px;text-decoration:underline;text-underline-offset:3px}
+.quiz .sketch-summary{margin-top:7px;padding:24px;border-radius:16px}
+.quiz .sketch-summary h3{font-size:clamp(23px,3.5vw,30px);margin-bottom:13px}
+.quiz .sketch-summary .result-interpretation{background:none;border:none;padding-left:0;font-size:1.04rem!important;line-height:1.82!important}
+.quiz .sketch-summary-note,.quiz .sketch-method-note{font-size:.8rem!important;line-height:1.6!important;font-weight:400;margin:10px 0 0;opacity:.86}
+.quiz .sketch-method-note{padding-top:17px;border-top:1px solid #d6c9e2}
+.quiz .result-actions{margin-top:20px}
+@media(max-width:600px){.quiz .sketch-result-hero{grid-template-columns:minmax(0,1fr) minmax(80px,116px);gap:9px;padding:12px 0 17px}.quiz .sketch-result-art img{max-height:124px}.quiz .sketch-art-placeholder{width:72px;font-size:38px}.quiz .sketch-back{padding:9px 12px}.quiz .sketch-next{min-width:min(155px,100%)}.quiz .sketch-facet-list{padding-left:10px}.quiz .sketch-summary{padding:19px}.quiz #dims{gap:18px}.quiz #counter{font-size:.87rem}.quiz #answered-count{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){.quiz #question-card.sketch-enter{animation:none}.quiz #answers button,.quiz #answers button[aria-pressed="true"]{transition:none;transform:none}}
+
+/* Keep the compact result illustration beside the title, not the full explanation. */
+@media(max-width:400px){
+ .quiz .sketch-result-hero{grid-template-columns:minmax(0,1fr) 68px;grid-template-rows:auto auto auto;gap:5px 10px;align-items:start;padding:12px 0 16px}
+ .quiz .sketch-result-hero>div{display:contents}
+ .quiz .sketch-result-hero .sketch-result-kicker{grid-column:1;grid-row:1;margin:0}
+ .quiz .sketch-result-hero h2{grid-column:1;grid-row:2;margin:0;align-self:center;text-wrap:balance}
+ .quiz .sketch-result-hero #lead{grid-column:1/-1;grid-row:3;margin:6px 0 0}
+ .quiz .sketch-result-hero .sketch-result-art{grid-column:2;grid-row:1/3;align-self:center}
+ .quiz .sketch-result-hero .sketch-result-art img{width:68px;height:84px;max-height:none;object-fit:contain}
+}

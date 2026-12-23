@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' data: blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'">
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>歌单画像 · 当你听歌时，在听什么 · Neko电台</title>
+  <meta name="description" content="歌单画像：从网易云「我喜欢的音乐」导出的歌单文件读收藏结构；文件里带着声音数据时，再补一层听感底色。文件在本机读取。">
+  <link rel="icon" href="../assets/favicon-flat.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../report.css">
+  <link rel="stylesheet" href="../v3.css">
+  <link rel="stylesheet" href="../v4.css">
+  <link rel="stylesheet" href="../v9.css">
+  <link rel="stylesheet" href="./v9-b.css">
+  <link rel="stylesheet" href="../portrait-model.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="station-edge" aria-hidden="true"><i></i><i></i><i></i></span>
+      <a class="brand" href="../" aria-label="Neko电台首页">
+        <img class="brand-paw" src="../assets/paw-flat.svg" alt="" width="42" height="42">
+        <span>Neko电台</span>
+      </a>
+      <span class="topbar-tagline" aria-hidden="true">暮色频道</span>
+      <span class="sr-only">暮色频道，FM 92.2，正在播出。</span>
+      <div class="station-status" aria-hidden="true">
+        <span class="station-freq">FM 92.2</span>
+        <span class="station-eq"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="station-on">ON AIR</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell bpage">
+    <nav class="v9-b-return-top" aria-label="返回导航"><a href="../" class="return-sticker"><span aria-hidden="true">←</span> 返回首页</a></nav>
+    <section class="bhero">
+      <div class="bhero-copy"><div class="hero-kicker"><span class="kicker-dot"></span>歌单画像 · PLAYLIST PORTRAIT</div>
+        <h1>当你听歌时，<br><span class="hl">在听什么？</span></h1>
+        <h2 class="bhero-offer">你的歌单，<br><span class="hl-offer">先你一步给你画了张像</span>。</h2>
+        <p class="bhero-text">从网易云「我喜欢的音乐」导出的歌单，读出一份真实收藏自己的声音世界。文件带声音数据时，还能看见音色的明暗、谱变化的重复线索和强弱的起伏。</p>
+        <div class="bhero-actions"><a class="btn btn-primary" href="#import">导入我的歌单 <span aria-hidden="true">↓</span></a><button type="button" class="btn btn-outline demo">用示例试读</button></div>
+        <div class="prerequisite"><span class="prerequisite-mark" aria-hidden="true">✧</span><p>歌单文件留在当前设备，浏览器完成分析。</p></div>
+      </div>
+      <div class="bhero-art"><div class="bhero-halo" aria-hidden="true"></div><figure class="bhero-cat"><picture><source type="image/webp" media="(min-resolution: 1.5dppx)" srcset="../assets/v4-studio-2x.webp 2x"><img src="../assets/v4-studio.jpg" srcset="../assets/v4-studio.jpg 1x" decoding="async" width="720" height="750" alt="红发猫娘戴专业监听耳机，在有悬臂麦克风与棚灯的录音室调节音频控制台"></picture><figcaption class="speech">喵会先整理你常听的收藏，再看声音里藏着怎样的明暗与重复变化。</figcaption></figure></div>
+    </section>
+    <section class="sample-section b-showcase" id="b-sample">
+      <div class="sample-copy">
+        <div class="eyebrow">DEMO BROADCAST / 从收藏读到声音</div>
+        <h2>一份歌单怎样<br>变成听得见的画像？</h2>
+        <p>带着一份歌单来，喵会先整理收藏脉络，再读文件里已有的声音。两步都来自你提供的真实数据。</p>
+        <div class="b-feature-road">
+          <article><span aria-hidden="true" class="b-road-icon">◉</span><div><h3>收藏脉络</h3><p>从同一艺人的多曲相遇，到一曲一遇的收藏脉络；合唱曲也按一首收藏归组。</p></div></article>
+          <article><span aria-hidden="true" class="b-road-icon">∿</span><div><h3>声音轮廓与变化事件</h3><p>文件有足量共同有效声音特征时，估计多变量关系、艺人影响和稳定性，并以实际曲目标注声音空间。不同谱变化方法分开；无需声音数据也可读收藏地图。</p></div></article>
+          <article><span aria-hidden="true" class="b-road-icon">✧</span><div><h3>本机读数</h3><p>根据文件的实际内容生成可解释读数。本站浏览器不上传歌单，外部 AI 导出流程需要你自己确认隐私设置。</p></div></article>
+        </div>
+        <button type="button" class="btn btn-outline demo">试读完整示例报告 <span aria-hidden="true">→</span></button>
+      </div>
+      <article class="showcase-record" aria-label="虚构歌单的多变量声音空间示意">
+        <div class="showcase-head"><div><span class="eyebrow">PLAYLIST FROM FM 92.2</span><h3>虚构的七十二首</h3><p>运行完整演示 · 72 首 / 12 位虚构艺人</p></div><span class="showcase-badge">DEMO</span></div>
+        <div class="showcase-vinyl" aria-hidden="true"><div class="vinyl-disc"><i></i><b>FM<br>92.2</b></div><div class="vinyl-sleeve"><span>LISTENING<br>PORTRAIT</span><div class="sleeve-pulse"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>声音轮廓概念示意</small></div></div>
+        <div class="showcase-traits v9-b-mock">
+          <strong>声音组合不止一个指标</strong><p>二维图是读图示意，实际载荷、关联、组间收缩与稳定性由下方演示或上传后计算。</p>
+          <svg viewBox="0 0 340 170" role="img" aria-label="示意多维声音空间：点表示曲目，粉点接近整体组合，青点离整体较远" class="b-model-preview-svg">
+            <rect x="22" y="10" width="296" height="142" rx="8" class="model-plot-bg"/>
+            <path d="M22 81H318M170 10V152" class="model-plot-axis" fill="none"/>
+            <g class="model-observation"><circle cx="65" cy="122" r="4"/><circle cx="79" cy="107" r="4"/><circle cx="109" cy="104" r="4"/><circle cx="121" cy="88" r="4"/><circle cx="137" cy="98" r="4"/><circle cx="154" cy="65" r="4"/><circle cx="183" cy="96" r="4"/><circle cx="196" cy="69" r="4"/><circle cx="217" cy="61" r="4"/><circle cx="243" cy="47" r="4"/><circle cx="262" cy="60" r="4"/></g>
+            <circle cx="171" cy="79" r="7" class="model-center"/><circle cx="291" cy="27" r="7" class="model-far"/>
+            <text x="170" y="166" text-anchor="middle" class="model-plot-text">声音维度 1（示意）</text>
+          </svg>
+          <p>粉点接近整体组合，青点偏离整体，均不是好坏或偏好得分。按真实数据评估艺人影响和方向是否稳定。</p>
+        </div>
+      </article>
+    </section>
+    <section class="flow-panel" id="b-flow">
+      <div class="flow-head">
+        <div class="eyebrow">PLAYLIST GUIDE · 本机分析</div>
+        <h2>从收藏到画像</h2>
+        <p>已有歌单文件可直接进入第二步，不必准备音频。请先了解所选 AI 助手的隐私设置，再决定是否请它导出歌单。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>复制指令，交给 AI 助手</h3>
+          <p>把下面这段贴给能操作你电脑文件的 AI 助手，例如 DeepSeek Harness、Claude Code。请先让它查看下方的本机导出指南，按步骤生成一份歌单文件。</p>
+          <code class="prompt-code" id="promptText">请先阅读本页的本机导出指南，按里面的步骤帮我导出网易云的「我喜欢的音乐」。不上传歌单、音频或凭据。完成后请告诉我文件保存在哪里。</code>
+          <div class="step-action"><button class="copy-pill" type="button" id="copyPrompt">复制这段指令</button><a class="step-note" id="agentGuide" href="../AGENT.md">本机导出指南</a></div>
+        </div>
+      </div>
+      <div class="step" id="import">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <img src="../assets/cat-v9-b-import.png" class="v9-context-mascot v9-upload-mascot" width="448" height="489" alt="" aria-hidden="true" decoding="async">
+          <h3>选择歌单文件</h3>
+          <p>选一份已导出的歌单，或把文件拖进下方。普通歌单直接读出收藏地图；歌单含声音数据时，自动补充听感底色。若你另有合法持有的本地音频，可按 <a href="../AGENT.md">本机声音提取指南</a> 选做。</p>
+          <label class="dropzone" for="fileInput">
+            <img src="../assets/paw-flat.svg" alt="" width="52" height="52">
+            <b>选择歌单文件</b>
+            <span>也可以拖进来 · 在本机读取 · 上限 16 MB</span>
+            <input class="sr-only" id="fileInput" type="file" aria-describedby="filePicked">
+          </label>
+          <span class="step-note file-picked" id="filePicked" role="status"></span>
+          <button type="button" class="copy-pill demo">用虚构歌单试读</button>
+        </div>
+      </div>
+    </section>
+    <section id="report" tabindex="-1" aria-label="歌单画像报告" hidden>
+      <div class="v9-report-mascot-wrap"><img src="../assets/cat-v9-b-result.png" class="v9-context-mascot v9-result-mascot" width="448" height="473" alt="" aria-hidden="true" decoding="async"></div>
+      <div id="portrait"></div>
+      <div class="controls">
+        <a class="btn btn-outline" href="#import">换一份歌单 ↑</a>
+        <button type="button" class="copy-pill" id="forget" hidden>清除本次画像</button>
+        <a href="#b-method">查看读数说明 ↓</a>
+      </div>
+    </section>
+
+    <section class="v9-b-research" id="b-research">
+      <div class="eyebrow">RESEARCH QUESTION / 从声音到人</div>
+      <h2>收藏的声音，怎样进入偏好研究？</h2>
+      <p>歌单给我们的是你已经收藏的音乐：它记录可观察的声学属性与收藏构成。若想进一步知道你为什么偏爱某种声音，需要与未收藏的音乐、同一人反复选择的结果、听歌情境或独立的试听观察作对照。</p>
+      <div class="v9-b-research-grid">
+        <article><h3>音乐偏好怎样形成</h3><p>听觉经验、熟悉度、期待与情境都是可检验的解释方向，歌单中的声学属性可作为研究输入。</p></article>
+        <article><h3>音乐为何与人有关</h3><p>音乐的进化起源、社会联结与认知功能属于研究假设，需要跨文化、行为或其他独立证据。</p></article>
+        <article><h3>声音与个体差异</h3><p>人格或认知特质的统计关联需要独立测量、对照样本和验证；收藏文件本身不足以预测个人特质。</p></article>
+      </div>
+      <p>本页先把收藏中能观察到的证据讲清楚，保留数据缺失及不确定性；不替你作心理结论。</p>
+    </section>
+
+    <section class="notes notes-v4" id="b-method">
+      <div class="notes-head"><div><div class="eyebrow">READING NOTES</div><h2>读数说明 · 猫猫的四张便笺</h2></div></div>
+      <p class="notes-intro">以下四张便笺介绍声音轮廓和谱变化数据的读法。不同计算版本的重复线索分开呈现。所有可视读数按本机歌单自身的有效曲目描述，不使用其他人的收藏统计，也不作好坏评分、人格百分位或类型推断。</p>
+      <div class="reading-cards">
+        <article class="reading-note-card"><span class="note-icon">∿</span><h3>频谱变化事件</h3><p>频谱幅度的正向变化越过门槛、形成完整区段时记为事件。事件数、重复线索、间隔规则时的每分钟次数和首末时段占比各自读数，不等于音乐节拍或听者能力。</p>
+          <svg class="note-viz" viewBox="0 0 220 76" role="img" aria-label="示意：不规则的频谱变化对比重复出现的频谱变化"><g fill="none" stroke="#c083c4" stroke-width="3"><path d="M7 45l8 -15 10 26 10 -12 8 3 9 -20 10 25 14 -12 12 4 12 -18"/></g><g fill="none" stroke="#8debf1" stroke-width="3"><path d="M120 45l8 -22 9 22 8 -22 9 22 8 -22 9 22 8 -22 9 22 8 -22 9 22"/></g><path d="M107 7V66" stroke="#cdb6e4" stroke-dasharray="3 4"/></svg>
+          <div class="note-endpoints"><span>变化较分散</span><span>变化更重复</span></div></article>
+        <article class="reading-note-card"><span class="note-icon">◒</span><h3>明亮度</h3><p>频谱质心描述能量集中在较低还是较高的频率范围，而非歌曲音量。</p>
+          <svg class="note-viz" viewBox="0 0 220 76" role="img" aria-label="示意：低频一端较暗、高频一端较明亮"><defs><linearGradient id="spectral-v4"><stop stop-color="#68549c"/><stop offset="1" stop-color="#ffb5df"/></linearGradient></defs><rect x="7" y="18" width="206" height="40" rx="12" fill="url(#spectral-v4)"/><g fill="#f0e9ff" opacity=".75"><rect x="15" y="34" width="4" height="13"/><rect x="30" y="27" width="4" height="27"/><rect x="46" y="23" width="4" height="35"/><rect x="64" y="30" width="4" height="19"/><rect x="157" y="30" width="4" height="19"/><rect x="174" y="23" width="4" height="35"/><rect x="190" y="27" width="4" height="27"/><rect x="205" y="34" width="4" height="13"/></g></svg>
+          <div class="note-endpoints"><span>频谱偏低</span><span>频谱偏高</span></div></article>
+        <article class="reading-note-card"><span class="note-icon">▦</span><h3>音色纹理</h3><p>频谱平坦度描绘不同频率能量分布的形状；更高通常更接近噪声样，不能用它判定电子乐或编曲。</p>
+          <svg class="note-viz" viewBox="0 0 220 76" role="img" aria-label="示意：频谱能量集中与较均匀分布"><g fill="#ce96d6"><rect x="10" y="49" width="10" height="15"/><rect x="25" y="41" width="10" height="23"/><rect x="40" y="9" width="10" height="55"/><rect x="55" y="34" width="10" height="30"/><rect x="70" y="52" width="10" height="12"/><rect x="85" y="55" width="10" height="9"/></g><g fill="#98e6f0"><rect x="124" y="33" width="10" height="31"/><rect x="139" y="27" width="10" height="37"/><rect x="154" y="31" width="10" height="33"/><rect x="169" y="34" width="10" height="30"/><rect x="184" y="26" width="10" height="38"/><rect x="199" y="30" width="10" height="34"/></g><path d="M109 7V66" stroke="#cdb6e4" stroke-dasharray="3 4"/></svg>
+          <div class="note-endpoints"><span>能量较集中</span><span>能量较均匀</span></div></article>
+        <article class="reading-note-card"><span class="note-icon">↕</span><h3>动态起伏</h3><p>同一首声音里强弱变化的跨度。动态更大并不直接表示整体响度更高。</p>
+          <svg class="note-viz" viewBox="0 0 220 76" role="img" aria-label="示意：小幅声音波形对比大幅声音波形"><path d="M6 38H214" stroke="#b6a0cf" stroke-dasharray="3 4"/><path d="M8 38q10 -8 20 0t20 0t20 0t20 0t20 0" stroke="#cd99d6" stroke-width="3" fill="none"/><path d="M118 38q10 -8 20 0t20 0q10 -29 20 0t20 0q6 -10 12 0" stroke="#8debf1" stroke-width="3" fill="none"/></svg>
+          <div class="note-endpoints"><span>强弱变化小</span><span>强弱变化大</span></div></article>
+      </div>
+      <p class="note-viz-caption">上图是概念示意，不是录音波形、真实分布或精确数轴。</p>
+      <div class="notes-v4-reference"><div><span class="eyebrow">多变量模型 · 本歌单内部</span><h3>怎样理解声音之间的关系？</h3><p>把同一批有完整有效指标、已知艺人的收藏曲目放入标准化声音空间。艺人均衡权重减少同一艺人多首歌曲对模型的支配。主成分图呈现共同变化，不是音乐质量或人格得分；正则化关系、艺人组重采样与收缩估计都只描述这份收藏。</p></div><details class="method-table"><summary>查看计算方法与边界</summary><p>声学量按实际覆盖选取至少三项，完整案例为主；对数变换和稳健尺度截尾降低极端值影响。对加权相关矩阵做主成分分析；矩阵向单位阵收缩后计算条件关联和距离。按共享艺人的连通组件重采样检验内部稳定性，而非总体推断。原始分布与有效数据量另可展开。</p><p>没有未收藏/曝光或喜好评价，无法估计相对偏好、人格、认知或因果。<a href="../PORTRAIT-MODEL.md">模型、公式和一手资料</a></p></details></div>
+      <div class="notes-privacy"><h3>隐私与 AI 边界</h3><p>歌单文件仅在当前浏览器中读取和分析。用于导出歌单的 AI 助手可能把数据发送给它的服务方，取决于你选的助手、账号和隐私设置。报告用于自我观察，不能用于心理诊断。<a href="../METHODS.md">完整方法与来源</a>。</p></div>
+    </section>
+    <footer class="footer bfooter">
+      <span>Neko电台 · 歌单画像 · 暮色频道</span>
+      <span><a class="return-sticker" href="../"><span aria-hidden="true">⌂</span> 回到电台首页</a> · <a class="return-sticker" href="../METHODS.md"><span aria-hidden="true">▤</span> 方法与边界</a> <a class="return-sticker" href="../REFERENCES.md"><span aria-hidden="true">☆</span> 参考文献</a></span>
+    </footer>
+  </main>
+  <script src="../copy-prompt.js"></script>
+
+  <script src="../portrait-model.js"></script>
+  <script src="../portrait.js"></script>
+</body>
+</html>
+

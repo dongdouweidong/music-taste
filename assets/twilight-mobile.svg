@@ -1,0 +1,81 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 1400" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyM" x1="0" y1="0" x2=".25" y2="1">
+      <stop offset="0" stop-color="#15042f"/>
+      <stop offset=".42" stop-color="#3b0b63"/>
+      <stop offset=".78" stop-color="#8a1a8e"/>
+      <stop offset="1" stop-color="#e23c9e"/>
+    </linearGradient>
+    <radialGradient id="pinkM" cx=".8" cy=".3" r=".7">
+      <stop offset="0" stop-color="#ff4fb8" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ff5fb7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cityM" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d1e8e"/>
+      <stop offset="1" stop-color="#190a38"/>
+    </linearGradient>
+    <pattern id="dotsM" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+      <circle cx="1.6" cy="1.6" r="1" fill="#fff2ff" opacity=".1"/>
+    </pattern>
+    <mask id="moonM">
+      <circle cx="590" cy="170" r="46" fill="#fff"/>
+      <circle cx="614" cy="150" r="46" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="780" height="1400" fill="url(#skyM)"/>
+  <rect width="780" height="1400" fill="url(#pinkM)"/>
+
+  <g opacity=".88">
+    <circle cx="40" cy="130" r="1.4" fill="#fff"/><circle cx="85" cy="260" r="1.8" fill="#ffd86d"/>
+    <circle cx="150" cy="95" r="1.2" fill="#fff"/><circle cx="210" cy="330" r="1.5" fill="#63e6ff"/>
+    <circle cx="290" cy="120" r="1.2" fill="#ff9ad6"/><circle cx="350" cy="245" r="1.8" fill="#fff"/>
+    <circle cx="430" cy="90" r="1.2" fill="#ffd86d"/><circle cx="470" cy="300" r="1.4" fill="#fff"/>
+    <circle cx="530" cy="140" r="1.4" fill="#63e6ff"/><circle cx="650" cy="90" r="1.8" fill="#fff"/>
+    <circle cx="720" cy="220" r="1.2" fill="#ff9ad6"/><circle cx="760" cy="330" r="1.4" fill="#fff"/>
+    <circle cx="60" cy="470" r="1.2" fill="#ffd86d"/><circle cx="170" cy="560" r="1.5" fill="#fff"/>
+    <circle cx="260" cy="420" r="1.2" fill="#63e6ff"/><circle cx="380" cy="590" r="1.4" fill="#ff9ad6"/>
+    <circle cx="510" cy="380" r="1.2" fill="#fff"/><circle cx="650" cy="610" r="1.4" fill="#ffd86d"/>
+    <circle cx="720" cy="480" r="1.2" fill="#fff"/><circle cx="90" cy="780" r="1.4" fill="#fff"/>
+    <circle cx="250" cy="760" r="1.2" fill="#ff9ad6"/><circle cx="480" cy="740" r="1.2" fill="#fff"/>
+    <circle cx="690" cy="800" r="1.4" fill="#63e6ff"/><circle cx="120" cy="900" r="1.2" fill="#ffd86d"/>
+    <path d="M300 310 303 317 310 320 303 323 300 330 297 323 290 320 297 317Z" fill="#fff2ff" opacity=".75"/>
+    <path d="M650 760 652 765 657 767 652 769 650 774 648 769 643 767 648 765Z" fill="#fff2ff" opacity=".55"/>
+  </g>
+  <circle cx="590" cy="170" r="46" fill="#fff2ff" opacity=".65" mask="url(#moonM)"/>
+
+  <!-- far skyline -->
+  <path d="M0 1160h48v-95h40v55h35v-80h45v70h38v-45h44v96h38v-60h34v50h44v-95h48v80h36v-55h40v70h42v-100h52v84h36v-45h38v68h40v-92h44v72h38v-52h42v98h40v-70h36v56h44v-100h46v88h38v-54h40v64h36v-92h46v72h40v-48h40v90h38v-68h36v58h40v-100h52v84h36v-52h40v70h36v-80h44v90h30V1400H0Z" fill="#2a1457" opacity=".88"/>
+  <!-- near skyline -->
+  <path d="M0 1270h64v-78h48v-43h42v91h46v-53h44v70h42v-96h52v62h38v-45h44v93h48v-72h40v58h44v-93h52v72h40v-55h42v98h40v-70h40v54h44v-92h52v80h38v-58h42v69h40v-90h44v70h38v-55h40v94h44v-74h38v56h40v-92h52v78h38v-58h40v80h38v-72h40v92h32V1400H0Z" fill="#150a31"/>
+  <g fill="#ff8bd2" opacity=".25">
+    <rect x="130" y="1218" width="6" height="9"/><rect x="155" y="1240" width="6" height="9"/>
+    <rect x="282" y="1230" width="6" height="9"/><rect x="310" y="1252" width="6" height="9"/>
+    <rect x="430" y="1215" width="6" height="9"/><rect x="462" y="1240" width="6" height="9"/>
+    <rect x="590" y="1228" width="6" height="9"/><rect x="620" y="1250" width="6" height="9"/>
+    <rect x="730" y="1218" width="6" height="9"/><rect x="748" y="1242" width="6" height="9"/>
+  </g>
+
+  <!-- ferris wheel -->
+  <g fill="none" stroke-linecap="round" opacity=".9">
+    <circle cx="560" cy="470" r="177" stroke="#ff69c6" stroke-width="2.5" opacity=".34"/>
+    <circle cx="560" cy="470" r="142" stroke="#63e6ff" stroke-width="1.2" opacity=".2"/>
+    <circle cx="560" cy="470" r="32" stroke="#ffd86a" stroke-width="3" opacity=".5"/><path d="M560 496 C542 480 530 467 530 451 C530 439 540 431 551 431 C559 431 563 437 560 444 C557 437 561 431 569 431 C580 431 590 439 590 451 C590 467 578 480 560 496Z" fill="#ff4fb8" stroke="#fff2ff" stroke-width="4"/>
+    <g stroke="#ff69c6" opacity=".3">
+      <path d="M560 293V647M383 470H737M435 345 685 595M685 345 435 595M482 318 638 622M638 318 482 622"/>
+    </g>
+    <g stroke="#63e6ff" opacity=".3">
+      <path d="M560 470 360 1120M560 470 760 1120"/>
+      <path d="M560 470 500 1120M560 470 620 1120"/>
+    </g>
+    <g fill="#ff69c6" stroke="none" opacity=".5">
+      <circle cx="560" cy="293" r="7"/><circle cx="685" cy="345" r="7"/><circle cx="737" cy="470" r="7"/>
+      <circle cx="685" cy="595" r="7"/><circle cx="560" cy="647" r="7"/><circle cx="435" cy="595" r="7"/>
+      <circle cx="383" cy="470" r="7"/><circle cx="435" cy="345" r="7"/>
+    </g>
+  </g>
+
+  <!-- radio tower -->
+
+  <rect width="780" height="1400" fill="url(#dotsM)" opacity=".4"/>
+  <rect y="1180" width="780" height="220" fill="#08041b" opacity=".25"/>
+</svg>

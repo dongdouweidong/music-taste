@@ -1,0 +1,19 @@
+
+/* Self-contained research-model result presentation. */
+.rm-wrap{margin:1rem 0;border:1px solid #99a2c976;border-radius:16px;background:#1d2038;color:#f6efff;overflow:hidden}
+.rm-head{padding:1rem 1.1rem;cursor:pointer;display:list-item;font-weight:800;color:#f9daff;line-height:1.5}
+.rm-head small{display:block;margin:.2rem 0 0;color:#c6ccea;font-size:.84rem;font-weight:500}
+.rm-body{padding:0 1rem 1rem;display:grid;gap:1rem;min-width:0;font-size:.9rem;line-height:1.65;overflow-wrap:anywhere}
+.rm-body p{margin:.4rem 0}.rm-intro{color:#f1d8ff}.rm-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.95rem;margin:.2rem 0}
+.rm-map-node{position:relative;padding:.75rem .65rem;background:#282a49;border-radius:10px;border:1px solid #6279a1;border-left:4px solid #6ddfce}
+.rm-map-node p{font-size:.83rem;line-height:1.55;color:#d8e0ff}.rm-map-node.testable{border-left-color:#d1a1ed}.rm-map-node.unknown{border-style:dashed;border-left-color:#f6bc78}
+.rm-axis{min-width:0;border-top:1px solid #68739585;padding-top:.75rem}.rm-axis h4,.rm-feature h5{margin:.25rem 0;color:#f8d9ff;font-size:1.06rem}.rm-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:.6rem 0}
+.rm-feature{background:#282944;border:1px solid #64719b;border-radius:12px;padding:.85rem;min-width:0}
+.rm-main{font-weight:700;color:#fff3d1}.rm-quiet{color:#cbd4ed;font-size:.83rem}.rm-status{color:#f4d3ab;background:#45354a70;border-radius:8px;padding:.5rem}
+.rm-stat{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;color:#c4d5fa;font-size:.82rem}.rm-stat b{color:#93f4ed;font-size:1.4rem;line-height:1.1}
+.rm-ci svg{width:100%;height:auto;display:block;overflow:visible}.rm-ci text{fill:#dce1f9;font:12px sans-serif}.rm-track{stroke:#8991ae;stroke-width:1}.rm-zero{stroke:#ffe3f2;stroke-width:1;stroke-dasharray:3 2}.rm-range{stroke:#85eadd;stroke-width:5;stroke-linecap:round}.rm-dot{fill:#ffdca1;stroke:#24213a;stroke-width:1.5}
+.rm-math{background:#2b2d45;border-radius:8px;padding:.6rem .8rem;font-size:.83rem;color:#dce3fc}.rm-math summary{cursor:pointer;color:#f3d6ff;font-weight:650}.rm-link{color:#9eecde;text-decoration:underline}
+@media(max-width:720px){.rm-map,.rm-cards{grid-template-columns:minmax(0,1fr)}.rm-body{padding:0 .7rem .75rem}.rm-feature{padding:.65rem}.rm-head{padding:.75rem}.rm-map-node{padding:.6rem}}
+
+.rm-map-node:not(:last-child):after{content:'→';position:absolute;top:50%;right:-.86rem;color:#d7c8ff;transform:translateY(-50%);font-size:.8rem}
+@media(max-width:720px){.rm-map-node:not(:last-child):after{content:'↓';top:auto;right:50%;bottom:-.96rem;transform:translateX(50%);line-height:1}.rm-body{padding:0 .55rem .7rem}}
