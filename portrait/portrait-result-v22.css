@@ -1,0 +1,39 @@
+/* V22: keep the result page calm; one visible hierarchy and one detail disclosure. */
+.bpage #portrait.portrait-v14{
+  min-width:0;overflow-wrap:anywhere;
+}
+.bpage #portrait.portrait-v14>.signal{letter-spacing:0;font-weight:600;font-size:13px;text-transform:none;color:var(--cream-soft,#e0d9f2)}
+.bpage #portrait.portrait-v14>h2{font-size:clamp(25px,3.6vw,34px);line-height:1.35;margin:4px 0 8px;text-shadow:none}
+.bpage #portrait.portrait-v14>.summary{font-size:15px;line-height:1.65;margin:0 0 20px}
+.bpage #portrait.portrait-v14>:is(.v14-portrait-overview,.v9-b-summary){
+  padding:clamp(14px,2.4vw,22px);margin:12px 0;box-shadow:none;border-radius:12px;min-width:0
+}
+.bpage #portrait.portrait-v14>:is(.v14-portrait-overview,.v9-b-summary)>h3{font-size:clamp(19px,2.15vw,23px);line-height:1.4;margin:0 0 8px}
+.bpage #portrait.portrait-v14>:is(.v14-portrait-overview,.v9-b-summary)>p{font-size:15px;line-height:1.75;margin:7px 0}
+.bpage #portrait.portrait-v14>.v9-b-summary>h4{font-size:clamp(17px,1.8vw,20px);line-height:1.5;margin:14px 0 6px;font-weight:650}
+.bpage #portrait.portrait-v14>.v9-b-summary>.v22-main-finding{font-weight:600}
+.bpage #portrait.portrait-v14>.v9-b-summary>.v22-scope,
+.bpage #portrait.portrait-v14>.v14-portrait-overview>.v14-portrait-note{
+  font-size:14px;line-height:1.65;color:var(--cream-soft,#e0d9f2);margin-top:8px
+}
+.bpage #portrait.portrait-v14>.v9-b-summary>.v9-b-takeaway{
+  padding:0;border:none;background:none;color:inherit;border-radius:0;font-weight:400
+}
+.bpage #portrait.portrait-v14>.v22-result-evidence{
+  border-block:1px solid var(--line,#bba3d5);border-radius:0;margin:20px 0;padding:0;min-width:0
+}
+.bpage #portrait.portrait-v14>.v22-result-evidence>summary{
+  min-height:44px;box-sizing:border-box;cursor:pointer;padding:12px 4px;font-size:15px;font-weight:650;line-height:1.45
+}
+.bpage #portrait.portrait-v14 .v22-evidence-content{min-width:0;overflow-wrap:anywhere;padding:8px 0 14px}
+.bpage #portrait.portrait-v14 .v22-evidence-section{min-width:0;margin:16px 0 22px}
+.bpage #portrait.portrait-v14 .v22-evidence-section>h3{font-size:19px;line-height:1.45;margin:8px 0 12px}
+.bpage #portrait.portrait-v14 .v22-result-evidence :is(summary,a):focus-visible{outline:2px solid var(--cyan,#92e7ed);outline-offset:3px}
+.bpage #portrait.portrait-v14 .v22-result-evidence>.v22-evidence-content>.v14-portrait-nav{margin:0 0 16px}
+.bpage #portrait.portrait-v14 .v22-result-evidence .v14-evidence>summary{font-weight:600}
+html[data-neko-theme=day] .bpage #portrait.portrait-v14>:is(.signal,.v9-b-summary .v22-scope,.v14-portrait-overview .v14-portrait-note){color:var(--ink,#302a38)}
+@media(max-width:700px){
+ .bpage #portrait.portrait-v14>:is(.v14-portrait-overview,.v9-b-summary){margin:10px 0;padding:14px}
+ .bpage #portrait.portrait-v14>.summary{margin-bottom:12px}
+ .bpage #portrait.portrait-v14>.v22-result-evidence{margin:14px 0}
+}

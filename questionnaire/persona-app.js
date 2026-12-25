@@ -5,7 +5,7 @@
  let state=empty(),storageOK=true,timer=null,token=0;
  try{const raw=localStorage.getItem(KEY);if(raw){const restored=M.cleanState(JSON.parse(raw));if(restored)state=restored;else storageOK=false}}catch{storageOK=false}
  const message=s=>{q('#persona-notice').textContent=s};
- const savedMessage=()=>{q('#persona-save-status').textContent=storageOK?'本轮回答仅留在当前浏览器；共用设备请在完成后清除。不读取旧版问卷或其它模块，也不上传。':'本机当前无法确认保存。请先导出本轮记录；新作答仍可在当前页面继续。'};
+ const savedMessage=()=>{q('#persona-save-status').textContent=storageOK?'本轮作答已保存在此浏览器。':'本机当前无法确认保存。请先导出本轮记录；新作答仍可在当前页面继续。'};
  function save(){state.createdAt=state.createdAt||new Date().toISOString();state.updatedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true}catch{storageOK=false}savedMessage()}
  function stop(){clearTimeout(timer);timer=null;token++}
  const answered=()=>M.ITEMS.filter(it=>M.valid(state.answers[it.id])).length;
@@ -20,7 +20,7 @@
   q('#persona-skip').disabled=false;q('#persona-jump').hidden=firstMissing()===-1;
  }
  function showQuestion(moveFocus=true){
-  stop();state.phase='question';q('#persona-quiz').hidden=false;q('#persona-reading').hidden=true;
+  stop();state.phase='question';q('#persona-quiz').hidden=false;q('#persona-reading').hidden=true;q('.persona-intro').classList.remove('persona-intro-reading');
   const item=M.ITEMS[state.cursor],p=q('#persona-prompt'),opts=q('#persona-options');p.replaceChildren();opts.replaceChildren();
   q('#persona-question-title').textContent=item.kind==='pair'?'哪一种听歌方式更接近你？':'你对这句话的感受如何？';
   if(item.kind==='pair'){
@@ -66,7 +66,7 @@
   C:{C:'一首歌连到故事、共同经历或喜欢的场景时，可能多一层收藏理由。',S:'哪怕尚不知道歌曲背后的故事，只凭听感本身也可能成为收藏理由。'}
  };
  function makeEvidence(a,d){
-  const detail=make('details'),sum=make('summary','展开这四题的具体选择'),list=make('ul',null,'persona-evidence');
+  const detail=make('details'),sum=make('summary','具体选择与解读'),list=make('ul',null,'persona-evidence');
   for(const item of a.items){
    const def=d.items.find(x=>x.id===item.id),li=make('li'),label=item.raw===null?'未答或跳过':M.typeOptions[item.raw-1];
    li.append(make('b',label+'：'));
@@ -74,52 +74,57 @@
    else li.append(make('span',item.raw<=2?' A. '+def.a:' B. '+def.b));
    list.append(li);
   }
-  detail.append(sum,list);return detail;
+  detail.append(sum,make('p',describeAxis(a,d),'persona-muted'),list);return detail;
  }
  function renderHero(result){
   const host=q('#persona-hero'),card=make('article',null,'persona-hero-card'),text=make('div');
   host.replaceChildren();
   const hasTypeAnswers=result.axes.some(x=>x.answered>0);
-  text.append(make('div',result.boundary?'本轮听歌倾向 · '+result.observedCode:result.observedCode,'persona-code'));
+  if(hasTypeAnswers)text.append(make('div',result.observedCode,'persona-code'));
   text.append(make('h3',!hasTypeAnswers?'等待你的听歌选择':result.boundary?'你的听歌方式不止一种':result.referenceProfile.name,'persona-hero-name'));
-  if(!hasTypeAnswers){text.append(make('p','四个听歌倾向尚无回答，不生成音乐类型预测。你可以继续回答，也可以先看看其他观察。'))}
+  if(!hasTypeAnswers){text.append(make('p','四个聆听方向尚无回答，可以继续作答或先看看其他观察。'))}
   else if(!result.boundary){text.append(make('p',result.referenceProfile.portrait))}
   else{
-   text.append(make('p','本轮有 '+result.candidateCodes.length+' 种与已清晰倾向相容的参考类型。中点、轻微差异和未答不等于固定类型，也不代表人口中的概率。'));
+   text.append(make('p','本轮有 '+result.candidateCodes.length+' 种相容类型，暂不固定为一种。中点、轻微差异和未答都保留。'));
    if(result.referenceProfile)text.append(make('p','参考类型：'+result.referenceProfile.code+' · '+result.referenceProfile.name,'persona-reference'));
   }
-  const placeholder=make('div',null,'persona-role-placeholder');placeholder.setAttribute('aria-label','漫画角色设计概念，独立原画尚未制作');
-  placeholder.append(make('strong',!result.boundary&&result.referenceProfile?result.referenceProfile.code:'NEKO'),make('small','角色概念'),make('small','原画待制作'));
   const extra=make('div',null,'persona-hero-meta');
-  for(const a of result.axes){
-   const d=M.AXES.find(x=>x.key===a.key);
-   const short=a.status==='clear'?scenes[a.key][a.letter]:a.status==='slight'?'「'+d.label+'」略靠近'+(a.letter===d.high?d.highLabel:d.lowLabel)+'；'+scenes[a.key][a.letter]:describeAxis(a,d);
-   extra.append(make('p',short,'persona-advice'));
-  }
-  const role=make('details'),roleCode=make('summary','角色设计概念（非正式插画）');
-  role.append(roleCode,make('p',!result.boundary&&result.referenceProfile?result.referenceProfile.art:globalThis.NekoQuestionnaireBlueprint.boundaryArt,'persona-muted'));
-  extra.append(role);
   if(result.boundary&&hasTypeAnswers){
    const alt=make('details'),list=make('ul',null,'persona-evidence');
    alt.append(make('summary','查看相容类型 · '+result.candidateCodes.length+' 个'));
    result.candidateCodes.forEach(code=>list.append(make('li',code+' · '+M.profiles[code].name)));
    alt.append(make('p','以下仅与当前较清楚的方向相容，不是候选概率或人群分布。','persona-muted'),list);extra.append(alt);
   }
-  card.append(text,placeholder,extra);host.append(card);
+  const role=make('details'),roleCode=make('summary','角色设计概念（非正式插画，原画待制作）');
+  role.append(roleCode,make('p',!result.boundary&&result.referenceProfile?result.referenceProfile.art:globalThis.NekoQuestionnaireBlueprint.boundaryArt,'persona-muted'));
+  extra.append(role);card.append(text,extra);host.append(card);
+ }
+ function conciseAxis(a,d){
+  if(a.status==='incomplete')return '尚有 '+(4-a.answered)+' 题未答';
+  if(a.status==='centered')return '两种听法皆可';
+  if(a.status==='mixed-centered')return '不同情境下方向不同';
+  const direction=a.letter===d.high?d.highLabel:d.lowLabel;
+  return a.status==='mixed'?'略靠近'+direction+'，视情境而定':(a.clear?'较靠近':'略靠近')+direction;
  }
  function renderAxes(result){
   const host=q('#persona-dimensions');host.replaceChildren(make('h2','四条聆听方向','persona-section-title'));
+  const group=make('div',null,'persona-axis-group');
   for(const a of result.axes){
    const d=M.AXES.find(x=>x.key===a.key),card=make('article',null,'persona-result-card persona-axis-card');
    const labels=make('div',null,'persona-axis-labels');labels.append(make('span',d.lowLabel),make('span',d.highLabel));
    const track=make('div',null,'persona-track'+(a.mean===null?' persona-track-missing':''));
    track.setAttribute('role','img');track.setAttribute('aria-label',d.lowLabel+' 至 '+d.highLabel+'。'+describeAxis(a,d));
    if(a.mean!==null){const mark=make('i',null,'persona-marker');mark.style.setProperty('--qpos',String(50+a.mean*25)+'%');track.append(mark)}
-   card.append(make('h3',d.label),labels,track,make('p',describeAxis(a,d),'persona-state'),makeEvidence(a,d));host.append(card);
+   const heading=make('div',null,'persona-axis-heading');heading.append(make('h3',d.label),make('p',conciseAxis(a,d),'persona-state'));
+   card.append(heading,labels,track);
+   if(a.status==='clear'||a.status==='slight')card.append(make('p',scenes[a.key][a.letter],'persona-axis-scene'));
+   card.append(makeEvidence(a,d));group.append(card);
   }
+  host.append(group);
  }
  function renderObservation(groups){
-  const host=q('#persona-observations');host.replaceChildren(make('h2','更具体的听歌观察','persona-section-title'),make('p','下面的认同程度与类型代码独立。音响、音乐用途和日常线索各有依据，不把未答的部分补成结论。','persona-muted'));
+  const host=q('#persona-observations'),more=make('details',null,'persona-observation-panel');host.replaceChildren(more);
+  more.append(make('summary','更多听歌观察与原始回应'),make('p','这些观察与类型代码独立，只根据你回答的内容整理。','persona-muted'));
   const grid=make('div',null,'persona-result-grid');
   for(const group of groups){
    const card=make('article',null,'persona-result-card'),detail=make('details'),list=make('ul',null,'persona-evidence');
@@ -132,12 +137,12 @@
    for(const item of group.items){const r=make('li');r.append(make('b',item.raw===null?'未答：':M.obsOptions[item.raw-1]+'：'),make('span',item.text));list.append(r)}
    detail.append(make('summary','查看原始回应'),list);card.append(detail);grid.append(card);
   }
-  host.append(grid);
+  more.append(grid);
  }
  function showReport(persist=true,moveFocus=true){
   stop();state.phase='reading';if(persist)save();
-  q('#persona-quiz').hidden=true;q('#persona-reading').hidden=false;
-  q('#persona-report-status').textContent='本轮记录 '+answered()+' / 44 道题。仅依据真实回答，缺失项不会代填。';
+  q('#persona-quiz').hidden=true;q('#persona-reading').hidden=false;q('.persona-intro').classList.add('persona-intro-reading');
+  q('#persona-report-status').textContent='本轮已答 '+answered()+' / 44 题 · 聆听偏好自我观察，非人格测评。';
   const result=M.classify(state.answers);
   renderHero(result);renderAxes(result);renderObservation(M.summarizeObservations(state.answers));
   q('#persona-report-jump').hidden=firstMissing()===-1;

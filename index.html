@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="theme-daynight.css">
   <link rel="stylesheet" href="unified-home.css">
   <script src="neko-daynight.js"></script>
-</head>
+<link rel="stylesheet" href="info-footer.css"></head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
@@ -52,7 +52,7 @@
         <p class="hub-subtitle">你收藏的声音，留下了怎样的轨迹？</p>
         <p class="hub-description">导入不同平台的歌单文件，查看收藏构成，有可用声学数据时再分析音色、动态和曲目关系。</p>
         <div class="hub-actions"><a class="hub-primary" href="portrait/">开始分析</a><a class="hub-secondary" href="agent/">交给我的 AI</a></div>
-        <p class="hub-note">本地分析 · 不上传歌单 · 也可直接交给智能体</p>
+        <p class="hub-note">歌单导入 · 也可直接交给智能体</p>
       </div>
       <figure class="hub-figure hub-figure-red">
         <img src="assets/v9-b-home-red-host.jpg" width="1024" height="1024" decoding="async" alt="红发猫耳主持在电台唱片架旁">
@@ -66,7 +66,7 @@
         <p class="hub-subtitle">四种聆听倾向，你更接近哪一端？</p>
         <p class="hub-description">回答44道选择题，看看自己在四个维度上的偏向，以及与16种猫角色概念的接近程度。</p>
         <div class="hub-actions"><a id="p13-sketch" class="hub-primary" href="questionnaire/">开始问卷</a></div>
-        <p class="hub-note">探索性问卷 · 16种角色概念试行，正式插画待完成 · 非人格诊断</p>
+        <p class="hub-note">探索性问卷 · 16种角色概念试行，正式插画待完成</p>
       </div>
       <figure class="hub-figure hub-figure-yellow">
         <picture><source type="image/webp" srcset="assets/v9-a-yellow-host-sr.webp 1x, assets/v9-a-yellow-host-sr-2x.webp 2x"><img src="assets/v9-a-yellow-host.jpg" width="1024" height="1024" decoding="async" alt="黄发猫耳主持坐在晨昏电车的淡紫座椅上听歌"></picture>
@@ -90,25 +90,8 @@
   </div>
 </section>
     <div class="marquee" aria-hidden="true"><span class="marquee-pin">收听提示</span><div class="marquee-window"><div class="marquee-track"><div class="marquee-cycle"><span>歌单还在电脑里？耳朵已经就位啦，喵 ♪</span><span>手机在手？音乐人格问卷也能开场！ 🎧</span><span>给耳朵一会儿，听听它偷偷偏心谁。 ♡</span><span>想更仔细地了解自己？访谈等你来。 ✨</span></div><div class="marquee-cycle"><span>歌单还在电脑里？耳朵已经就位啦，喵 ♪</span><span>手机在手？音乐人格问卷也能开场！ 🎧</span><span>给耳朵一会儿，听听它偷偷偏心谁。 ♡</span><span>想更仔细地了解自己？访谈等你来。 ✨</span></div></div></div></div>
-    <section class="research v9-sources" id="research" aria-labelledby="research-heading">
-      <div class="research-layout">
-        <div class="research-copy">
-          <div class="eyebrow">FM 92.2 · 研究选集</div>
-          <h2 id="research-heading">参考文献</h2>
-          <p><strong>有研究基础的音乐偏好探索。</strong> 我们从音乐中的预测、探索、节奏、情绪和社会情境等研究出发设计这些体验，并将证据范围与计算方法写清楚。</p>
-        </div>
-        <ol class="sources"><li id="channel-A"><h3><span>01</span>形式美感</h3><div class="topic">旋律落下的那一拍，和你预想的一样吗？</div><p><span class="source-tag">理论启发</span>Huron (2006)</p><p><span class="source-tag">邻近领域</span>Reber, Schwarz &amp; Winkielman (2004)</p></li>
-<li id="channel-B"><h3><span>02</span>探索与理解</h3><div class="topic">陌生的音色，会让你想再听一遍吗？</div><p><span class="source-tag">理论启发</span>Huron (2006)</p><p><span class="source-tag">邻近领域</span>Kang et al. (2009)、Litman (2005)</p></li>
-<li id="channel-C"><h3><span>03</span>节奏与动作</h3><div class="topic">哪一段鼓点让你跟着动了起来？</div><p><span class="source-tag">理论启发</span>Witek et al. (2014)；Large &amp; Snyder (2009)、Grahn &amp; Brett (2007)、Patel &amp; Iversen (2014)</p></li>
-<li id="channel-D"><h3><span>04</span>情感与记忆</h3><div class="topic">一首老歌，能把你带回哪个瞬间？</div><p><span class="source-tag">理论启发</span>Juslin &amp; Västfjäll (2008)、Barrett et al. (2010)、Janata (2009)；Saarikallio &amp; Erkkilä (2007)</p></li>
-<li id="channel-E"><h3><span>05</span>情境与身份</h3><div class="topic">想让朋友认识你，会给他听哪首歌？</div><p><span class="source-tag">理论启发</span>North &amp; Hargreaves (1999)、Tekman &amp; Hortaçsu (2002)</p></li></ol>
-      </div>
-      <div class="research-foot">
-        <div class="research-caveat"><b>证据边界</b><p>研究启发不等于经过常模验证的心理量表。音乐人格问卷只作探索性偏好画像，访谈整理自述经历，歌单分析呈现已提供的资料；个人试听只记录你当下的选择，正式盲听实验尚未开放。结果用于自我观察，不用于心理诊断。</p></div>
-        <div class="research-links"><a href="METHODS.md">方法与边界 →</a><a href="REFERENCES.md">完整参考文献 →</a><a href="RESEARCH-MODEL.md">历史研究模型 →</a><a href="portrait/#b-method">歌单画像 →</a><a href="agent/">交给我的 AI ↗</a></div>
-      </div>
-    </section>
-    <footer class="footer"><span>Neko电台 · 暮色频道</span><span>报告只供自我观察，不能用于心理诊断。</span></footer>
+    
+    <footer class="footer"><span>Neko电台 · 暮色频道</span><span id="research" class="neko-anchor"><span id="channel-A"></span><span id="channel-B"></span><span id="channel-C"></span><span id="channel-D"></span><span id="channel-E"></span><a class="neko-info-link" href="about/" target="_blank" rel="noopener noreferrer" aria-label="说明与来源（在新页面打开）">说明与来源</a></span></footer>
   </main>
   <script src="mobile-v13.js"></script>
 </body>

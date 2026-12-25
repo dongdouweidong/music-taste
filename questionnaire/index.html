@@ -16,7 +16,7 @@
 <script defer src="persona-blueprint-data.js"></script>
 <script defer src="persona-model.js"></script>
 <script defer src="persona-app.js"></script>
-</head>
+<link rel="stylesheet" href="../info-footer.css"></head>
 <body class="persona-page">
 <header class="topbar">
 <div class="topbar-inner">
@@ -54,14 +54,12 @@
 </section>
 <section id="persona-reading" class="persona-reading" aria-labelledby="persona-reading-title" hidden>
 <div class="persona-report-header">
-<p class="persona-kicker" lang="en">YOUR LISTENING PERSONA</p>
-<h2 id="persona-reading-title" tabindex="-1">你的本轮听歌画像</h2>
+<h2 id="persona-reading-title" tabindex="-1">你的音乐画像</h2>
 <p id="persona-report-status" class="persona-muted"></p>
 </div>
 <section id="persona-hero" aria-label="音乐人格参考型"></section>
 <section id="persona-dimensions" aria-label="四个聆听方向"></section>
 <section id="persona-observations" aria-label="进一步观察"></section>
-<p class="persona-disclaimer">这是本次音乐偏好的自我观察，并非经验证的人格量表、能力测评或心理诊断。文献提供研究线索，不代表这套四轴类型已获得实证验证。</p>
 <div class="persona-nav persona-result-actions">
 <button id="persona-edit" type="button" class="persona-primary">继续或修改答题</button>
 <button id="persona-report-jump" type="button" class="persona-secondary">补答第一道未答题</button>
@@ -69,12 +67,12 @@
 </div>
 </section>
 <div class="persona-foot">
-<p id="persona-save-status" role="status" class="persona-muted">本轮回答仅留在当前浏览器；共用设备请在完成后清除。不读取旧版问卷或其它模块，也不上传。</p>
+<p id="persona-save-status" role="status" class="persona-muted">本轮作答可在此浏览器继续。</p>
 <button id="persona-reset" type="button" class="persona-text">重新开始本问卷</button>
 <a class="persona-home" href="../deep/">旧版记录（继续或导出）</a>
 <a class="persona-footer-home" href="../">返回电台首页</a>
 </div>
-</main>
+<footer class="neko-info-footer"><a class="neko-info-link" href="../about/" target="_blank" rel="noopener noreferrer" aria-label="说明与来源（在新页面打开）">说明与来源</a></footer></main>
 <noscript><p>开启 JavaScript 后才能使用本机问卷。</p></noscript>
 </body>
 </html>

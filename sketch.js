@@ -398,7 +398,7 @@ function printReading(){
   const ratio=document.createElement('p');ratio.className='v12-mobile-ratio';const percentage=Math.round((s[k]-1)*25);ratio.textContent=DIRECTION[k][0]+' '+(100-percentage)+'%  ·  '+DIRECTION[k][1]+' '+percentage+'%';d.append(ratio);
    const list=document.createElement('div');list.className='sketch-facet-list';
   rows.forEach(row=>{const facet=document.createElement('div');facet.className='facet-sides';const h=document.createElement('h4');h.textContent=row.it.facet;facet.append(h,bipolar(...FACET_DIRECTIONS[row.i],row.value),preferenceLine(facetMeaning(row)));list.append(facet)});d.append(list);
-  const link=document.createElement('a');link.className='sketch-research-link';link.href='../#channel-'+k;link.textContent='查阅「'+DIMS[k].name+'」的研究来源';d.append(link);
+  const link=document.createElement('a');link.className='sketch-research-link';link.href='../about/#channel-'+k;link.target='_blank';link.rel='noopener noreferrer';link.textContent='查阅「'+DIMS[k].name+'」的研究来源';d.append(link);
   group.append(d);q('#dims').append(group);
  }
  const summary=mainSketchSummary(s);q('#dims').append(summary);
