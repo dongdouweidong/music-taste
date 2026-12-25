@@ -33,4 +33,4 @@ node agent/playlist.cjs --input playlist.csv
 
 [版本记录](CHANGELOG.md) · [路线图](ROADMAP.md) · [发布检查](RELEASE-GATE.md)
 
-本版 V20，沿用 /music-taste/ 地址和旧入口跳转。站点首页新增[智能体发现入口](llms.txt)；听众仍只需复制一句话、附上选定的歌单文件，不需要阅读执行规范。站点版本与分析包独立：当前本地分析包仍为 1.1.0。
+本版 V21，沿用 /music-taste/ 地址和旧入口跳转。站点首页新增[智能体发现入口](llms.txt)；听众仍只需复制一句话、附上选定的歌单文件，不需要阅读执行规范。站点版本与分析包独立：当前本地分析包仍为 1.1.0。

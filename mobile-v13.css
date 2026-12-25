@@ -27,7 +27,7 @@ main.home-shell:has(.p13-home),main.bpage:has(.p13-portrait){width:100%!importan
 .p13-dial:before,.p13-dial:after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:#796479}.p13-dial:after{bottom:13px;left:12%;right:16%;opacity:.6}.p13-dial i{position:absolute;left:61%;top:-3px;bottom:2px;width:3px;background:#ffba97}
 .p13-programmes{display:block!important;margin:0!important;padding:0!important}
 .p13-home a.p13-feature{position:relative;display:grid!important;grid-template-columns:54% 46%;min-height:178px;isolation:isolate;overflow:hidden;margin:0;background:#f4e6d2!important;border:1px solid #f5e2bd!important;border-radius:5px!important;text-decoration:none!important;color:#26223a!important}
-.p13-feature-art{background:#e1d4ce url("assets/v9-a-yellow-host-2x.webp") 54% 34%/cover no-repeat;min-height:100%;border-inline-start:1px solid #c8bfc2}
+.p13-feature-art{background:#e1d4ce url("assets/v9-a-yellow-host-sr.webp") 54% 34%/cover no-repeat;background-image:image-set(url("assets/v9-a-yellow-host-sr.webp") 1x,url("assets/v9-a-yellow-host-sr-2x.webp") 2x);min-height:100%;border-inline-start:1px solid #c8bfc2}
 .p13-feature-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:15px 0 15px 16px;position:relative;z-index:1}
 .p13-feature-copy>.p13-kicker{display:flex;align-items:center;gap:7px;font:750 11px/1.4 system-ui,sans-serif;letter-spacing:.07em;color:#6c4d3a;margin:0 0 7px}.p13-kicker i{background:#a9543d;width:6px;height:6px;box-shadow:none}
 .p13-home .p13-feature-copy h2{font-size:clamp(25px,6.9vw,37px)!important;line-height:1.2!important;font-weight:750!important;letter-spacing:-.055em!important;color:#2d283e!important;margin:0!important}
