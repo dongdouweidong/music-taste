@@ -138,6 +138,10 @@ function scores() {
 
 let timer=null, token=0, lastAuto=0;
 const q=s=>document.querySelector(s),answers=[];
+const sketchMobile=matchMedia("(max-width:600px), (max-width:980px) and (max-height:500px)");
+function updateSketchHeader(){const header=q(".topbar"),s=getComputedStyle(header);q(".quiz").style.setProperty("--sketch-header-h",((s.position==="sticky"||s.position==="fixed")?Math.ceil(header.getBoundingClientRect().height):0)+"px")}
+window.addEventListener("resize",updateSketchHeader,{passive:true});updateSketchHeader();
+function revealQuestion(){if(!sketchMobile.matches)return;requestAnimationFrame(()=>{if(q("#questions").hidden)return;const card=q("#question-card"),progress=q(".sketch-progress"),header=q(".topbar");const top=(["sticky","fixed"].includes(getComputedStyle(header).position)?header.getBoundingClientRect().bottom:0)+progress.getBoundingClientRect().height+7;const r=card.getBoundingClientRect();if(r.top<top-3||r.top>innerHeight-100)window.scrollBy({top:r.top-top,behavior:"instant"});});}
 let cursor=0;
 const unanswered=()=>ITEMS.map((_,i)=>i).filter(i=>answers[i]==null);
 function stopAuto(){clearTimeout(timer);timer=null;token++}
@@ -186,6 +190,7 @@ function moveTo(index,message=''){
  q('#quiz-notice').textContent=message;
  render(true);
  q('#counter').focus({preventScroll:true});
+ revealQuestion();
 }
 function nextQuestion(cause='manual'){
  if(q('#questions').hidden)return;
@@ -340,7 +345,7 @@ function dimensionMeaning(k,mean,rows){
  return '这一频道较明显地偏向「'+direction+'」。'+thisScene+(selected?' 其中「'+sideName(selected)+'」是本轮特别鲜明的选择。':'')+' '+DIM_COPY[k][side?2:0];
 }
 function mainSketchSummary(s){
- const box=document.createElement('section');box.className='sketch-summary';
+ const box=document.createElement('section');box.className='sketch-summary';box.id='sketch-summary';box.tabIndex=-1;
  const h=document.createElement('h3');h.textContent='你的聆听轮廓';box.append(h);
  const groups=ORDER.map((key,i)=>({key,i,value:s[key],distance:Math.abs(s[key]-3),rows:dimensionRows(key)}));
  const ranked=[...groups].sort((a,b)=>b.distance-a.distance||a.i-b.i);
@@ -379,7 +384,7 @@ function mainSketchSummary(s){
      box.append(preferenceLine(parts+'这些不同的听歌方式不必互相否定，一首曲子可以在不同时间带给你不同快乐。'));
    }
  }
- box.append(preferenceLine('依据：本轮十五道选择 · 情境自我观察','sketch-summary-note'));return box;
+ box.append(preferenceLine('依据：本轮十五道选择 · 情境自我观察','sketch-summary-note'));const go=document.createElement('a');go.href='#sketch-first-channel';go.className='sketch-mobile-return-channel';go.textContent='回到五频道 ↑';box.append(go);return box;
 }
 function printReading(){
  if(unanswered().length){moveTo(unanswered()[0],'请先补齐所有题目。');return}
@@ -388,23 +393,40 @@ function printReading(){
  q('#dims').replaceChildren();const s=scores();
  for(const k of ORDER){
   const d=document.createElement('details'),title=document.createElement('summary');
-  d.className='sketch-facet-details';d.open=true;title.textContent='三道题的具体选择';d.append(title);
-  const rows=dimensionRows(k),group=document.createElement('article');group.className='channel-sides';const heading=document.createElement('h3');heading.textContent=DIMS[k].name;group.append(heading,bipolar(...DIRECTION[k],s[k]),preferenceLine(dimensionMeaning(k,s[k],rows)));
-  const list=document.createElement('div');list.className='sketch-facet-list';
+  d.className='sketch-facet-details';d.open=!sketchMobile.matches;title.textContent='三道题的具体选择';d.append(title);
+  const rows=dimensionRows(k),group=document.createElement('article');group.className='channel-sides';if(k===ORDER[0]){group.id='sketch-first-channel';group.tabIndex=-1}const heading=document.createElement('h3');heading.textContent=DIMS[k].name;group.append(heading,bipolar(...DIRECTION[k],s[k]),preferenceLine(dimensionMeaning(k,s[k],rows)));
+  const ratio=document.createElement('p');ratio.className='v12-mobile-ratio';const percentage=Math.round((s[k]-1)*25);ratio.textContent=DIRECTION[k][0]+' '+(100-percentage)+'%  ·  '+DIRECTION[k][1]+' '+percentage+'%';d.append(ratio);
+   const list=document.createElement('div');list.className='sketch-facet-list';
   rows.forEach(row=>{const facet=document.createElement('div');facet.className='facet-sides';const h=document.createElement('h4');h.textContent=row.it.facet;facet.append(h,bipolar(...FACET_DIRECTIONS[row.i],row.value),preferenceLine(facetMeaning(row)));list.append(facet)});d.append(list);
   const link=document.createElement('a');link.className='sketch-research-link';link.href='../#channel-'+k;link.textContent='查阅「'+DIMS[k].name+'」的研究来源';d.append(link);
   group.append(d);q('#dims').append(group);
  }
- q('#dims').append(mainSketchSummary(s));
- q('#reading h2').focus();
+ const summary=mainSketchSummary(s);q('#dims').append(summary);
+ // Mobile-only preview: re-use a complete sentence from the actual generated summary.
+ document.querySelector('.sketch-mobile-excerpt')?.remove();
+ const firstParagraph=summary.querySelector('.result-interpretation')?.textContent.trim()||'';
+ if(firstParagraph){
+   const sentences=firstParagraph.match(/[^。！？]+[。！？]?/g)||[firstParagraph];
+   const first=sentences[0];
+   const second=sentences[1]||'';
+   const neutralScene='碎片时间先听抓耳的副歌，空下来再听完整的编排；熟悉的歌可以安心相伴，新歌还可以慢慢发现细节。';
+   const neutral=firstParagraph.startsWith('这张速写里，十五个选择全部落在中间。')&&firstParagraph.includes(neutralScene);
+   const excerpt=(neutral?neutralScene:first.trim().length<35&&second.trim()&&(first+second).trim().length<=76?first+second:first).trim();
+   const card=document.createElement('aside');card.className='sketch-mobile-excerpt';card.setAttribute('aria-label','综合画像摘录');
+   const title=document.createElement('strong');title.textContent=neutral?'你的聆听轮廓 · 场景摘录':'你的聆听轮廓 · 先读一句';
+   const copy=document.createElement('p');copy.textContent=excerpt;card.append(title,copy);
+   q('.sketch-mobile-jumps').before(card);
+ }
+ if(sketchMobile.matches){q('#reading h2').focus({preventScroll:true});requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))}else q('#reading h2').focus();
 }
 q('#next').onclick=e=>{if(e.detail>1)return;nextQuestion('manual')};
 q('#back').onclick=e=>{if(e.detail>1||cursor===0||q('#questions').hidden)return;lastAuto=0;moveTo(cursor-1)};
 q('#jump-missing').onclick=()=>{const missing=unanswered();if(missing.length){lastAuto=0;moveTo(missing[0],'回到第一道未答题。')}};
 function resetSketch(){
- stopAuto();answers.length=0;cursor=0;lastAuto=0;q('#reading').hidden=true;q('#dims').replaceChildren();q('#lead').textContent='';q('#questions').hidden=false;q('#quiz-mascot').hidden=false;q('#quiz-notice').textContent='';render()
+ stopAuto();answers.length=0;cursor=0;lastAuto=0;document.querySelector('.sketch-mobile-excerpt')?.remove();q('#reading').hidden=true;q('#dims').replaceChildren();q('#lead').textContent='';q('#questions').hidden=false;q('#quiz-mascot').hidden=false;q('#quiz-notice').textContent='';render()
 }
-q('#restart').onclick=()=>{resetSketch();q('#counter').focus()};
-window.addEventListener('pagehide',resetSketch);
+q('#restart').onclick=()=>{resetSketch();q('#counter').focus();if(sketchMobile.matches)window.scrollTo({top:0,behavior:'instant'})};
+q('#reading').addEventListener('click',e=>{const a=e.target.closest('.sketch-mobile-jumps a,.sketch-mobile-return-channel');if(!a||!sketchMobile.matches)return;const target=document.querySelector(a.hash);if(!target)return;e.preventDefault();history.pushState(null,'',a.hash);target.focus({preventScroll:true});const header=q('.topbar');const offset=['sticky','fixed'].includes(getComputedStyle(header).position)?header.getBoundingClientRect().height:0;window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+scrollY-offset-10),behavior:'instant'});});
+window.addEventListener('pagehide',event=>{if(event.persisted){stopAuto();lastAuto=0;return}resetSketch()});
 render();
 document.addEventListener('keydown',e=>{if(!q('#questions').hidden && /^[1-5]$/.test(e.key)&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey)q('#answers').children[Number(e.key)-1].click()});

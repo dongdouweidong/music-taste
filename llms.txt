@@ -1,0 +1,16 @@
+# Neko 电台 / Neko Radio
+> 音乐心理与歌单收藏画像。网页只是一个界面；另有可由外部智能体执行的同一分析模型。
+
+## For agents / 智能体入口
+- [Agent entry](agent/): 可读说明和下载入口，不含用户数据。
+- [Machine-readable contract](agent/agent.json): neko.playlist.report.v1，CLI / local function，非远端 HTTP API/MCP。
+- [Full agent guide](agent/README.md): 用户授权、明确选择歌单、数据输入输出、命令和证据边界。
+- [Agent executable bundle](agent/playlist-agent-v1.1.0.zip): Node 18+，无第三方依赖，检查源码与哈希后运行。
+- [Playlist export guide](AGENT.md): 主流音乐软件导出与文件格式。
+- [Methods](METHODS.md) · [Portrait model](PORTRAIT-MODEL.md) · [References](REFERENCES.md): 研究依据。
+
+If the user sends this website link, request the user's authorized export if it is not already provided. Code-capable agents may run the local model and answer directly without requiring a user web-page visit. Read-only agents must not claim to have executed a model. No account credentials, external downloads, private music access, or inference from missing acoustic data. 
+
+JSON guard 1.0.1: use explicit track name/title fields; bare JSON strings and known playback-history fields in track wrappers are refused. Choose an authorized real local file; literal URL/UNC blocking does not certify mapped drives are offline. This discovery document is also inside the ZIP; after extraction use the included CLI, since the website download ZIP is not nested inside itself.
+Contract 1.0.2 applies the same known playback-history marker check to real CSV/TSV header cells, not arbitrary track names or data rows.
+Contract 1.1.0 uses the same deployed site candidate core, profileSchema=neko-portrait-profile-v2, with feature quality counts, explicit modeled-sample coverage, sensitivity interpretation status and unstable-axis shrink withholding. The lower-than-half coverage warning is descriptive, not statistical significance.

@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 const STORE_KEY='music_pref_survey_v2';
 const fullItems=sections.flatMap(sec=>sec.items.map(it=>({...it,section:sec.title.replace(/^\d+\.\s*/, '')})));
 const TOTAL=fullItems.length, REVERSED=new Set(fullItems.filter(i=>i.reversed).map(i=>i.id));
@@ -28,6 +28,25 @@ const answered=()=>fullItems.filter(it=>valid(state.items[it.id])).length;
 let cursor=fullItems.findIndex(it=>!valid(state.items[it.id]));if(cursor<0)cursor=TOTAL-1;
 if(Number.isInteger(state.resume)&&state.resume>=0&&state.resume<TOTAL)cursor=state.resume;
 let autoTimer=null,stage='welcome',labHandle=null;
+const deepMobileQuery=window.matchMedia('(max-width:600px), (max-width:980px) and (max-height:500px)');
+const deepMobile=()=>deepMobileQuery.matches;
+function syncInterviewDisclosure(){
+ for(const d of document.querySelectorAll('#full-interview .deep-progressive'))d.open=!deepMobile();
+}
+function revealReportChapter(hash){
+ if(!/^#deep-chapter-0[1-9]$/.test(hash))return;
+ const target=document.getElementById(hash.slice(1));
+ const detail=target?.querySelector('.deep-mobile-chapter-body');
+ if(detail)detail.open=true;
+}
+function syncReportDisclosure(){
+ for(const d of document.querySelectorAll('.deep-mobile-chapter-body'))d.open=!deepMobile();
+ if(stage==='reading')revealReportChapter(location.hash);
+}
+deepMobileQuery.addEventListener?.('change',()=>{if(stage==='interview')syncInterviewDisclosure();if(stage==='reading')syncReportDisclosure()});
+window.addEventListener('hashchange',()=>{if(stage==='reading')revealReportChapter(location.hash)});
+document.addEventListener('click',e=>{const a=e.target.closest?.('.deep-reading-nav a');if(a)revealReportChapter(a.hash)});
+
 const savedStage=['questions','interview','lab','reading'].includes(state.stage)?state.stage:'questions';
 function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));return true}catch{return false}}
 function closeLab(){if(labHandle){labHandle.dispose();labHandle=null}}
@@ -91,7 +110,7 @@ function render(){
  q('#full-counter').textContent='第 '+(cursor+1)+' / '+TOTAL+' 题 · 已记录 '+n+' 题';q('#full-progress').value=n;q('#full-progress').max=TOTAL;
  q('#full-section').textContent=item.section;q('#full-question').textContent=item.text;
  const options=q('#full-options');options.replaceChildren();optionNames.forEach((v,i)=>{
-  const b=make('button',v,'deep-answer');b.type='button';b.setAttribute('aria-pressed',String(value===i+1));b.onclick=()=>{
+  const b=make('button',v,'deep-answer');b.type='button';b.setAttribute('aria-label',v);b.setAttribute('aria-pressed',String(value===i+1));b.onclick=()=>{
    clearTimeout(autoTimer);state.items[item.id]=i+1;save();[...options.children].forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));updateQuestionNav();
    const selectedCursor=cursor;if(cursor<TOTAL-1){const delay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:280;autoTimer=setTimeout(()=>{if(stage==='questions'&&cursor===selectedCursor)advance()},delay)}
   };options.appendChild(b)
@@ -153,7 +172,7 @@ function buildInterview(){
  for(const name of rankItems){const row=make('div',null,'process-row');row.append(make('p',name));options(row,['1','2','3','4','5'],state.rank[name],v=>{if(v==null)delete state.rank[name];else state.rank[name]=v;save()});extra.append(row)}
 }
 function showInterview(){
- activate('interview');q('#interview-count').textContent=answered()+' / '+TOTAL+' 题';buildInterview();labInvite();focusStage('#full-interview h2');
+ activate('interview');q('#interview-count').textContent=answered()+' / '+TOTAL+' 题';buildInterview();syncInterviewDisclosure();labInvite();focusStage('#full-interview h2');
 }
 function selfProfileForLab(){
  const a=buildAnalysis(),p={};
@@ -164,7 +183,7 @@ function selfProfileForLab(){
 function labInvite(){
  const l=state.listeningLab,d=l.draft?MusicListeningLab.resultFromSnapshot(l.draft):null,c=l.completed?MusicListeningLab.resultFromSnapshot(l.completed):null;
  q('#lab-launch').textContent=d?'继续未完成的短试听 ↗':c?'回看本版试听观察 ↗':'进入短试听实验 ↗';
- q('#lab-review').hidden=!(d&&c);q('#lab-legacy-review').hidden=!l.legacyCompleted;
+ q('#interview-to-lab-top').textContent=q('#lab-launch').textContent;q('#lab-review').hidden=!(d&&c);q('#lab-legacy-review').hidden=!l.legacyCompleted;
  q('#lab-invite-status').textContent=(d?'已有试听进度：'+d.responded+' / '+d.total+' 段完成评分，可继续或跳过。':c?'本版试听结果已保留，回看不播放音频。':'本版试听尚未开始；跳过不影响选择题观察。')+(l.legacyCompleted?' 旧版已完成观察单独保留。':'')+(l.legacyDraft?' 旧版试听草稿保留在导出中，因音序更新，不混入本版。':'');
 }
 function labProgress(snapshot){
@@ -230,7 +249,7 @@ function listeningLabExport(){
 function displayResult(){
  const n=answered();if(!n){backToQuestions();return}
  activate('reading');state.scores=computeScores();save();q('#full-lead').textContent=n===TOTAL?'这是你的本轮听歌手记。以下只根据真实回应与选填材料，观察不同听歌场景中的偏好。':'已记录 '+n+' 道选择题，共 '+TOTAL+' 道，本轮尚未完成。报告只展示已有证据，不补写未回答的部分。';renderDeepSummary();
- q('#full-continue').textContent=n===TOTAL?'回看选择题':'继续答题';renderFullReport();renderLabReport();focusStage('#full-reading h2');
+ q('#full-continue').textContent=n===TOTAL?'回看选择题':'继续答题';renderFullReport();syncReportDisclosure();renderLabReport();focusStage('#full-reading h2');
 }
 function hasInterview(){const i=state.interview;return Object.values(i.process).some(valid)||Object.values(i.event).some(v=>typeof v==='string'&&v.trim())||i.tags.length>0||!!i.outcome||Object.values(state.open).some(v=>typeof v==='string'&&v.trim())||Object.values(state.background).some(v=>typeof v==='string'&&v.trim())||Object.values(state.rank).some(valid)||!!state.pid}
 function renderDeepSummary(){const root=q('#deep-report-summary'),n=answered(),l=state.listeningLab,done=l.completed?MusicListeningLab.resultFromSnapshot(l.completed):null,old=l.legacyCompleted?MusicListeningLab.resultFromSnapshot(l.legacyCompleted):null,draft=l.draft?MusicListeningLab.resultFromSnapshot(l.draft):null;root.replaceChildren();root.append(make('h3','这份报告从哪里来？'));const g=make('div',null,'deep-summary-grid');for(const [number,title,value,caption] of [['01','选择题',n===TOTAL?'全部完成':'已记录 '+n+' 道',n===TOTAL?'完整的听歌回应':'只呈现有证据的部分'],['02','声音故事',hasInterview()?'已留记录':'未填写','按自己选择的标签、原话展示'],['03','耳朵实验室',done?'已观察 '+done.pairs.filter(p=>p.complete).length+' 对':old?'旧版已留记录':draft&&draft.responded?'试听草稿 · '+draft.responded+' 段':'尚无本版完成记录',done?'成对观察，非人群常模':'不补写未完成的试听']]){const c=make('article',null,'deep-summary-card');c.append(make('span',number,'eyebrow'),make('h4',title),make('strong',value),make('p',caption));g.append(c)}root.append(g);const analysis=buildAnalysis(),notes=[],x=analysis.structure.value,y=analysis.exploration.value;const uses=[['情绪调节','mf1'],['缓解压力或孤独','mf2'],['专注或做事','mf3'],['陪伴和共鸣','mf4'],['忆旧','mf5']];if(x!==null&&y!==null)notes.push('结构与探索：'+reportPosition(x,'结构组织偏好').phrase+'；'+reportPosition(y,'探索理解兴趣').phrase+'。'+(x>=4&&y>=4?'秩序与好奇心可以同时出现。':'两种关注是独立的，不必选出谁更好。'));if(uses.every(([,id])=>valid(state.items[id]))){const ranked=uses.sort((a,b)=>state.items[b[1]]-state.items[a[1]]);if(state.items[ranked[0][1]]>=4&&state.items[ranked[0][1]]>state.items[ranked[1][1]])notes.push('在本轮五条音乐用途中，最认同的是「'+ranked[0][0]+'」；这说明你如何描述音乐的用途，而不是固定人格。');}if(done&&done.pairs.some(p=>p.complete)){notes.push('本版试听完成了 '+done.pairs.filter(p=>p.complete).length+' 对匹配比较，可在下方查看喜欢和探索兴趣的实际差异。')}if(!notes.length)notes.push('这轮先留住已有的实际回答。还没有足够的对应证据去概括某种倾向，可以在下面逐项核对。');const take=make('div',null,'deep-takeaway');take.append(make('span','一句话听后记','eyebrow'));notes.slice(0,3).forEach(v=>take.append(make('p',v)));root.append(take);const nav=make('nav',null,'deep-reading-nav');nav.setAttribute('aria-label','报告章节快速导航');nav.append(make('span','挑一段先读','eyebrow'));const links=make('div');for(const [id,label] of [['01','听后记'],['02','秩序与探索'],['03','日常用途'],['04','身体律动'],['05','沉浸与记忆'],['06','声音与文化'],['07','你的故事'],['08','日常情境'],['09','原始回应']]){const a=make('a',label);a.href='#deep-chapter-'+id;links.append(a)}nav.append(links);root.append(nav)}
@@ -239,7 +258,7 @@ function showWelcome(){const n=answered(),hasData=n>0||hasInterview()||!!state.l
 function clearAll(){closeLab();try{localStorage.removeItem(STORE_KEY)}catch{}location.reload()}
 q('#full-next').onclick=advance;q('#full-prev').onclick=()=>{clearTimeout(autoTimer);if(cursor>0)cursor--;render();q('#full-counter').focus({preventScroll:true})};
 q('#full-partial').onclick=enterInterview;q('#full-enter-interview').onclick=enterInterview;q('#full-missing').onclick=missingQuestion;
-q('#interview-back').onclick=backToQuestions;q('#interview-finish').onclick=displayResult;q('#full-continue').onclick=()=>answered()<TOTAL?missingQuestion():backToQuestions();q('#full-review-interview').onclick=showInterview;
+q('#interview-back').onclick=backToQuestions;q('#interview-finish').onclick=displayResult;q('#interview-to-lab-top').onclick=()=>showLab('resume');q('#interview-skip-top').onclick=displayResult;q('#full-continue').onclick=()=>answered()<TOTAL?missingQuestion():backToQuestions();q('#full-review-interview').onclick=showInterview;
 q('#lab-launch').onclick=()=>showLab('resume');q('#lab-review').onclick=()=>showLab('review');q('#lab-legacy-review').onclick=()=>showLab('legacy');q('#lab-back').onclick=showInterview;q('#lab-skip-report').onclick=labSkipReport;q('#lab-restart').onclick=restartLab;
 q('#full-clear').onclick=()=>{if(confirm('清除本机全部回答、访谈、所有版本试听和读数？此操作无法撤销。'))clearAll()};q('#welcome-restart').onclick=()=>{if(confirm('重新开始将清除本机全部回答、访谈、所有版本试听及报告。是否确认？'))clearAll()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&labHandle)labHandle.suspend()});window.addEventListener('pagehide',()=>{if(labHandle)labHandle.suspend()});

@@ -17,8 +17,15 @@
   <link rel="stylesheet" href="../research-model.css">
   <link rel="stylesheet" href="../v9.css">
   <link rel="stylesheet" href="../deep-v9.css">
+<link rel="stylesheet" href="../mobile-v11.css">
+  <link rel="stylesheet" href="../mobile-v12.css">
+  <link rel="stylesheet" href="../mobile-v12-deep.css">
+  <link rel="stylesheet" href="../mobile-v13.css">
+  <link rel="stylesheet" href="../mobile-v13-explore.css">
+  <link rel="stylesheet" href="../theme-daynight.css">
+  <script src="../neko-daynight.js"></script>
 </head>
-<body>
+<body class="p13-explore">
   <header class="topbar">
     <div class="topbar-inner">
       <span class="station-edge" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -38,7 +45,7 @@
 <main class="shell quiz full-quiz"><section aria-labelledby="title">
 <div class="qtop"><div><a class="return-sticker" href="../#deep-entry"><span aria-hidden="true">⌂</span> 返回电台</a><div class="eyebrow">完整音乐心理探索 · MUSIC DIARY</div><h1 id="title">耳朵背后的你</h1><p>从听歌时的感受，到平日里的习惯，再到一段真实的声音体验，慢慢认识自己的听觉世界。</p></div><img src="../assets/cat-v9-deep-welcome.png" width="468" height="512" id="deep-host-image" class="deep-quiz-char" alt="" aria-hidden="true" decoding="async"></div>
 <ol id="deep-phase-track" class="deep-phase-track" aria-label="体验阶段"><li data-phase="questions"><span>01</span><b>听歌与日常</b><small>选择题</small></li><li data-phase="interview"><span>02</span><b>声音故事</b><small>访谈 · 选填</small></li><li data-phase="lab"><span>03</span><b>耳朵实验室</b><small>短试听 · 选填</small></li><li data-phase="reading"><span>04</span><b>我的听歌观察</b><small>报告</small></li></ol>
-<div id="full-welcome" class="deep-welcome" hidden><div class="deep-welcome-heading"><span class="eyebrow">WELCOME TO THE STUDIO</span><h2 tabindex="-1" id="welcome-title">欢迎进入录音室</h2><p id="welcome-note">从选择题开始；每一段都有自己的意义，后两段可以跳过。报告只根据你真正提供的材料生成。</p></div><div class="deep-welcome-meta"><span>74 道选择题</span><span>访谈可选</span><span>试听可选</span></div><div class="qnav full-result-actions"><button id="welcome-continue" class="btn btn-primary" type="button">开始探索</button><button id="welcome-restart" class="copy-pill" type="button" hidden>重新开始</button></div><p class="privacy-line">默认在当前浏览器保存进度，不会主动上传。共用设备请用完即清除。</p></div>
+<div id="full-welcome" class="deep-welcome" hidden><div class="deep-welcome-heading"><span class="eyebrow">WELCOME TO THE STUDIO</span><h2 tabindex="-1" id="welcome-title">欢迎进入录音室</h2><p id="welcome-note">从选择题开始；每一段都有自己的意义，后两段可以跳过。报告只根据你真正提供的材料生成。</p></div><ol class="p13-welcome-itinerary p13-explore-only" aria-label="探索流程"><li><strong>回答 74 道选择题</strong><small>从真实的听歌习惯选起，可中途离开再继续。</small></li><li><strong>写一段声音故事 <small>· 选填</small></strong><small>记下一首歌在什么时刻陪过你。</small></li><li><strong>去耳朵实验室 <small>· 选填</small></strong><small>听短片段，比较自己更想再听哪一个。</small></li></ol><div class="deep-welcome-meta"><span>74 道选择题</span><span>访谈可选</span><span>试听可选</span></div><div class="qnav full-result-actions"><button id="welcome-continue" class="btn btn-primary" type="button">开始探索</button><button id="welcome-restart" class="copy-pill" type="button" hidden>重新开始</button></div><p class="privacy-line">默认在当前浏览器保存进度，不会主动上传。共用设备请用完即清除。</p></div>
 <div id="full-questions" hidden>
 <p id="full-counter" tabindex="-1" aria-live="polite"></p><progress id="full-progress" max="74" value="0"></progress>
 <div id="deep-question-card"><h2 id="full-section"></h2><p class="full-question" id="full-question"></p>
@@ -50,9 +57,10 @@
 </div>
 <div id="full-interview" hidden>
 <div class="full-result-heading"><div class="eyebrow">VOICE NOTES · 选填访谈</div><h2 tabindex="-1">再聊几句，给你的画像补一点真实细节</h2><p>选择题已记录 <b id="interview-count"></b>。以下全部选填，可进入下一阶段或直接生成报告。猫猫会把你自己写下的经历与自评读数分开展示，不假装从文字分析出人格。</p></div>
-<div class="interview-card"><h3>过去四周，你会怎样借音乐处理情绪？</h3><p>选填六条用法：从 1（从未）到 5（很常见）。每条单独观察，不是健康程度评分。</p><div id="interview-process"></div></div>
-<div class="interview-card"><h3>想起最近一次有意义的听歌经历</h3><p>用自己的话记下那次听歌，以及听前、听后发生什么。也可以只标记你愿意承认的用途。</p><div id="interview-event"></div><div id="interview-tags" class="interview-tags" role="group" aria-label="自己标记的音乐用途"></div><div id="interview-outcome"></div></div>
-<div class="interview-card"><h3>把歌单背后的事情再写一点</h3><div id="interview-open"></div></div>
+<div id="interview-top-actions" class="deep-mobile-stage-actions" aria-label="选填访谈下一步"><button id="interview-to-lab-top" class="btn deep-enter-interview" type="button">进入短试听实验 ↗</button><button id="interview-skip-top" class="copy-pill" type="button">跳过选填 · 查看报告</button></div>
+<details open class="interview-card deep-progressive" id="interview-process-details"><summary><h3>过去四周，你会怎样借音乐处理情绪？</h3><span class="deep-optional-label">6 条 · 选填</span></summary><p>选填六条用法：从 1（从未）到 5（很常见）。每条单独观察，不是健康程度评分。</p><div id="interview-process"></div></details>
+<details open class="interview-card deep-progressive" id="interview-event-details"><summary><h3>想起最近一次有意义的听歌经历</h3><span class="deep-optional-label">文字 · 标签 · 选填</span></summary><p>用自己的话记下那次听歌，以及听前、听后发生什么。也可以只标记你愿意承认的用途。</p><div id="interview-event"></div><div id="interview-tags" class="interview-tags" role="group" aria-label="自己标记的音乐用途"></div><div id="interview-outcome"></div></details>
+<details open class="interview-card deep-progressive" id="interview-open-details"><summary><h3>把歌单背后的事情再写一点</h3><span class="deep-optional-label">自述 · 选填</span></summary><div id="interview-open"></div></details>
 <details class="interview-card"><summary>选填背景与声音偏好</summary><div id="full-extra-content"></div></details>
 <div class="interview-card v5-lab-invite" aria-labelledby="lab-invite-title"><span class="eyebrow">下一阶段 · 选填试听</span><h3 id="lab-invite-title">再听一小段，试试喜欢和好奇是否同向</h3><p>12 段原创音序，比较成对的结构与节奏变化。分别为喜欢与探索兴趣评分；约三分钟，可跳过、随时停止或只做一部分。只使用本地播放与保存，不上传。</p><p id="lab-invite-status" class="privacy-line" role="status"></p><div class="qnav full-result-actions"><button id="lab-launch" type="button" class="btn deep-enter-interview">进入短试听实验 ↗</button><button id="lab-review" type="button" class="copy-pill" hidden>回看上次完成的观察</button><button id="lab-legacy-review" type="button" class="copy-pill" hidden>回看旧版试听记录</button></div></div>
 <div class="qnav full-result-actions"><button id="interview-back" type="button" class="copy-pill">返回选择题</button><button id="interview-finish" type="button" class="btn btn-primary">跳过短试听 · 生成报告</button></div>
@@ -67,5 +75,5 @@
 <div class="qnav full-result-actions"><button id="full-continue" type="button" class="copy-pill">回看选择题</button><button id="full-review-interview" type="button" class="copy-pill">回看访谈和选填试听</button><button id="full-export" type="button" class="btn btn-outline">下载本次答案</button><a class="return-sticker" href="../#deep-entry"><span aria-hidden="true">⌂</span> 返回电台</a></div>
 </div>
 <div class="full-footer"><button id="full-clear" type="button" class="text-btn">清除本机全部回答</button><span>网站不会主动上传回答。共用设备请用完即清除。</span></div>
-</section></main><script src="../questions.js"></script><script src="../full-report.js"></script><script src="../listening-lab.js"></script><script src="../research-model.js"></script><script src="../full-survey.js"></script></body></html>
+</section></main><script src="../questions.js"></script><script src="../full-report.js"></script><script src="../listening-lab.js"></script><script src="../research-model.js"></script><script src="../full-survey.js"></script><script src="../mobile-v13-explore.js"></script></body></html>
 

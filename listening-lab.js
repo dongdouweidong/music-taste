@@ -1,4 +1,4 @@
-﻿/* Meow listening lab: original synthetic matched excerpts, all local. */
+/* Meow listening lab: original synthetic matched excerpts, all local. */
 (function(root,factory){
   const api=factory();
   if(typeof module==='object'&&module.exports)module.exports=api;
@@ -429,12 +429,19 @@
       notify();
       const finish=typeof options.onFinish==='function'?()=>options.onFinish(result,snapshot()):undefined;
       drawReport(root,result,{onFinish:finish,finishText:options.finishText,onRestart:()=>{seed=randomSeed();reset()}});
-      const h=root.querySelector('h2');h.tabIndex=-1;h.focus();
+      const h=root.querySelector('h2');h.tabIndex=-1;focusLabHeading(h,h);
     }
     function skipAll(){
       audioClose();phase='skipped';const result=analyze(ratings,order,options.selfProfile);result.seed=seed;result.skipped=true;
       notify();if(typeof options.onSkip==='function')options.onSkip(result,snapshot());
       else{root.replaceChildren(el('h2','已跳过听觉观察'),el('p','这项体验不是完整版问卷的必答部分。'),button('重新开始',()=>{seed=randomSeed();reset()},'ml-primary'))}
+    }
+    // Avoid focus-induced duplicate jumps on mobile; retain deliberate trial transition.
+    function focusLabHeading(h,anchor){
+      if(window.matchMedia('(max-width:600px), (max-width:980px) and (max-height:500px)').matches){
+        h.focus({preventScroll:true});
+        requestAnimationFrame(()=>{if(h.isConnected&&document.activeElement===h)anchor.scrollIntoView({behavior:'instant',block:'start',inline:'nearest'})});
+      }else h.focus();
     }
     function renderIntro(){
       root.replaceChildren();
@@ -502,7 +509,7 @@
       const skipClip=button('跳过这段',()=>{r.skipped=true;r.liking=null;r.interest=null;if(cursor===order.length-1)report();else{cursor++;renderTrial()}},'ml-secondary');
       const early=button('结束并看已完成部分',report,'ml-secondary');
       nav.append(previous,next,skipClip,early,button('退出试听',skipAll,'ml-text'));root.append(nav);
-      updateControls(controls,next);h.focus();notify();
+      updateControls(controls,next);focusLabHeading(h,top);notify();
     }
     const restored=sanitizeSnapshot(options.restoreSnapshot);
     if(restored){

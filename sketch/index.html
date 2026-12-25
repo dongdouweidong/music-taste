@@ -15,8 +15,15 @@
   <link rel="stylesheet" href="../v4.css">
   <link rel="stylesheet" href="../v9.css">
   <link rel="stylesheet" href="../sketch-v9.css">
+<link rel="stylesheet" href="../mobile-v11.css">
+<link rel="stylesheet" href="../mobile-v12.css">
+<link rel="stylesheet" href="../mobile-v12-a.css">
+  <link rel="stylesheet" href="../mobile-v13.css">
+  <link rel="stylesheet" href="../mobile-v13-explore.css">
+  <link rel="stylesheet" href="../theme-daynight.css">
+  <script src="../neko-daynight.js"></script>
 </head>
-<body>
+<body class="p13-explore">
   <header class="topbar">
     <div class="topbar-inner">
       <span class="station-edge" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -34,23 +41,25 @@
     </div>
   </header>
 <main class="shell quiz"><section aria-labelledby="title">
-<div class="qtop"><div><a class="return-sticker" href="../#a-entry"><span aria-hidden="true">⌂</span> 返回电台</a><h1 id="title">音乐速写</h1></div><img id="quiz-mascot" data-sketch-art="quiz" src="../assets/cat-v9-a-quiz.png" width="448" height="503" decoding="async" alt=""></div>
+<div class="qtop"><div><a class="return-sticker" href="../#a-entry"><span aria-hidden="true">⌂</span> 返回电台</a><p class="p13-edition p13-explore-only" aria-hidden="true">LISTENING SKETCH · 15</p><h1 id="title">音乐速写</h1></div><img id="quiz-mascot" data-sketch-art="quiz" src="../assets/cat-v9-a-quiz.png" width="448" height="503" decoding="async" alt=""></div>
 <div id="questions">
-<div class="sketch-progress-head"><p id="counter" tabindex="-1"></p><p id="answered-count"></p></div><progress id="quiz-progress" max="15" value="0" aria-label="已回答题数"></progress>
+<div class="sketch-progress"><div class="sketch-progress-head"><p id="counter" tabindex="-1"></p><p id="answered-count"></p></div><progress id="quiz-progress" max="15" value="0" aria-label="已回答题数"></progress></div>
 <p class="sketch-jump" id="missing-panel" hidden><span id="missing-status"></span><button type="button" id="jump-missing">补答第一道漏题</button></p>
 <p id="quiz-notice" class="sketch-notice" role="status" aria-live="polite"></p>
 <div id="question-card">
 <h2>听歌的时候，哪边更像你？</h2>
 <p class="privacy-line">这两种描述并非严格互斥。凭此刻的感受选更接近的一边；两边接近或难以决定可选中间档。点选后会自动进入下一题，也可暂时跳过，最后补齐。</p>
+<details class="sketch-mobile-guide"><summary><span>按感受选一档，自动下一题</span><span>答题说明</span></summary><p>这两种描述并非严格互斥。凭此刻的感受选更接近的一边；两边接近或难以决定可选中间档。点选后会自动进入下一题，也可暂时跳过，最后补齐。</p></details>
 <div class="poles"><p id="one"></p><p id="two"></p></div>
-<div id="answers" role="group" aria-label="从完全 A 到完全 B 选一档"></div>
+<div id="answers" role="group" aria-label="在两端听歌偏好之间选择一档"></div>
 </div>
 <div class="qnav sketch-nav"><button type="button" id="back" class="sketch-back"><span aria-hidden="true">←</span> 上一题</button><button type="button" class="btn btn-primary sketch-next" id="next">跳过，下一题 <span aria-hidden="true">→</span></button></div>
 </div>
 <div id="reading" hidden><header class="sketch-result-hero"><div><p class="sketch-result-kicker">FM 92.2 · 你的聆听速写</p><h2 tabindex="-1">这一轮，你的听歌偏好</h2><p id="lead"></p></div><figure data-sketch-art="result" class="sketch-result-art"><img src="../assets/cat-v9-a-result.png" width="448" height="560" decoding="async" alt="黄发猫耳主持举着音乐速写报告"></figure></header>
+<nav class="sketch-mobile-jumps" aria-label="速写结果导航"><a href="#sketch-summary">先看综合画像 ↓</a><a href="#sketch-first-channel">五频道详情 ↓</a></nav>
 <div id="dims"></div><p class="sketch-method-note">小小的说明：每个频道汇总三个选择，百分比仅是本轮相对倾向的换算，不代表人口百分位或人格分数。每个分项只有一题；细微差异未必稳定。这份趣味速写不是心理诊断。</p>
 <div class="qnav result-actions"><button id="restart" class="btn btn-primary">重新画一张</button><a class="return-sticker research-sticker-link" href="../#research"><span aria-hidden="true">▤</span> 查阅研究来源</a><a class="return-sticker" href="../#a-entry"><span aria-hidden="true">⌂</span> 返回电台</a></div></div>
-</section></main><script src="../sketch.js"></script></body></html>
+</section></main><script src="../sketch.js"></script><script src="../mobile-v13-explore.js"></script></body></html>
 
 
 

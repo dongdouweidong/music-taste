@@ -76,10 +76,10 @@ function fit(m){
 function project(f,r){const z=r.z.map((x,j)=>(x-f.mu[j])/f.sd[j]);return {x:dot(z,f.E[0].v),y:dot(z,f.E[1].v),d2:Math.max(0,dot(z,f.inv.map(v=>dot(v,z))))};}
 function combos(keys){const out=[];for(let b=1;b<(1<<keys.length);b++){const a=keys.filter((_,i)=>b&(1<<i));if(a.length>=3)out.push(a)}return out.sort((a,b)=>b.length-a.length||cmp(a.map(x=>KEYS.indexOf(x)).join(''),b.map(x=>KEYS.indexOf(x)).join('')));}
 function rng(){let x=0x739c1ae3;return()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296};}
-function shrink(rows,f){
+function shrink(rows,f,axisUnstable){
  const by=new Map();for(const r of rows)if(r.artists.length===1){const name=r.artists[0];if(!by.has(name))by.set(name,[]);by.get(name).push(project(f,r).x);}
  const gs=[...by].filter(([,x])=>x.length>=2).map(([name,x])=>{const mean=avg(x);return {name,n:x.length,mean,ss:x.reduce((s,v)=>s+(v-mean)**2,0)}});
- const n=gs.reduce((s,g)=>s+g.n,0),g=gs.length;if(g<8||n<20)return {available:false,n,g};
+ const n=gs.reduce((s,g)=>s+g.n,0),g=gs.length;if(axisUnstable)return {available:false,n,g,reason:'axis_unstable'};if(g<8||n<20)return {available:false,n,g,reason:'insufficient_groups'};
  const grand=avg(gs.map(x=>x.mean)),sigma2=gs.reduce((s,x)=>s+x.ss,0)/(n-g),meanVar=gs.reduce((s,x)=>s+(x.mean-grand)**2,0)/(g-1);
  const tau2=Math.max(0,meanVar-avg(gs.map(x=>sigma2/x.n)));
  const estimates=gs.map(x=>{const den=tau2+sigma2/x.n,weight=den>0?tau2/den:0;return {name:x.name,n:x.n,raw:x.mean,estimate:grand+weight*(x.mean-grand),weight};}).sort((a,b)=>Math.abs(b.raw-grand)-Math.abs(a.raw-grand)||cmp(a.name,b.name));
@@ -119,14 +119,22 @@ function model(songs,entries){
   intervals.attempted=repTarget;intervals.replicates=partials.length;
   if(partials.length>=.8*repTarget){intervals.available=true;const ci=a=>[quant(a,.025),quant(a,.975)];intervals.partial=ci(partials);intervals.r=ci(correlations);intervals.share=ci(shares);intervals.cosine=ci(cosines);intervals.signAgreement=partials.filter(x=>sameSign(x,strongest.partial)).length/partials.length;}
  }
+ const scope={totalSongs:songs.length,jointValid:complete.length,modeledKnownArtists:rows.length,fraction:rows.length/songs.length,lowCoverage:rows.length/songs.length<.5,lowCoverageRule:'descriptive_display_heuristic_lt_0.5',representativenessEstablished:false};
+ const direction=x=>x==null?null:x>0?'positive':x<0?'negative':'zero';
+ const sensitivityDirections={balanced:direction(strongest.partial),unweighted:direction(sensitivity.unweighted?.partial),leaveLargest:direction(sensitivity.leaveLargest?.partial)};
+ const flip=d=>d!==null&&d!=='zero'&&sensitivityDirections.balanced!=='zero'&&d!==sensitivityDirections.balanced;
+ const weightSensitive=flip(sensitivityDirections.unweighted)||flip(sensitivityDirections.leaveLargest);
+ const bootstrapStable=intervals.available&&(intervals.partial[0]>0||intervals.partial[1]<0)&&intervals.signAgreement>=.85;
+ const interpretationStatus=weightSensitive?'weight_or_group_sensitive':bootstrapStable?'conditional_resampling_consistent':'uncertain';
+ const axisUnstable=(f.E[0].value-f.E[1].value)/d<.07||!intervals.available||intervals.cosine[0]<.75;
  const points=rows.map(r=>({...project(f,r),id:r.id,name:r.name})),sorted=points.slice().sort((a,b)=>a.d2-b.d2||cmp(a.id,b.id));
  const central=sorted[0],distant=sorted[sorted.length-1],show=points.length<=200?points:Array.from({length:198},(_,i)=>points[Math.round(i*(points.length-1)/197)]);
  const drawn=new Map([...show,central,distant].map(x=>[x.id,x]));
  return {available:true,meta,coverage,keys,complete:complete.length,n:rows.length,unknownExcluded:complete.length-rows.length,artists:info.artists,
   components:ms.length,largest:info.largest,nEff:f.nEff,lambda:f.lambda,rules,
   share:f.E.map(e=>e.value/d),axes:f.E.map(e=>e.v),strongest:{...strongest,keys:[keys[strongest.i],keys[strongest.j]]},
-  sensitivity,intervals,axisUnstable:(f.E[0].value-f.E[1].value)/d<.07||!intervals.available||intervals.cosine[0]<.75,
-  central,distant,points:[...drawn.values()],drawTotal:points.length,shrink:shrink(rows,f)};
+  scope,sensitivity,sensitivityDirections,bootstrapStable,interpretationStatus,intervals,axisUnstable,
+  central,distant,points:[...drawn.values()],drawTotal:points.length,shrink:shrink(rows,f,axisUnstable)};
 }
 return {model,metadata,eigen,fit,moments,groups,prep,weightedMedian,KEYS};
 });

@@ -66,6 +66,29 @@ function newRhythmValue(f,key){
   }
   return undefined;
 }
+// Structural input guards: never independently verify recordings or infer a sample rate.
+const PROFILE_SCHEMA='neko-portrait-profile-v2',KNOWN_ACOUSTIC_METHOD='neko-spectrum-rms-pcm16-v1';
+const GENERIC_MAX_CENTROID_HZ=1000000,GENERIC_MAX_DYNAMIC_DB=1000;
+function observation(f,key,group){
+ if(!own(f,key))return {reason:'not_provided'};
+ if(group==='modern'){
+   const v=newRhythmValue(f,key);return validNumber(v)&&(!['spectral_flatness','pulse_clarity'].includes(key)||v<=1)?{v}:{reason:'invalid_rhythm_fields'};
+ }
+ const v=f[key];if(!validNumber(v))return {reason:'not_nonnegative_finite'};
+ if(['spectral_flatness','pulse_clarity'].includes(key)&&v>1)return {reason:'outside_unit_interval'};
+ if(group==='other'){
+   const known=f.acoustic_method===KNOWN_ACOUSTIC_METHOD,declared=own(f,'acoustic_sample_rate_hz'),sr=f.acoustic_sample_rate_hz;
+   const srOk=Number.isSafeInteger(sr)&&sr>0&&sr<=2*GENERIC_MAX_CENTROID_HZ;
+   if(known&&declared&&sr!==22050)return {reason:'contradictory_acoustic_method'};
+   if(key==='spectral_centroid_hz'){
+     if(declared&&!srOk)return {reason:'invalid_sample_rate'};
+     const cap=known?11025:declared?sr/2:GENERIC_MAX_CENTROID_HZ;
+     if(v>cap)return {reason:known||declared?'above_nyquist':'outside_supported_numeric_range'};
+   }
+   if(key==='dynamic_range_db'&&v>(known?120.1:GENERIC_MAX_DYNAMIC_DB))return {reason:known?'outside_declared_pcm16_range':'outside_supported_numeric_range'};
+ }
+ return {v};
+}
 function profile(data) {
   const rows = Array.isArray(data) ? data : data?.songs;
   if (!Array.isArray(rows) || !rows.length) throw Error('没有找到歌曲。请换用导出的歌单文件。');
@@ -118,7 +141,7 @@ function profile(data) {
   const statusCounts=Object.fromEntries(RHYTHM_STATUSES.map(status=>[status,0]));let statusUnknown=0;
   for(const {feature:f} of modern){if(RHYTHM_STATUSES.includes(f.rhythm_status))statusCounts[f.rhythm_status]++;else statusUnknown++}
   const rhythm={modern:modern.length,legacy:legacy.length,unknown:unknown.length,statusCounts,statusUnknown};
-  const metrics=[],missingMetrics=[],specs=[],comparable=[];
+  const metrics=[],missingMetrics=[],specs=[],comparable=[],featureQuality=[];
   if(modern.length)specs.push(
     ['频谱重复线索','pulse_clarity','',3,'modern',modern],
     ['频谱变化事件频率','spectral_event_rate_per_sec','次/秒',3,'modern',modern],
@@ -132,9 +155,18 @@ function profile(data) {
     ['音色纹理','spectral_flatness','',4,'other',sound],
     ['动态起伏（dB）','dynamic_range_db','dB',1,'other',sound]);
   for(const [label,key,unit,precision,group,source] of specs){
-    const observations=source.map(({song,feature})=>({id:song.id,name:song.name,v:group==='modern'?newRhythmValue(feature,key):feature?.[key]}))
-      .filter(o=>validNumber(o.v)&&(!['spectral_flatness','pulse_clarity'].includes(key)||o.v<=1))
-      .sort((a,b)=>a.v-b.v||byId(a,b));
+    const quality={key,group,total:songs.size,eligible:source.length,provided:0,valid:0,invalid:0,unprovided:0,invalidReasons:{}};
+    const observations=[];
+    for(const {song,feature} of source){
+      const check=observation(feature,key,group);
+      if(check.reason==='not_provided'){quality.unprovided++;continue;}
+      quality.provided++;
+      if(check.reason){quality.invalid++;quality.invalidReasons[check.reason]=(quality.invalidReasons[check.reason]||0)+1;continue;}
+      quality.valid++;observations.push({id:song.id,name:song.name,v:check.v});
+    }
+    quality.notEligible=songs.size-source.length;
+    featureQuality.push(quality);
+    observations.sort((a,b)=>a.v-b.v||byId(a,b));
     const values=observations.map(o=>o.v);
     const n=values.length;if(!n){missingMetrics.push({label,key,unit,group,n:0});continue;}
     function quantile(fraction){const ix=(n-1)*fraction,lo=Math.floor(ix),hi=Math.min(n-1,lo+1),w=ix-lo;return Math.min(values[hi],values[lo]+(values[hi]-values[lo])*w)}
@@ -181,7 +213,7 @@ function profile(data) {
     });
     contrast={primary:primary.metric.key,label:primary.metric.label,n,first:track(first.id),second:track(second.id),fallback,rows};
   }
-  return {size:songs.size,artists:counts.size,top,covered,recurrence,albumStructure,rhythm,metrics,missingMetrics,contrast,skipped,repeats,missing,model:modelApi.model(ordered,comparable)};
+  return {profileSchema:PROFILE_SCHEMA,size:songs.size,artists:counts.size,top,covered,recurrence,albumStructure,rhythm,metrics,missingMetrics,featureQuality,contrast,skipped,repeats,missing,model:modelApi.model(ordered,comparable)};
 }
 if (typeof module !== 'undefined') module.exports = profile;
 if (typeof document !== 'undefined') {
@@ -196,14 +228,55 @@ if (typeof document !== 'undefined') {
     return node;
   }
   const panel=q('#report');
+  let bundle=null;
+  const picker=document.createElement('section');picker.id='playlist-local-picker';picker.hidden=true;
+  picker.setAttribute('aria-label','文件内的歌单');panel.before(picker);
+  function clearPicker(){bundle=null;picker.replaceChildren();picker.hidden=true}
+  function showList(idx,demo=false){
+    const snap=bundle;if(!snap||!Number.isInteger(idx)||idx<0||idx>=snap.playlists.length)return;
+    const chosen=snap.playlists[idx];result.replaceChildren();const p=profile(chosen.data);render(p,demo);
+    const summary=result.querySelector('.summary');if(summary&&!demo){const note=document.createElement('p');note.className='playlist-source-note';note.textContent=(snap.playlists.length>1?'当前歌单「'+chosen.name+'」。':'')+'识别为'+snap.format+'。'+chosen.notes.join('');summary.after(note)}
+    if(!demo){
+      const listInfo=document.createElement('details');listInfo.className='playlist-track-index';listInfo.id='b-v14-tracks';const title=document.createElement('summary');title.textContent='查看歌单中的曲目（'+p.size+' 首）';listInfo.append(title);
+      let started=false;listInfo.addEventListener('toggle',()=>{if(!listInfo.open||started)return;started=true;const seen=new Set(),tracks=chosen.data.songs.filter(t=>{if(seen.has(t.id))return false;seen.add(t.id);return true}),ol=document.createElement('ol'),more=document.createElement('button');more.type='button';more.className='copy-pill';let cursor=0;const add=()=>{const frag=document.createDocumentFragment(),end=Math.min(tracks.length,cursor+50);for(;cursor<end;cursor++){const t=tracks[cursor],li=document.createElement('li');li.textContent=[t.name,t.artists.join('、'),t.album].filter(Boolean).join(' · ');frag.append(li)}ol.append(frag);more.hidden=cursor>=tracks.length;more.textContent='再显示 '+Math.min(tracks.length-cursor,50)+' 条'};more.addEventListener('click',add);listInfo.append(ol,more);add()});
+      result.append(listInfo);
+    }
+    status.textContent=demo?'已读入虚构歌单。':'歌单已在本机读取。';
+  }
+  function chooseBundle(incoming,demo=false){
+    bundle=incoming;picker.replaceChildren();picker.hidden=incoming.playlists.length<2;
+    if(!picker.hidden){const lab=document.createElement('label'), sel=document.createElement('select');sel.id='playlist-local-choice';lab.htmlFor=sel.id;lab.textContent='文件里有 '+incoming.playlists.length+' 份歌单，选择要看的那份：';const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='请选择歌单';sel.append(placeholder);for(let i=0;i<incoming.playlists.length;i++){const opt=document.createElement('option');opt.value=String(i);opt.textContent=incoming.playlists[i].name;sel.append(opt)}
+      const cancel=document.createElement('button');cancel.type='button';cancel.className='copy-pill';cancel.textContent='清除这份文件';cancel.addEventListener('click',()=>{reset();input.focus({preventScroll:true})});picker.append(lab,sel,cancel);sel.addEventListener('change',()=>{if(bundle!==incoming)return;if(sel.value===''){panel.hidden=true;result.replaceChildren();status.textContent='请选择文件内的一份歌单。';return}showList(Number(sel.value),demo)});
+    }
+    if(picker.hidden)showList(0,demo);else status.textContent='文件已在本机读取，请选择要查看的歌单。';
+    if(!picker.hidden){picker.scrollIntoView({behavior:'instant',block:'start'});picker.querySelector('select').focus({preventScroll:true})}
+  }
   function render(p,demo) {
     panel.hidden=false;
+    result.classList.add('portrait-v14');
     line('div',demo?'03  /  虚构歌单 · 示例报告':'03  /  本机读取 · 个人报告').className='signal';
     line('h2',demo?'虚构的七十二首 · 声音空间':'你的歌单画像');
     line('p','这张画像来自 '+p.size+' 首有效收藏，共 '+p.artists+' 位艺人或组合。').className='summary';
     if(p.skipped||p.repeats||p.missing) line('p','跳过 '+p.skipped+' 条不完整记录和 '+p.repeats+' 条重复记录。'+p.missing+' 首缺少艺人署名。');
     const percent=n=>(100*n/p.size).toFixed(1)+'%';
     function append(parent,tag,txt,cls=''){const el=document.createElement(tag);el.className=cls;el.textContent=txt;parent.append(el);return el}
+    const overview=line('article','');overview.className='v14-portrait-overview';overview.id='b-v14-overview';
+    append(overview,'h3','先看这份收藏的轮廓');
+    const knownTracks=p.size-p.missing;
+    const recurring=p.recurrence.multi.n+p.recurrence.mixed.n;
+    if(knownTracks){
+      append(overview,'p','本次 '+p.size+' 首有效收藏中，'+recurring+' 首与其他收藏共享至少一位艺人署名；'+p.recurrence.single.n+' 首的每位署名艺人均只在这份歌单出现一首。'+(p.missing?'另有 '+p.missing+' 首缺少艺人署名，暂不判断。':''));
+      if(p.top.length){
+        const topN=p.top[0][1],ties=p.top.filter(x=>x[1]===topN).length;
+        append(overview,'p',(ties>1?'同样多次出现的艺人之一是':'本文件中参与曲目最多的艺人是')+'「'+p.top[0][0]+'」（'+topN+' 首）。前 '+p.top.length+' 位署名艺人合计参与 '+p.covered+' 首；合作曲合计只算一首。');
+      }
+    }else append(overview,'p','本次可浏览 '+p.size+' 首有效曲目；没有可靠艺人署名，暂不计算反复收藏或艺人集中情况。');
+    const al=p.albumStructure;
+    if(al.unknown<p.size){
+      append(overview,'p','能按明确专辑编号归组的收藏中，'+al.multi+' 首属于本歌单内收录多首的专辑，'+al.single+' 首属于本歌单内仅收录一首的专辑。'+(al.unknown?'另有 '+al.unknown+' 首专辑编号未知。':'')+(al.largest&&al.largest.n>1?'例如《'+al.largest.name+'》收录 '+al.largest.n+' 首。':''));
+    }
+    append(overview,'small','这里只描述文件里实际收藏的曲目，不代表播放次数、认识顺序或喜好程度。','v14-portrait-note');
+    const nav=line('nav','');nav.className='v14-portrait-nav';nav.setAttribute('aria-label','歌单报告章节');
     const words={
       spectral_centroid_hz:{name:'明亮度',low:'频谱偏低',high:'频谱偏高',lower:'频谱能量重心更偏低频',higher:'频谱能量重心更偏高频'},
       spectral_flatness:{name:'音色纹理',low:'能量较集中',high:'能量较均匀',lower:'各频率的能量分布更集中',higher:'各频率的能量分布更均匀'},
@@ -213,29 +286,53 @@ if (typeof document !== 'undefined') {
       spectral_event_repetition_per_min:{name:'频谱事件重复频度',low:'重复次数较少',high:'重复次数较多',lower:'每分钟检测到的重复事件次数更少',higher:'每分钟检测到的重复事件次数更多'},
       rhythm_span_fraction:{name:'事件时段占比',low:'覆盖时段占比小',high:'覆盖时段占比大',lower:'首末检测事件的时段占比更小',higher:'首末检测事件的时段占比更大'}
     };
-    const summary=line('article','');summary.className='v9-b-summary b-model';
-    const m=p.model;
-    append(summary,'div',demo?'MODEL LAB / 虚构歌单演示':'MODEL LAB / 收藏内部声音模型','eyebrow');
-    append(summary,'h3','把收藏放进真实的多变量声音空间');
+    const summary=line('article','');summary.className='v9-b-summary b-model';summary.id='b-v14-sound';
+    const m=p.model,hasSound=p.metrics.length>0;
+    if(!hasSound)summary.className='v9-b-summary playlist-metadata-summary';
+    if(hasSound)append(summary,'div',demo?'MODEL LAB / 虚构歌单演示':'MODEL LAB / 收藏内部声音模型','eyebrow');
+    if(hasSound)append(summary,'h3','本次有数据的声音观察');
+    else{append(summary,'div','声音资料 · 无可用数值','eyebrow');append(summary,'h3','这份歌单还没有可用的声音测量');}
     const short=k=>words[k]?.name||k,fmt=x=>Number.isFinite(x)?x.toFixed(2):'—',pct=x=>Number.isFinite(x)?(100*x).toFixed(1)+'%':'—';
     const corrfmt=x=>!Number.isFinite(x)?'—':(x!==0&&Math.abs(x)<.0005?x.toExponential(2):Math.abs(x)<1&&Math.abs(x)>.9995?x.toPrecision(6):x.toFixed(3));
     const meta=m.meta;
-    append(summary,'p','只描述本次提供的已收藏曲目；缺少未收藏、曝光与好恶评价，不能估计总体偏好概率、人格或因果效应。','v9-b-summary-note');
-    if(!m.available){
+    const quality=p.featureQuality||[];
+    if(quality.length){
+      const rejected=quality.reduce((n,q)=>n+q.invalid,0);
+      if(rejected)append(summary,'p','数据检查：有 '+rejected+' 个已提供的指标值因格式、范围或声明不一致被排除；不是 '+rejected+' 首不同歌曲，也不是把无效读数计为零。','v14-coverage-notice');
+      const qualityDetails=append(summary,'details','','v14-evidence');append(qualityDetails,'summary','展开声音字段的有效、无效与缺失计数');
+      const names={not_nonnegative_finite:'非有限或负值',outside_unit_interval:'超出 0–1',invalid_rhythm_fields:'节奏字段或状态不符',contradictory_acoustic_method:'采样率与方法声明冲突',invalid_sample_rate:'采样率无效',above_nyquist:'超过 Nyquist 上限',outside_supported_numeric_range:'超出支持数值范围',outside_declared_pcm16_range:'超出声明 PCM16 范围'};
+      for(const q of quality){const label=short(q.key)+(q.group==='legacy'?'（旧字段）':q.group==='modern'?'（新方法）':'');const reasons=Object.entries(q.invalidReasons||{}).map(([k,n])=>(names[k]||k)+' '+n).join('；');
+        append(qualityDetails,'p',label+'：有效 '+q.valid+' / '+q.total+' 首；适用 '+q.eligible+'，提供 '+q.provided+'，无效 '+q.invalid+'，适用但未提供 '+q.unprovided+'，未进入此字段范围 '+q.notEligible+'。'+(reasons?'排除原因：'+reasons+'。':''));}
+      append(qualityDetails,'small','每项按曲目独立计数，零值在符合方法时可有效；已通过字段结构检查也不等于核验原音频。','v14-portrait-note');
+    }
+    if(hasSound)append(summary,'p','只描述本次提供的已收藏曲目；缺少未收藏、曝光与好恶评价，不能估计总体偏好概率、人格或因果效应。','v9-b-summary-note');
+    if(!hasSound){
+      append(summary,'p','这不妨碍你现在查看收藏地图和曲目清单。仅凭曲名、艺人或平台标签，不能判断音色、节奏或个人偏好；未提供声音数据不代表音乐缺少相应特征。');
+      const guide=append(summary,'details','','v14-evidence');append(guide,'summary','以后怎样补充声音数据？');append(guide,'p','如另有用户授权且可合法分析的本地音频，可以按曲目编号补充实测字段。此步骤不是导入歌单的要求。');const a=append(guide,'a','查看本机声音提取与导出指南');a.href='../AGENT.md';
+    }else if(!m.available){
       append(summary,'h4','目前无法估计多变量关系');
-      append(summary,'p','需要同一批至少 20 首曲目具备至少三种有效、有变化的声学指标；每项增加需至少 5 首，已知艺人至少 8 位，艺人均衡后的有效样本至少 max(12, 指标数×3)。不足就不凭空补值。','v9-b-takeaway');
-      const cover=append(summary,'ul','','b-model-coverage');
+      append(summary,'p','现有声音字段可作单项观察，但共同数据不足以可靠比较多项声音关系。若下方有两曲对照，仍可按它们实际提供的字段阅读。','v9-b-takeaway');
+      const insufficient=append(summary,'details','','v14-evidence');append(insufficient,'summary','查看所需共同样本与各项覆盖');append(insufficient,'p','需要同一批至少 20 首曲目具备至少三种有效、有变化的声学指标；每项增加需至少 5 首，已知艺人至少 8 位，艺人均衡后的曲目权重有效数至少 max(12, 指标数×3)。不足就不凭空补值。');
+      const cover=append(insufficient,'ul','','b-model-coverage');
       for(const [k,n] of Object.entries(m.coverage))append(cover,'li',short(k)+'：'+n+' / '+p.size+' 首有效');
       append(summary,'p','可继续查看实际收藏结构、艺人分布与原始观测；缺少合法本地音频特征时，按读取指南补充，不代表没有相应的音乐特性。','v9-b-summary-note');
     } else {
       const a=m.strongest,k1=short(a.keys[0]),k2=short(a.keys[1]),st=m.intervals.hasOwnProperty('partial')&&m.intervals.available;
-      const stable=st&&(m.intervals.partial[0]>0||m.intervals.partial[1]<0)&&m.intervals.signAgreement>=.85;
-      const direction=a.partial>=0?'同向':'反向';
+      const stable=m.bootstrapStable===true,scope=m.scope;
+      const sen=m.sensitivity,sd=m.sensitivityDirections;
+      const dir=x=>x===null?'无法估计':x==='zero'?'方向为零':x==='positive'?'同向':'反向';
+      const direction=dir(sd.balanced);
       const strength=Math.abs(a.partial)>=.3?'较明显':Math.abs(a.partial)>=.15?'较弱':'很弱';
-      append(summary,'h4',stable?k1+'与'+k2+'在这批收藏里'+direction+'变化':k1+'与'+k2+'是条件关联较大的组合，但方向未获稳定支持');
-      append(summary,'p','在同时考虑 '+m.keys.map(short).join('、')+' 后，'+k1+'与'+k2+'的正则化条件关联为 '+corrfmt(a.partial)+'（'+strength+'，'+direction+'）；艺人均衡相关为 '+corrfmt(a.r)+'。'+(stable?'按艺人组重新抽取时方向较一致。':'当前不能把这一方向当作稳固规律。')+' 关联在 −1 至 +1 之间，绝对值越大代表该线性条件关系越明显；方向稳定也不代表影响大。这不是控制实验、因果关系或喜好评分。','v9-b-takeaway');
-      const stats=append(summary,'div','','b-model-statgrid');
-      for(const [label,value,note] of [['共同有效的曲目',m.n+' / '+p.size,'共同有效 '+m.complete+' 首；缺已知艺人排除 '+m.unknownExcluded+' 首'],['艺人组及有效样本',m.components+' 组 / '+fmt(m.nEff),'已知艺人 '+m.artists+' 位；最大连通组权重 '+pct(m.largest)],['维度1 / 2 解释率',pct(m.share[0])+' / '+pct(m.share[1]),'两轴合计 '+pct(m.share[0]+m.share[1])],['矩阵收缩强度',fmt(m.lambda),'向单位阵收缩，抑制不稳定关系']]){
+      const sensitive=m.interpretationStatus==='weight_or_group_sensitive';
+      const zeroSensitivity=sd.unweighted==='zero'||sd.leaveLargest==='zero';
+      const checkable=sd.unweighted!==null&&sd.leaveLargest!==null;
+      append(summary,'p','本次共同有效 '+scope.jointValid+' / '+scope.totalSongs+' 首；其中 '+scope.modeledKnownArtists+' 首有已知艺人署名并实际进入多变量模型。'+(scope.modeledKnownArtists<scope.totalSongs?'其余曲目未进入模型；这个子集可能不代表全歌单。':'仍未建立总体代表性。')+(scope.lowCoverage?' 低覆盖提示：实际建模比例 '+pct(scope.fraction)+'，不足一半；这只是展示警示阈值，不是统计显著性。':''),'v14-coverage-notice');
+      append(summary,'h4',k1+'与'+k2+'：'+(sensitive?'方向随比较口径改变':m.interpretationStatus==='conditional_resampling_consistent'?(zeroSensitivity?'重采样方向较一致，但另有口径方向为零':checkable?'本次共同数据中方向相对一致':'重采样方向较一致，仍有口径未能检验'):'方向未获稳定支持'));
+      append(summary,'p','在本次模型同时考虑其他可用指标之后，艺人均衡的分析中，'+k1+'与'+k2+'呈'+direction+'变化。'+(stable?'重新抽取艺人组时方向较一致。':'重新抽取艺人组时，当前方向未获稳定支持。')+' 每首歌同权：'+dir(sd.unweighted)+'；移除最大的共享艺人组：'+dir(sd.leaveLargest)+'。'+(sensitive?'这些口径方向相反，即使重采样方向一致，也不能把一个方向概括成全歌单规律。':zeroSensitivity?'至少一个替代口径方向为零，不宜概括成稳定的正反向规律。':checkable?'仍只描述本次共同样本，不代表整体偏好。':'至少一个口径不足以检验，不能保证方向在其他比较方式下不变。')+' 这些关系不是因果或者喜好评分。','v9-b-takeaway');
+      const technical=document.createElement('details');technical.className='v14-evidence';append(technical,'summary','展开样本、模型读数与敏感性证据');
+      append(technical,'p','在同时考虑 '+m.keys.map(short).join('、')+' 后，'+k1+'与'+k2+'的正则化条件关联为 '+corrfmt(a.partial)+'（'+strength+'，'+direction+'）；艺人均衡相关为 '+corrfmt(a.r)+'。关联在 −1 至 +1 之间，绝对值越大代表该线性条件关系越明显；区别于音乐评分。');
+      const stats=append(technical,'div','','b-model-statgrid');
+      for(const [label,value,note] of [['实际建模的曲目',scope.modeledKnownArtists+' / '+scope.totalSongs,'共同有效 '+scope.jointValid+' 首；缺已知艺人排除 '+m.unknownExcluded+' 首'],['艺人连通组及曲目权重有效数',m.components+' 组 / '+fmt(m.nEff),'已知艺人 '+m.artists+' 位；最大连通组权重 '+pct(m.largest)],['维度1 / 2 解释率',pct(m.share[0])+' / '+pct(m.share[1]),'两轴合计 '+pct(m.share[0]+m.share[1])],['矩阵收缩强度',fmt(m.lambda),'向单位阵收缩，抑制不稳定关系']]){
         const c=append(stats,'div','','b-model-stat');append(c,'span',label);append(c,'strong',value);append(c,'small',note);
       }
       const chart=append(summary,'div','','b-model-chart');
@@ -256,38 +353,62 @@ if (typeof document !== 'undefined') {
       append(chart,'p','两轴为收藏内部联合变化方向，坐标无外部单位。'+(m.axisUnstable?'首轴方向敏感或组数不足，不能稳定命名轴，只看本样本位置。':'第一维较稳定，主要由 '+m.keys.map((k,j)=>({k,v:m.axes[0][j]})).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).slice(0,2).map(x=>short(x.k)+(x.v>=0?' ↑':' ↓')).join('、')+' 共同决定。轴的正负任意，并非音乐品质。'),'v9-b-summary-note');
       const pair=append(summary,'div','','v9-b-pair');
       for(const [x,cls,label] of [[m.central,'pink','● 接近整体组合'],[m.distant,'cyan','● 与整体组合差异较大']]){
-        const c=append(pair,'div','','v9-b-song '+cls);append(c,'span',label);append(c,'strong',x.name);append(c,'small','正则化距离² '+fmt(x.d2)+' · 不是喜好或好坏');
+        const c=append(pair,'div','','v9-b-song '+cls);append(c,'span',label);append(c,'strong',x.name);const distance=append(c,'details','','v14-evidence');append(distance,'summary','查看组合距离');append(distance,'p','正则化距离² '+fmt(x.d2)+' · 不是喜好或好坏');
       }
-      append(summary,'h4','结论有多稳定？');
+      summary.append(technical);append(technical,'h4','结论有多稳定？');
       if(st){
-        append(summary,'p','按 '+m.components+' 个共享艺人连通组重采样，'+m.intervals.replicates+' / '+m.intervals.attempted+' 次可估。条件关联的内部重采样 95% 区间 '+corrfmt(m.intervals.partial[0])+' 至 '+corrfmt(m.intervals.partial[1])+'；方向一致率 '+pct(m.intervals.signAgreement)+'。这是本次选出的关联、固定特征选择和加权预处理的内部稳定性，不是总体置信区间。');
-        append(summary,'p','首轴重采样一致性（绝对余弦） '+fmt(m.intervals.cosine[0])+' 至 '+fmt(m.intervals.cosine[1])+'；越接近 1，方向越相似。'+(m.axisUnstable?'当前首轴方向不够稳定。':'当前首轴方向相对稳定。'),'v9-b-summary-note');
+        append(technical,'p','按 '+m.components+' 个共享艺人连通组重采样，'+m.intervals.replicates+' / '+m.intervals.attempted+' 次可估。条件关联的内部重采样 95% 区间 '+corrfmt(m.intervals.partial[0])+' 至 '+corrfmt(m.intervals.partial[1])+'；方向一致率 '+pct(m.intervals.signAgreement)+'。这是本次选出的关联、固定特征选择和加权预处理的内部稳定性，不是总体置信区间。');
+        append(technical,'p','首轴重采样一致性（绝对余弦） '+fmt(m.intervals.cosine[0])+' 至 '+fmt(m.intervals.cosine[1])+'；越接近 1，方向越相似。'+(m.axisUnstable?'当前首轴方向不够稳定。':'当前首轴方向相对稳定。'),'v9-b-summary-note');
       }else{
-        append(summary,'p','独立艺人组数量、最大组件权重或可用重采样次数不足，不绘制不可靠的区间；下方只作敏感性对比。','v9-b-summary-note');
+        append(technical,'p','独立艺人组数量、最大组件权重或可用重采样次数不足，不绘制不可靠的区间；下方只作敏感性对比。','v9-b-summary-note');
       }
-      const sen=m.sensitivity;
-      append(summary,'p','敏感性：每首歌等权 '+(sen.unweighted?'条件关联 '+corrfmt(sen.unweighted.partial)+'、首轴一致性 '+fmt(sen.unweighted.cosine):'无法估计')+'；去掉最大共享艺人组 '+(sen.leaveLargest?'条件关联 '+corrfmt(sen.leaveLargest.partial)+'、首轴一致性 '+fmt(sen.leaveLargest.cosine):'样本不足')+'。与主模型 '+corrfmt(a.partial)+' 相比，方向或幅度改变说明可能由艺人结构驱动。','v9-b-summary-note');
+      append(technical,'p','敏感性：每首歌等权 '+(sen.unweighted?'条件关联 '+corrfmt(sen.unweighted.partial)+'、首轴一致性 '+fmt(sen.unweighted.cosine):'无法估计')+'；去掉最大共享艺人组 '+(sen.leaveLargest?'条件关联 '+corrfmt(sen.leaveLargest.partial)+'、首轴一致性 '+fmt(sen.leaveLargest.cosine):'样本不足')+'。与主模型 '+corrfmt(a.partial)+' 相比，方向或幅度改变说明可能由艺人结构驱动。','v9-b-summary-note');
       const sh=m.shrink;
-      append(summary,'h4','同一艺人的多首收藏：分层收缩');
+      append(technical,'h4','同一艺人的多首收藏：分层收缩');
       if(sh.available&&!m.axisUnstable){
-        append(summary,'p','只用 '+sh.g+' 位各至少 2 首的单艺人收藏（共 '+sh.n+' 首）在相对稳定的声音维度1上拟合。组内波动 '+fmt(sh.sigma2)+'，组间差异 '+fmt(sh.tau2)+'。'+(sh.tau2===0?'当前组间差异无法与组内波动区分，收缩到共同均值。':'少量曲目支持的极端均值会更多拉向共同均值，更多曲目支持时保留更多差异。')+' 这是简化经验贝叶斯点估计，不是艺人打分。');
-        const list=append(summary,'div','','b-model-shrink');
+        append(technical,'p','只用 '+sh.g+' 位各至少 2 首的单艺人收藏（共 '+sh.n+' 首）在相对稳定的声音维度1上拟合。组内波动 '+fmt(sh.sigma2)+'，组间差异 '+fmt(sh.tau2)+'。'+(sh.tau2===0?'当前组间差异无法与组内波动区分，收缩到共同均值。':'少量曲目支持的极端均值会更多拉向共同均值，更多曲目支持时保留更多差异。')+' 这是简化经验贝叶斯点估计，不是艺人打分。');
+        const list=append(technical,'div','','b-model-shrink');
         for(const x of sh.estimates){const c=append(list,'article','');append(c,'b',x.name+'（'+x.n+' 首）');append(c,'span','原组均值 '+fmt(x.raw)+' → 收缩 '+fmt(x.estimate));append(c,'small','保留差异权重 '+pct(x.weight)+' · 共同均值 '+fmt(sh.grand));}
-      }else append(summary,'p','当前单艺人重复曲目共 '+sh.n+' 首、'+sh.g+' 位重复艺人；'+(sh.available?'首轴不够稳定，因此不解释个别艺人的分层分数。':'重复艺人/曲数不足，不估计组间收缩。'),'v9-b-summary-note');
-      const cover=append(summary,'details','','b-model-coverage');append(cover,'summary','查看有效样本及稳健预处理');
+      }else append(technical,'p','当前单艺人重复曲目共 '+sh.n+' 首、'+sh.g+' 位重复艺人；'+(sh.reason==='axis_unstable'?'首轴不够稳定，因此不解释个别艺人的分层分数。':'重复艺人/曲数不足，不估计组间收缩。'),'v9-b-summary-note');
+      const cover=append(technical,'details','','b-model-coverage');append(cover,'summary','查看有效样本及稳健预处理');
       for(const [k,n] of Object.entries(m.coverage))append(cover,'p',short(k)+'：'+n+' / '+p.size+' 有效'+(m.keys.includes(k)?' · 纳入共同完整样本':' · 未进入本次多变量模型'));
       append(cover,'p','共同样本内的对数或原始尺度，再按艺人均衡加权中位数/MAD的 6 倍稳健尺度截尾：'+m.rules.map((r,i)=>short(m.keys[i])+' '+r.clipped+' 首').join('、')+'；MAD 为零时按最大绝对偏差缩放，不截尾。原始明细仍使用实际原值。');
     }
     if(meta.known){
-      const stats=append(summary,'div','','b-model-statgrid');
+      const metaDetails=append(summary,'details','','v14-evidence');append(metaDetails,'summary','展开艺人覆盖和构成读数');
+      const stats=append(metaDetails,'div','','b-model-statgrid');
       for(const [label,value,note] of [['有效艺人数（均匀性）',fmt(meta.simpson),'按每曲艺人分额，逆集中度'],['有效艺人数（多样性）',fmt(meta.entropyEffective),'按每曲艺人分额，指数熵'],['已知艺人的收藏',meta.known+' / '+p.size,'缺失艺人 '+(p.size-meta.known)+' 首']]){
         const c=append(stats,'div','','b-model-stat');append(c,'span',label);append(c,'strong',value);append(c,'small',note);
       }
-      append(summary,'p','例如，如果 10 位艺人的收藏分量完全相同，两种有效艺人数都为 10；少数人集中时会小于实际艺人数。这里只计算已收藏曲目的构成，与探索意愿无必然关系。','v9-b-summary-note');
+      append(metaDetails,'p','例如，如果 10 位艺人的收藏分量完全相同，两种有效艺人数都为 10；少数人集中时会小于实际艺人数。这里只计算已收藏曲目的构成，与探索意愿无必然关系。','v9-b-summary-note');
     }
-    const guide=append(summary,'a','模型公式、证据边界和参考论文 ↗','v9-b-research-link');guide.href='../PORTRAIT-MODEL.md';
+    if(hasSound){const guide=append(summary,'a','模型公式、证据边界和参考论文 ↗','v9-b-research-link');guide.href='../PORTRAIT-MODEL.md'}
     const research=append(summary,'a','这些观察怎样连接音乐偏好研究？ ↓','v9-b-research-link');research.href='#b-research';
-    const collection=line('article','');collection.className='collection-portrait';
+    if(p.contrast){
+      const c=p.contrast,card=line('article','');card.className='v14-contrast-card';card.id='b-v14-contrast';
+      append(card,'div','实际曲目对照','eyebrow');append(card,'h3','两首真实曲目，哪里不一样？');
+      append(card,'p','按覆盖较多且数值有变化的「'+short(c.primary)+'」选出'+(c.fallback?'观测的两端（中间两位置同值，改用最小和最大有区别的观测）':'两首位于较低与较高四分位附近的实际曲目')+'。该指标有 '+c.n+' 首有效观测。不是挑选最好或最差歌曲，也不是散点图中心／远端组合。');
+      const pair=append(card,'div','','v14-contrast-titles');
+      for(const [letter,track] of [['A',c.first],['B',c.second]]){
+        const tile=append(pair,'div','','v14-contrast-song');append(tile,'span','曲目 '+letter,'v14-contrast-letter');append(tile,'strong',track.name);if(track.artists)append(tile,'small',track.artists);
+      }
+      const list=append(card,'div','','v14-contrast-rows');
+      const extras=c.rows.filter(row=>row.key!==c.primary).sort((a,b)=>Number(!!(b.a&&b.b&&b.a.v!==b.b.v))-Number(!!(a.a&&a.b&&a.a.v!==a.b.v)));
+      const shown=[c.rows[0],...extras].slice(0,3);
+      for(const row of shown){
+        const section=append(list,'section','','v14-contrast-row');append(section,'h4',short(row.key));append(section,'small','本次有效观测 '+row.n+' / '+p.size+' 首','v14-portrait-note');
+        const sides=append(section,'div','','v14-contrast-values');
+        for(const [letter,obs] of [['A',row.a],['B',row.b]]){
+          const box=append(sides,'div','','v14-contrast-side');append(box,'span',letter,'v14-contrast-letter');
+          if(obs){append(box,'strong',obs.value+(row.unit?' '+row.unit:''));append(box,'small','从较小值起第 '+(obs.from===obs.to?obs.from:obs.from+'–'+obs.to)+' / '+row.n+' 位'+(obs.ties>1?'（同值）':''))}
+          else append(box,'small','该曲目未提供有效观测','v14-portrait-note');
+        }
+        if(row.a&&row.b){const w=words[row.key];append(section,'p',row.a.v===row.b.v?'两曲在这个指标上的观测相同。':w?'曲目 '+(row.a.v<row.b.v?'A':'B')+' 的'+w.lower+'；另一首的'+w.higher+'。':'两首曲目的观测不同。')}
+        else append(section,'p','至少一首缺少此指标，不能比较。','v14-portrait-note');
+      }
+      append(card,'small','位置仅在各项本次有效收藏内，从较小观测值排序；不是喜好、质量或能力评分。'+(c.rows.length>shown.length?'其余指标可看原始明细。':''),'v14-portrait-note');
+    }
+    const collection=line('article','');collection.className='collection-portrait';collection.id='b-v14-collection';
     append(collection,'div','COLLECTION MAP / 收藏地图','eyebrow');
     append(collection,'h3','你的收藏根系');
     const repeated=p.recurrence.multi.n+p.recurrence.mixed.n;
@@ -329,7 +450,7 @@ if (typeof document !== 'undefined') {
       if(a.largest&&a.largest.n>1)append(album,'p','例如，同一专辑编号下的《'+a.largest.name+'》收录 '+a.largest.n+' 首。');
     }
     if(p.metrics.length) line('p','下面的声音数值来自本次文件提供的数据；浏览器不独立核验原始音频。各项覆盖可能不同，每项均注明有效首数和整份收藏中的占比。').className='listening';
-    const detailed=line('details','');detailed.className='b-raw-details';append(detailed,'summary','原始指标与收藏艺人明细（可展开）');
+    const detailed=line('details','');detailed.className='b-raw-details';detailed.id='b-v14-raw';append(detailed,'summary','原始指标与收藏艺人明细（可展开）');
     const columns=append(detailed,'div','','columns');
     function column(title){
       const box=document.createElement('article');
@@ -352,7 +473,7 @@ if (typeof document !== 'undefined') {
     // Reuse the existing responsive grid for per-metric cards.
     if(p.rhythm.modern)columns.style.gridTemplateColumns='minmax(0,1fr)';
     if(!p.metrics.length){
-      right('p','收藏画像已经完成。文件没有对应的有效声音数据；如果你有合法持有、可按歌曲编号对应的本地音频，可以选做声音提取后再导入。');
+      right('p','如果你也有可合法分析的本地音频，可按同一曲目编号补充实测数据；这一步不是导入歌单的要求。');
       const guide=right('a','查看本机声音提取指南 ↗','sound-guide');guide.href='../AGENT.md';
     }
     const explanations={
@@ -387,7 +508,7 @@ if (typeof document !== 'undefined') {
       if(m.high){songAnchor('本次较低端',m.low);songAnchor('本次较高端',m.high)}
       else songAnchor('有效观测示例',m.low);
     }
-    function renderMissing(m,add=right){const row=add('div',m.label,'measure measure-unavailable');const badge=document.createElement('b');badge.textContent='缺少数据';row.append(badge);add('small','有效声音：0 / '+p.size+' 首 · 0.0%。不会以零代替，也不推断其读数。','metric-coverage');}
+    function renderMissing(m,add=right){const row=add('div',m.label,'measure measure-unavailable');const badge=document.createElement('b');const q=p.featureQuality?.find(x=>x.key===m.key&&x.group===m.group);badge.textContent=q?.invalid?'无有效读数':'缺少数据';row.append(badge);add('small','有效声音：0 / '+p.size+' 首 · 0.0%。'+(q?.invalid?'已提供但无效 '+q.invalid+' 个指标值被排除。':'')+'不会以零代替，也不推断其读数。','metric-coverage');}
     for(const group of ['modern','legacy','none','other']){
       const present=p.metrics.filter(m=>m.group===group),missing=p.missingMetrics.filter(m=>m.group===group);
       if(!present.length&&!missing.length)continue;
@@ -418,11 +539,15 @@ if (typeof document !== 'undefined') {
       }
     }
     if(p.metrics.length) right('p','原始观测的取值范围，中位数仅作浏览；每项单位和覆盖量不同，不可跨指标直接比较。缺失未计零。');
+    const destinations=[['收藏轮廓','b-v14-overview'],['声音观察','b-v14-sound']];if(p.contrast)destinations.push(['两曲对照','b-v14-contrast']);destinations.push(['收藏地图','b-v14-collection'],['原始明细','b-v14-raw']);if(!demo)destinations.push(['曲目清单','b-v14-tracks']);
+    for(const [label,id] of destinations){const a=append(nav,'a',label);a.href='#'+id;a.addEventListener('click',()=>{const target=document.getElementById(id);if(target?.tagName==='DETAILS')target.open=true})}
+    globalThis.NekoMobileB?.portraitReport(result);
     panel.focus({preventScroll:true});
     panel.scrollIntoView({behavior:'instant',block:'start'});
   }
   function reset() {
     generation++;
+    clearPicker();
     panel.hidden=true;
     input.value='';
     result.replaceChildren();
@@ -438,15 +563,10 @@ if (typeof document !== 'undefined') {
 
     status.textContent='正在本机读取…';
     try {
-      if (file.size>16*1024*1024) throw Error('这份文件超过 16 MB，请分成较小的歌单。');
-      const raw=await file.text();
-      if (generation!==version) return;
-      let data;
-      try { data=JSON.parse(raw.replace(/^\uFEFF/,'')); }
-      catch { throw Error('文件内容无法识别，请选择导出的歌单文件。'); }
+      const incoming=await globalThis.NekoPlaylistCompat.readFile(file);
+      if(generation!==version)return;
       clear.hidden=false;
-      render(profile(data),demo);
-      status.textContent=demo?'已读入虚构歌单。':'歌单已在本机读取。';
+      chooseBundle(incoming,demo);
     } catch(error) {
       if (generation!==version) return;
       result.replaceChildren();

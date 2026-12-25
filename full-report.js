@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 // Report measures are project-specific descriptive observations; no diagnostic scoring.
 function raw(id){const v=state.items[id];return valid(v)?v:null}
 function observed(ids,source=state.items){const vals=ids.map(id=>source[id]).filter(v=>Number.isInteger(v)&&v>=1&&v<=5);return {n:vals.length,total:ids.length,value:vals.length===ids.length?vals.reduce((a,b)=>a+b,0)/ids.length:null,ids}}
@@ -200,5 +200,14 @@ function renderFullReport(){
  const boundary=rep('section',null,'report-boundary');boundary.append(rep('h3','方法与边界'),rep('p','报告优先展示本轮回应的方向与具体听歌情境，原始数值可在数据细节核对。多题组合必须全部作答才计算等权均值，单题及自报行为分别展示；原始回应刻度不是优劣、人群排名或概率。小量自评题未经过正式量表验证，没有人群常模，不能借单人回答估计信度、相关显著性或得出因果、诊断与潜意识判断。研究作为概念启发，非原量表复刻。'));
  const links=rep('p',null,'source-evidence');for(const [label,url] of [['完整方法','../METHODS.md'],['研究参考','../REFERENCES.md']]){const a=rep('a',label,'return-sticker');a.href=url;links.append(a)}boundary.append(links);methods.append(boundary);
  const finale=rep('section',null,'report-cast-finale');const copy=rep('div');copy.append(rep('h3','今天的收听手记，到这里就好。'),rep('p','不用给自己打分。把想留住的声音、喜欢的瞬间和仍想探索的问题带走，下次听歌再见。'));finale.append(reportArt('cat-v9-deep-report-finale.png',768,512,'report-finale-art'),copy);methods.append(finale);
+ // Presentation-only progressive reading: intact evidence elements stay available.
+ for(const section of root.querySelectorAll('.report-chapter')){
+   const no=section.id.slice(-2);if(!['04','05','06','07','08','09'].includes(no))continue;
+   const detail=rep('details',null,'deep-mobile-chapter-body');detail.open=true;
+   const heading=section.querySelector('.module-head h3');
+   const disclosureLabel=rep('summary','展开本章');detail.append(disclosureLabel);detail.addEventListener('toggle',()=>{disclosureLabel.textContent=detail.open?'收起本章':'展开本章'});
+   for(const node of [...section.children].slice(1))detail.append(node);
+   section.append(detail);
+ }
 }
 

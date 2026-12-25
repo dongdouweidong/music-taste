@@ -6,13 +6,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>当你听歌时，在听什么？ · Neko电台 · 暮色频道</title>
-  <meta name="description" content="Neko电台暮色频道：导入网易云歌单了解音乐偏好，也可独立体验十五题音乐速写或七十四题完整音乐体验。">
+  <meta name="description" content="歌单分析、音乐人格问卷和访谈与实验，一起探索你的音乐偏好。支持智能体在网页外执行歌单分析。">
   <link rel="icon" href="assets/favicon-flat.svg" type="image/svg+xml">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="report.css">
   <link rel="stylesheet" href="v3.css">
   <link rel="stylesheet" href="v4.css">
   <link rel="stylesheet" href="v9.css">
+  <link rel="stylesheet" href="mobile-v11.css">
+  <link rel="stylesheet" href="mobile-v12.css">
+  <link rel="stylesheet" href="mobile-v13.css">
+<link rel="alternate" type="text/plain" title="Neko 智能体指南" href="llms.txt">
+  <link rel="stylesheet" href="theme-daynight.css">
+  <link rel="stylesheet" href="unified-home.css">
+  <script src="neko-daynight.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -29,164 +36,59 @@
     </div>
   </header>
   <main class="shell home-shell v9-home">
-    <section class="hero v9-module v9-b" id="home" aria-labelledby="home-heading">
-      <div class="hero-copy">
-        <div class="hero-kicker v9-module-label"><span class="kicker-dot"></span>网易云歌单画像</div>
-        <h1 id="home-heading">当你听歌时，<br><span class="hl">在听什么？</span></h1>
-        <h2 class="hero-title">导入网易云歌单，<br><span class="hl-b">看看你的音乐偏好</span>。</h2>
-        <p class="hero-copy-text">选中网易云收藏歌单，先看看你的收藏有什么特点。若还提供本地音频分析数据，就能把多项声音特征放在一起，寻找常常一同变化的声音组合和差异较大的曲目。</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="portrait/">打开歌单画像 <span aria-hidden="true">→</span></a><a class="btn btn-outline" href="portrait/#demo">试读示例</a></div>
-        <p class="v9-trust"><span aria-hidden="true">✧</span> 歌单文件留在当前设备，分析在浏览器里完成。</p>
+<section id="p13-home" class="p13-home hub-home" aria-labelledby="hub-title">
+  <header class="p13-mast hub-mast" id="home">
+    <p class="p13-eyebrow"><i aria-hidden="true"></i> 今晚的节目单 <span lang="en">ON THE DIAL</span></p>
+    <h1 id="hub-title">当你听歌时，<br>在听什么<span>？</span></h1>
+    <p class="p13-intro">听歌偏好，从收藏、选择与真实经历里读懂。</p>
+    <div class="p13-dial" aria-hidden="true"><i></i></div>
+  </header>
+  <div class="hub-grid" aria-label="三种探索方式">
+    <article class="hub-card hub-playlist" id="playlist-entry" aria-labelledby="playlist-heading">
+      <div class="hub-copy">
+        <p class="hub-label"><span class="hub-dot"></span> 01 · 收藏频道</p>
+        <h2 id="playlist-heading">歌单分析</h2>
+        <p class="hub-subtitle">你收藏的声音，留下了怎样的轨迹？</p>
+        <p class="hub-description">导入不同平台的歌单文件，查看收藏构成，有可用声学数据时再分析音色、动态和曲目关系。</p>
+        <div class="hub-actions"><a class="hub-primary" href="portrait/">开始分析</a><a class="hub-secondary" href="agent/">交给我的 AI</a></div>
+        <p class="hub-note">本地分析 · 不上传歌单 · 也可直接交给智能体</p>
       </div>
-      <figure class="v9-host-frame v9-host-red">
-        <div class="v9-host-image" data-host-slot="b-home" data-preview-status="pending-selection"><img src="assets/v9-b-home-red-host.jpg" width="1024" height="1024" decoding="async" data-host-role="b-home" alt="红发猫耳主持站在录音室唱片架旁，手持唱片欢迎听众"></div>
-        <figcaption><span class="v9-host-channel">网易云歌单</span><span>歌单画像</span><i aria-hidden="true">◉</i></figcaption>
+      <figure class="hub-figure hub-figure-red">
+        <img src="assets/v9-b-home-red-host.jpg" width="1024" height="1024" decoding="async" alt="红发猫耳主持在电台唱片架旁">
+        <figcaption>PLAYLIST PORTRAIT <span>收藏的声音</span></figcaption>
       </figure>
-
-      <div class="hero-highlights" aria-label="歌单画像的三个特点">
-        <article><span class="highlight-glyph">◉</span><div><strong>真实收藏起笔</strong><p>熟悉的歌就是线索。</p></div></article>
-        <article><span class="highlight-glyph">∿</span><div><strong>听感可视化</strong><p>合看多项声音特征，找到声音组合与真实差异。</p></div></article>
-        <article><span class="highlight-glyph">✧</span><div><strong>本机完成</strong><p>分析不用把歌单上传到服务器。</p></div></article>
+    </article>
+    <article class="hub-card hub-questionnaire" id="a-entry" aria-labelledby="questionnaire-heading">
+      <div class="hub-copy">
+        <p class="hub-label"><span class="hub-dot"></span> 02 · 偏好频道</p>
+        <h2 id="questionnaire-heading">音乐人格问卷</h2>
+        <p class="hub-subtitle">四种聆听倾向，你更接近哪一端？</p>
+        <p class="hub-description">回答44道选择题，看看自己在四个维度上的偏向，以及与16种猫角色概念的接近程度。</p>
+        <div class="hub-actions"><a id="p13-sketch" class="hub-primary" href="questionnaire/">开始问卷</a></div>
+        <p class="hub-note">探索性问卷 · 16种角色概念试行，正式插画待完成 · 非人格诊断</p>
       </div>
-      <div class="v9-demo-panel v9-model-preview" aria-label="虚构歌单的多变量声音空间">
-        <div class="v9-demo-copy">
-          <span class="v9-preview-label">预览 · 虚构示例</span>
-          <h3>歌单里的声音，<br>原来会这样相遇。</h3>
-          <p>把一首歌的多项声音特征合起来看：哪些熟悉的声音常常一起出现，哪首歌又在这张地图上走得更远？</p>
-          <p class="v9-demo-caveat">下面是与试读页面完全相同的 <strong>72 首虚构曲目</strong>，只演示收藏内的声学关系，不是你个人的结果、人格判断或喜好评分。</p>
-          <img src="assets/cat-v9-b-compare.png" class="v9-demo-mascot" width="448" height="473" alt="" aria-hidden="true" decoding="async">
-        </div>
-        <div class="v9-demo-tracks v9-space-card">
-          <div class="v9-demo-heading"><div><b>把歌单画成声音地图</b><small>72 个观测 · 12 位虚构艺人 · 5 项声音特征</small></div><span>虚构</span></div>
-          <svg class="v9-space-plot" viewBox="0 0 356 238" role="img" aria-labelledby="home-model-title home-model-desc">
-            <title id="home-model-title">虚构歌单的二维主成分声音空间</title>
-            <desc id="home-model-desc">72首虚构曲目的实际二维投影。声音维度一解释41.8%，维度二解释38.1%；粉色圆点为最接近整体组合的曲目41，青色方点为与整体差异较大的曲目55。两条轴没有心理含义，首轴方向不够稳定。</desc>
-            <rect class="v9-space-gridbg" x="43" y="8" width="270" height="200" rx="12"/>
-            <path class="v9-space-gridline" d="M43 58H313M43 158H313M113 8V208M243 8V208"/>
-            <path class="v9-space-axis" d="M43 108H313M178 8V208"/>
-            <circle class="v9-space-dot" cx="226.99" cy="114.25" r="2.9"/>
-            <circle class="v9-space-dot" cx="199.79" cy="100.89" r="2.9"/>
-            <circle class="v9-space-dot" cx="194.14" cy="44.30" r="2.9"/>
-            <circle class="v9-space-dot" cx="191.10" cy="80.26" r="2.9"/>
-            <circle class="v9-space-dot" cx="173.66" cy="128.35" r="2.9"/>
-            <circle class="v9-space-dot" cx="196.23" cy="125.08" r="2.9"/>
-            <circle class="v9-space-dot" cx="198.94" cy="103.93" r="2.9"/>
-            <circle class="v9-space-dot" cx="235.89" cy="69.64" r="2.9"/>
-            <circle class="v9-space-dot" cx="138.28" cy="144.04" r="2.9"/>
-            <circle class="v9-space-dot" cx="124.96" cy="57.03" r="2.9"/>
-            <circle class="v9-space-dot" cx="243.89" cy="128.39" r="2.9"/>
-            <circle class="v9-space-dot" cx="199.42" cy="83.30" r="2.9"/>
-            <circle class="v9-space-dot" cx="202.56" cy="155.11" r="2.9"/>
-            <circle class="v9-space-dot" cx="172.36" cy="101.92" r="2.9"/>
-            <circle class="v9-space-dot" cx="119.15" cy="153.08" r="2.9"/>
-            <circle class="v9-space-dot" cx="184.21" cy="138.99" r="2.9"/>
-            <circle class="v9-space-dot" cx="206.60" cy="71.70" r="2.9"/>
-            <circle class="v9-space-dot" cx="223.79" cy="83.79" r="2.9"/>
-            <circle class="v9-space-dot" cx="139.80" cy="136.82" r="2.9"/>
-            <circle class="v9-space-dot" cx="204.60" cy="65.77" r="2.9"/>
-            <circle class="v9-space-dot" cx="142.67" cy="136.44" r="2.9"/>
-            <circle class="v9-space-dot" cx="199.39" cy="171.53" r="2.9"/>
-            <circle class="v9-space-dot" cx="152.12" cy="144.22" r="2.9"/>
-            <circle class="v9-space-dot" cx="88.30" cy="69.86" r="2.9"/>
-            <circle class="v9-space-dot" cx="173.97" cy="139.27" r="2.9"/>
-            <circle class="v9-space-dot" cx="156.45" cy="111.22" r="2.9"/>
-            <circle class="v9-space-dot" cx="183.24" cy="104.31" r="2.9"/>
-            <circle class="v9-space-dot" cx="114.96" cy="119.65" r="2.9"/>
-            <circle class="v9-space-dot" cx="157.24" cy="178.74" r="2.9"/>
-            <circle class="v9-space-dot" cx="184.19" cy="126.46" r="2.9"/>
-            <circle class="v9-space-dot" cx="152.29" cy="113.49" r="2.9"/>
-            <circle class="v9-space-dot" cx="205.80" cy="135.57" r="2.9"/>
-            <circle class="v9-space-dot" cx="168.50" cy="82.67" r="2.9"/>
-            <circle class="v9-space-dot" cx="109.06" cy="82.86" r="2.9"/>
-            <circle class="v9-space-dot" cx="206.54" cy="93.58" r="2.9"/>
-            <circle class="v9-space-dot" cx="151.51" cy="67.61" r="2.9"/>
-            <circle class="v9-space-dot" cx="131.02" cy="103.15" r="2.9"/>
-            <circle class="v9-space-dot" cx="158.48" cy="51.49" r="2.9"/>
-            <circle class="v9-space-dot" cx="212.24" cy="60.20" r="2.9"/>
-            <circle class="v9-space-dot" cx="170.06" cy="90.94" r="2.9"/>
-            <circle class="v9-space-dot" cx="155.42" cy="72.89" r="2.9"/>
-            <circle class="v9-space-dot" cx="170.46" cy="94.09" r="2.9"/>
-            <circle class="v9-space-dot" cx="180.32" cy="115.98" r="2.9"/>
-            <circle class="v9-space-dot" cx="146.61" cy="102.22" r="2.9"/>
-            <circle class="v9-space-dot" cx="171.71" cy="44.80" r="2.9"/>
-            <circle class="v9-space-dot" cx="168.64" cy="169.05" r="2.9"/>
-            <circle class="v9-space-dot" cx="208.53" cy="42.74" r="2.9"/>
-            <circle class="v9-space-dot" cx="190.16" cy="78.02" r="2.9"/>
-            <circle class="v9-space-dot" cx="228.65" cy="79.24" r="2.9"/>
-            <circle class="v9-space-dot" cx="205.78" cy="138.15" r="2.9"/>
-            <circle class="v9-space-dot" cx="165.42" cy="118.79" r="2.9"/>
-            <circle class="v9-space-dot" cx="255.94" cy="117.10" r="2.9"/>
-            <circle class="v9-space-dot" cx="185.53" cy="125.13" r="2.9"/>
-            <circle class="v9-space-dot" cx="106.84" cy="54.23" r="2.9"/>
-            <circle class="v9-space-dot" cx="163.25" cy="168.50" r="2.9"/>
-            <circle class="v9-space-dot" cx="266.54" cy="152.88" r="2.9"/>
-            <circle class="v9-space-dot" cx="141.48" cy="45.90" r="2.9"/>
-            <circle class="v9-space-dot" cx="237.14" cy="78.94" r="2.9"/>
-            <circle class="v9-space-dot" cx="169.63" cy="92.65" r="2.9"/>
-            <circle class="v9-space-dot" cx="209.84" cy="148.05" r="2.9"/>
-            <circle class="v9-space-dot" cx="136.09" cy="126.79" r="2.9"/>
-            <circle class="v9-space-dot" cx="217.31" cy="116.96" r="2.9"/>
-            <circle class="v9-space-dot" cx="193.15" cy="127.16" r="2.9"/>
-            <circle class="v9-space-dot" cx="216.31" cy="131.78" r="2.9"/>
-            <circle class="v9-space-dot" cx="183.82" cy="102.82" r="2.9"/>
-            <circle class="v9-space-dot" cx="164.19" cy="93.51" r="2.9"/>
-            <circle class="v9-space-dot" cx="173.60" cy="100.92" r="2.9"/>
-            <circle class="v9-space-dot" cx="198.23" cy="104.58" r="2.9"/>
-            <circle class="v9-space-dot" cx="159.13" cy="148.60" r="2.9"/>
-            <circle class="v9-space-dot" cx="166.38" cy="115.17" r="2.9"/>
-            <circle class="v9-space-center" cx="166.75" cy="120.04" r="5.8"/>
-            <rect class="v9-space-far" x="113.29" y="172.91" width="11" height="11" rx="2"/>
-            <text class="v9-space-axis-label" x="178" y="230" text-anchor="middle">声音维度 1 · 41.8%</text>
-            <text class="v9-space-axis-label" x="13" y="108" transform="rotate(-90 13 108)" text-anchor="middle">维度 2 · 38.1%</text>
-          </svg>
-          <div class="v9-space-anchors" aria-label="示例曲目对照">
-            <div><span class="v9-space-key v9-space-key-center" aria-hidden="true"></span><b>曲目 41</b><small>接近整体组合</small></div>
-            <div><span class="v9-space-key v9-space-key-far" aria-hidden="true"></span><b>曲目 55</b><small>与整体差异较大</small></div>
-          </div>
-          <div class="v9-space-relation">
-            <div class="v9-space-relation-title"><span>明亮度 <b aria-hidden="true">↗</b> <span aria-hidden="true">·</span> 频谱平坦度 <b aria-hidden="true">↗</b></span><strong>+0.93</strong></div>
-            <p>在这份示例里，明亮度较高的曲目，频谱能量也更常呈均匀分布。</p>
-            <small>正则化条件关联 · 内部重采样范围 0.92–0.93；不是总体置信区间。</small>
-          </div>
-          <p class="v9-demo-legend v9-space-note">首轴方向不够稳定，只展示这些虚构曲目的位置，不给轴贴心理标签。曲目 55 的频谱重心和动态范围都比曲目 41 低。</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true"><span class="marquee-pin">收听提示</span><div class="marquee-window"><div class="marquee-track"><div class="marquee-cycle"><span>歌单还在电脑里？耳朵已经就位啦，喵 ♪</span><span>手机在手？音乐速写也能开场！ 🎧</span><span>给耳朵两分钟，听听它偷偷偏心谁。 ♡</span><span>想更仔细地了解自己？完整体验等你来。 ✨</span></div><div class="marquee-cycle"><span>歌单还在电脑里？耳朵已经就位啦，喵 ♪</span><span>手机在手？音乐速写也能开场！ 🎧</span><span>给耳朵两分钟，听听它偷偷偏心谁。 ♡</span><span>想更仔细地了解自己？完整体验等你来。 ✨</span></div></div></div></div>
-
-    <section class="a-block v9-module v9-a" id="a-entry" aria-labelledby="a-heading">
-      <div class="a-copy v9-module-copy">
-        <div class="a-kicker v9-module-label">音乐速写</div>
-        <h2 id="a-heading">耳朵更喜欢<br>哪一边的风景？</h2>
-        <p>等电车、吹晚风，或者戴着耳机歇一小会儿？从音乐里的结构、探索、节奏、情感和情境出发，凭直觉在两种倾向之间选择，就能画下这一次的听歌速写。</p>
-        <img class="v9-context-mascot v9-a-entry-mascot" src="assets/cat-v9-a-entry.png" width="448" height="597" alt="" aria-hidden="true" decoding="async">
-        <div class="v9-mini-choice" aria-label="音乐速写双向倾向示意"><div><span>随旋律沉浸</span><span>拆开声音探索</span></div><div class="v9-five-point"><i></i><i></i><i></i><i class="picked"></i><i></i></div><small>示例：每个方向有五档选择</small></div>
-        <div class="a-action"><a class="btn btn-outline" href="sketch/">开始音乐速写 <span aria-hidden="true">→</span></a><span>15 道题 · 约两分钟 · 直接答题</span></div>
-      </div>
-      <figure class="v9-host-frame v9-host-yellow">
-        <div class="v9-host-image"><picture><source type="image/webp" media="(min-resolution: 1.5dppx)" srcset="assets/v9-a-yellow-host-2x.webp 2x"><img src="assets/v9-a-yellow-host.jpg" srcset="assets/v9-a-yellow-host.jpg 1x" decoding="async" width="1024" height="1024" data-host-role="a" alt="黄发猫耳主持坐在晨曦电车的奶白座椅上，戴耳机听歌"></picture></div>
-        <figcaption><span class="v9-host-channel">15 道题</span><span>音乐速写</span><i aria-hidden="true">♪</i></figcaption>
+      <figure class="hub-figure hub-figure-yellow">
+        <picture><source type="image/webp" media="(min-resolution: 1.5dppx)" srcset="assets/v9-a-yellow-host-2x.webp 2x"><img src="assets/v9-a-yellow-host.jpg" width="1024" height="1024" decoding="async" alt="黄发猫耳主持坐在晨昏电车的淡紫座椅上听歌"></picture>
+        <figcaption>LISTENING PERSONA <span>聆听偏好</span></figcaption>
       </figure>
-    </section>
-
-    <section class="deep-entry v9-module v9-deep" id="deep-entry" aria-labelledby="deep-heading">
-      <div class="deep-copy v9-module-copy">
-        <div class="v9-module-label">完整体验 · DEEP LISTENING</div>
-        <h2 id="deep-heading">耳朵背后的你</h2>
-        <p>从听歌习惯走进情感、探索方式与日常偏好。74 道选择题帮你整理更完整的自我观察；也可以留下具体的听歌经历，或通过短小的原创声音实验比较喜欢和探索兴趣。</p>
-        <div class="v9-deep-parts" aria-label="完整音乐体验包含三类内容">
-          <div><b>74</b><span>道选择题</span></div><div><b>访谈</b><span>选填</span></div><div><b>试听</b><span>短实验 · 选做</span></div>
-        </div>
-        <a class="btn btn-outline" href="deep/">打开完整体验 <span aria-hidden="true">→</span></a>
-        <span class="deep-note">约 10 分钟 · 试听另约 3 分钟 · 可保存进度</span>
+    </article>
+    <article class="hub-card hub-experience" id="deep-entry" aria-labelledby="experience-heading">
+      <div class="hub-copy">
+        <p class="hub-label"><span class="hub-dot"></span> 03 · 回忆频道</p>
+        <h2 id="experience-heading">访谈与实验</h2>
+        <p class="hub-subtitle">把一段音乐故事，留在自己的记录里。</p>
+        <p class="hub-description">从听歌频率、情境和一首歌陪你经历的时刻开始，整理真实的聆听体验。实验入口正在准备。</p>
+        <div class="hub-actions"><a id="p13-deep" class="hub-primary" href="experience/">进入体验</a></div>
+        <p class="hub-note hub-status"><span>访谈可用</span><span>听觉实验尚未接入</span></p>
       </div>
-      <figure class="v9-host-frame v9-host-blue">
-        <div class="v9-host-image"><picture><source type="image/webp" media="(min-resolution: 1.5dppx)" srcset="assets/v9-deep-blue-host-2x.webp 2x"><img src="assets/v9-deep-blue-host.jpg" srcset="assets/v9-deep-blue-host.jpg 1x" decoding="async" width="1024" height="1024" data-host-role="deep" alt="蓝发猫耳主持穿宽松针织衣，在温暖的夜间书房认真记录音乐感受"></picture></div>
-        <figcaption><span class="v9-host-channel">DEEP</span><span>完整体验</span><i aria-hidden="true">✧</i></figcaption>
+      <figure class="hub-figure hub-figure-blue">
+        <picture><source type="image/webp" media="(min-resolution: 1.5dppx)" srcset="assets/v9-deep-blue-host-2x.webp 2x"><img src="assets/v9-deep-blue-host.jpg" width="1024" height="1024" decoding="async" alt="蓝发猫耳主持在家中书桌前整理音乐故事"></picture>
+        <figcaption>LISTENING JOURNAL <span>音乐记忆</span></figcaption>
       </figure>
-    </section>
-
+    </article>
+  </div>
+</section>
+    <div class="marquee" aria-hidden="true"><span class="marquee-pin">收听提示</span><div class="marquee-window"><div class="marquee-track"><div class="marquee-cycle"><span>歌单还在电脑里？耳朵已经就位啦，喵 ♪</span><span>手机在手？音乐人格问卷也能开场！ 🎧</span><span>给耳朵一会儿，听听它偷偷偏心谁。 ♡</span><span>想更仔细地了解自己？访谈等你来。 ✨</span></div><div class="marquee-cycle"><span>歌单还在电脑里？耳朵已经就位啦，喵 ♪</span><span>手机在手？音乐人格问卷也能开场！ 🎧</span><span>给耳朵一会儿，听听它偷偷偏心谁。 ♡</span><span>想更仔细地了解自己？访谈等你来。 ✨</span></div></div></div></div>
     <section class="research v9-sources" id="research" aria-labelledby="research-heading">
       <div class="research-layout">
         <div class="research-copy">
@@ -201,12 +103,13 @@
 <li id="channel-E"><h3><span>05</span>情境与身份</h3><div class="topic">想让朋友认识你，会给他听哪首歌？</div><p><span class="source-tag">理论启发</span>North &amp; Hargreaves (1999)、Tekman &amp; Hortaçsu (2002)</p></li></ol>
       </div>
       <div class="research-foot">
-        <div class="research-caveat"><b>证据边界</b><p>研究启发不等于经过常模验证的心理量表。音乐速写记录当次选择，完整体验提供自评与可选实验读数，歌单画像呈现已有资料，均用于自我观察。</p></div>
-        <div class="research-links"><a href="METHODS.md">方法与边界 →</a><a href="REFERENCES.md">完整参考文献 →</a><a href="RESEARCH-MODEL.md">研究模型说明 →</a><a href="portrait/#b-method">歌单画像 →</a></div>
+        <div class="research-caveat"><b>证据边界</b><p>研究启发不等于经过常模验证的心理量表。音乐人格问卷只作探索性偏好画像，访谈整理自述经历，歌单分析呈现已提供的资料；听觉实验暂未接入。结果用于自我观察，不用于心理诊断。</p></div>
+        <div class="research-links"><a href="METHODS.md">方法与边界 →</a><a href="REFERENCES.md">完整参考文献 →</a><a href="RESEARCH-MODEL.md">历史研究模型 →</a><a href="portrait/#b-method">歌单画像 →</a><a href="agent/">交给我的 AI ↗</a></div>
       </div>
     </section>
     <footer class="footer"><span>Neko电台 · 暮色频道</span><span>报告只供自我观察，不能用于心理诊断。</span></footer>
   </main>
+  <script src="mobile-v13.js"></script>
 </body>
 </html>
 

@@ -274,6 +274,10 @@ def features(x, sr):
         "mode": best[1],
         "chroma_entropy": round(chroma_ent, 3),
     }
+    # Declare the fixed-rate common acoustic extractor protocol.
+    if sr == SR:
+        result["acoustic_method"] = "neko-spectrum-rms-pcm16-v1"
+        result["acoustic_sample_rate_hz"] = SR
     # The browser imports strict JSON. Reject any unsupported numerical result
     # from this track instead of serializing NaN/Infinity.
     json.dumps(result, allow_nan=False)

@@ -7,7 +7,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>歌单画像 · 当你听歌时，在听什么 · Neko电台</title>
-  <meta name="description" content="歌单画像：从网易云「我喜欢的音乐」导出的歌单文件读收藏结构；文件里带着声音数据时，再补一层听感底色。文件在本机读取。">
+  <meta name="description" content="歌单画像：导入不同音乐平台导出的本地歌单，查看收藏构成。有声音数据时可以比较曲目，不上传文件。">
   <link rel="icon" href="../assets/favicon-flat.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../theme.css">
   <link rel="stylesheet" href="../report.css">
@@ -16,6 +16,13 @@
   <link rel="stylesheet" href="../v9.css">
   <link rel="stylesheet" href="./v9-b.css">
   <link rel="stylesheet" href="../portrait-model.css">
+  <link rel="stylesheet" href="../mobile-v11.css">
+  <link rel="stylesheet" href="../mobile-v12.css">
+  <link rel="stylesheet" href="../mobile-v13.css">
+  <link rel="stylesheet" href="platform-guide.css">
+  <link rel="stylesheet" href="portrait-report-v14.css">
+  <link rel="stylesheet" href="../theme-daynight.css">
+  <script src="../neko-daynight.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -36,14 +43,18 @@
   </header>
 
   <main class="shell bpage">
+<section class="p13-only p13-portrait" aria-labelledby="p13-portrait-title"><a class="p13-back" href="../">← 节目单</a><div class="p13-record-deck"><div class="p13-record-photo" aria-hidden="true"></div><div class="p13-record-caption"><span><i aria-hidden="true"></i> 唱片室</span><span lang="en">PLAYLIST PORTRAIT</span></div></div><p class="p13-eyebrow"><i></i> 歌单画像</p><h1 id="p13-portrait-title">你的收藏里，<br>什么声音最常相遇？</h1><p class="p13-intro">有了声音数据，就能看出哪些收藏在音色、强弱上接近，哪首格外不同。普通歌单也能查看收藏分布。</p><div class="p13-pick-actions"><button class="p13-filepick" type="button">选择歌单文件 <span aria-hidden="true">↗</span></button><button type="button" class="demo p13-demo">先看示例 <span aria-hidden="true">→</span></button></div><span class="p13-file-status" role="status"></span><p class="p13-private">本机读取歌单文件，不上传。<a href="#b-flow">支持什么文件？</a> · <a href="#platform-guide">按软件准备歌单</a></p></section>
     <nav class="v9-b-return-top" aria-label="返回导航"><a href="../" class="return-sticker"><span aria-hidden="true">←</span> 返回首页</a></nav>
+    <nav class="mobile-v11-only mobile-v11-b-shortcuts" aria-label="歌单画像快捷操作">
+      <a href="../">返回首页</a><a href="#import">导入歌单</a><button type="button" class="demo">试读示例</button><a href="#b-flow">导出指南</a>
+    </nav>
     <section class="bhero">
-      <div class="bhero-copy"><div class="hero-kicker"><span class="kicker-dot"></span>歌单画像 · PLAYLIST PORTRAIT</div>
+      <div class="bhero-copy"><div class="hero-kicker"><span class="kicker-dot"></span>歌单画像<span class="v12-desktop-label"> · PLAYLIST PORTRAIT</span></div>
         <h1>当你听歌时，<br><span class="hl">在听什么？</span></h1>
         <h2 class="bhero-offer">你的歌单，<br><span class="hl-offer">先你一步给你画了张像</span>。</h2>
-        <p class="bhero-text">从网易云「我喜欢的音乐」导出的歌单，读出一份真实收藏自己的声音世界。文件带声音数据时，还能看见音色的明暗、谱变化的重复线索和强弱的起伏。</p>
+        <p class="bhero-text">选一份从音乐服务导出的歌单文件，看看收藏的构成。若文件含有可用的声音特征，还能比较音色的明暗与强弱变化。</p>
         <div class="bhero-actions"><a class="btn btn-primary" href="#import">导入我的歌单 <span aria-hidden="true">↓</span></a><button type="button" class="btn btn-outline demo">用示例试读</button></div>
-        <div class="prerequisite"><span class="prerequisite-mark" aria-hidden="true">✧</span><p>歌单文件留在当前设备，浏览器完成分析。</p></div>
+        <div class="prerequisite"><span class="prerequisite-mark" aria-hidden="true">✧</span><p>歌单文件留在当前设备，浏览器完成分析。 <a href="#platform-guide">还没有文件？按软件准备歌单</a></p></div>
       </div>
       <div class="bhero-art"><div class="bhero-halo" aria-hidden="true"></div><figure class="bhero-cat"><picture><source type="image/webp" media="(min-resolution: 1.5dppx)" srcset="../assets/v4-studio-2x.webp 2x"><img src="../assets/v4-studio.jpg" srcset="../assets/v4-studio.jpg 1x" decoding="async" width="720" height="750" alt="红发猫娘戴专业监听耳机，在有悬臂麦克风与棚灯的录音室调节音频控制台"></picture><figcaption class="speech">喵会先整理你常听的收藏，再看声音里藏着怎样的明暗与重复变化。</figcaption></figure></div>
     </section>
@@ -79,15 +90,25 @@
       <div class="flow-head">
         <div class="eyebrow">PLAYLIST GUIDE · 本机分析</div>
         <h2>从收藏到画像</h2>
-        <p>已有歌单文件可直接进入第二步，不必准备音频。请先了解所选 AI 助手的隐私设置，再决定是否请它导出歌单。</p>
+        <p>已经有歌单文件？直接选择文件即可，不用登录，也不用准备音频。没有文件时，可以从原平台导出，或按下面的模板整理。</p><p class="p131-formats"><b>可识别的文件</b>　曲目表格（CSV、TSV/TXT）、JSON、Apple Music / iTunes XML，以及带歌名的 M3U / M3U8。多歌单文件可选择其中一份；不接受单独的分享网址。</p>
       </div>
       <div class="step">
         <div class="step-num">01</div>
         <div class="step-body">
-          <h3>复制指令，交给 AI 助手</h3>
-          <p>把下面这段贴给能操作你电脑文件的 AI 助手，例如 DeepSeek Harness、Claude Code。请先让它查看下方的本机导出指南，按步骤生成一份歌单文件。</p>
-          <code class="prompt-code" id="promptText">请先阅读本页的本机导出指南，按里面的步骤帮我导出网易云的「我喜欢的音乐」。不上传歌单、音频或凭据。完成后请告诉我文件保存在哪里。</code>
-          <div class="step-action"><button class="copy-pill" type="button" id="copyPrompt">复制这段指令</button><a class="step-note" id="agentGuide" href="../AGENT.md">本机导出指南</a></div>
+          <h3 id="platform-guide">让自己的智能体整理歌单</h3>
+          <p>已经有歌单文件，可以直接导入。还没有？选你听歌的软件，看看该交给智能体什么、该由你自己操作哪一步。</p>
+          <div class="p132-guide">
+            <label for="export-platform">你的歌单在哪个软件？</label>
+            <select id="export-platform"><option value="">请选择音乐软件</option><option value="netease">网易云音乐</option><option value="qq">QQ 音乐</option><option value="spotify">Spotify</option><option value="apple">Apple Music / iTunes</option><option value="kugou">酷狗音乐</option><option value="youtube">YouTube Music</option><option value="other">其他软件 / 本地表格</option></select>
+            <div id="export-guidance" hidden>
+              <p id="platform-hint"></p>
+              <button class="copy-pill" type="button" id="copyPrompt">复制指令</button>
+              <span role="status" aria-live="polite" id="copy-status"></span>
+              <details id="prompt-preview"><summary>查看完整指令</summary><label class="sr-only" for="promptText">可手动复制的完整指令</label><textarea id="promptText" readonly rows="8" spellcheck="false"></textarea></details>
+              <div id="platform-sources" aria-label="官方说明"></div>
+            </div>
+          </div>
+          <div class="p132-guide-links"><a id="agentGuide" href="../agent/">交给我的 AI（直接分析）</a><a href="../assets/example-playlist.csv" download>下载 CSV 模板</a></div>
         </div>
       </div>
       <div class="step" id="import">
@@ -95,12 +116,12 @@
         <div class="step-body">
           <img src="../assets/cat-v9-b-import.png" class="v9-context-mascot v9-upload-mascot" width="448" height="489" alt="" aria-hidden="true" decoding="async">
           <h3>选择歌单文件</h3>
-          <p>选一份已导出的歌单，或把文件拖进下方。普通歌单直接读出收藏地图；歌单含声音数据时，自动补充听感底色。若你另有合法持有的本地音频，可按 <a href="../AGENT.md">本机声音提取指南</a> 选做。</p>
+          <p>选择或拖入歌单文件。可以是带表头的曲目表格、曲目 JSON、Apple 资料库 XML，或带歌名的扩展 M3U。分享链接不是歌单文件，不会联网抓取。仅当文件含可用声学数据时，才分析声音关系。<a href="../agent/">让我的 AI 帮我</a>。</p>
           <label class="dropzone" for="fileInput">
             <img src="../assets/paw-flat.svg" alt="" width="52" height="52">
             <b>选择歌单文件</b>
-            <span>也可以拖进来 · 在本机读取 · 上限 16 MB</span>
-            <input class="sr-only" id="fileInput" type="file" aria-describedby="filePicked">
+            <span>每次选择一个歌单文件 · 上限 16 MB</span>
+            <input class="sr-only" id="fileInput" type="file" accept=".json,.csv,.tsv,.txt,.xml,.m3u,.m3u8" aria-describedby="filePicked">
           </label>
           <span class="step-note file-picked" id="filePicked" role="status"></span>
           <button type="button" class="copy-pill demo">用虚构歌单试读</button>
@@ -113,7 +134,7 @@
       <div class="controls">
         <a class="btn btn-outline" href="#import">换一份歌单 ↑</a>
         <button type="button" class="copy-pill" id="forget" hidden>清除本次画像</button>
-        <a href="#b-method">查看读数说明 ↓</a>
+        <a href="#b-method">查看读数说明 ↓</a><a class="mobile-v11-only" href="#report">回到报告概览 ↑</a>
       </div>
     </section>
 
@@ -158,7 +179,9 @@
   <script src="../copy-prompt.js"></script>
 
   <script src="../portrait-model.js"></script>
-  <script src="../portrait.js"></script>
+  <script src="../mobile-v11-b.js"></script><script src="../portrait-compat.js"></script><script src="../portrait.js"></script>
+  <script src="../mobile-v13.js"></script>
 </body>
 </html>
+
 

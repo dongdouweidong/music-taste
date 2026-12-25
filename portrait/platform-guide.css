@@ -1,0 +1,21 @@
+/* Local export guide; intentionally independent of the measurement views. */
+#platform-guide {scroll-margin-top:84px}
+.p132-guide {max-width:48rem;padding-block:.55rem .2rem}
+.p132-guide [hidden]{display:none!important}
+.p132-guide>label {display:block;font-weight:700;margin-bottom:.45rem;color:#ffe8f4}
+.p132-guide select,.p132-guide textarea {font:inherit;color:#f9eef8;background:#201d33;border:1px solid #a78ca7;border-radius:10px;box-sizing:border-box}
+.p132-guide select {width:min(100%,27rem);padding:.65rem .85rem;min-height:48px;color-scheme:dark}
+#export-guidance {margin-top:.6rem}
+#platform-hint {max-width:43rem;line-height:1.6;margin:.3rem 0 .6rem;color:#f0e5ed}
+.p132-guide #copyPrompt {min-height:48px;max-width:100%;border:1px solid #efb5d2;border-radius:12px;padding:.55rem 1rem;background:#f5ccdf;color:#2c1c2a;font:inherit;font-weight:750;cursor:pointer}
+.p132-guide :is(button,a,summary,select,textarea):focus-visible,.p132-guide-links a:focus-visible{outline:3px solid #8eeade;outline-offset:3px}
+#copy-status:not(:empty) {display:block;margin-top:.5rem;color:#b7ede4;font-size:.92rem}
+#prompt-preview {margin:.35rem 0 0}
+#prompt-preview summary {display:list-item;width:fit-content;min-height:44px;line-height:44px;color:#eee1f2;cursor:pointer;touch-action:manipulation}
+#promptText {display:block;width:100%;min-height:12rem;max-height:24rem;resize:vertical;overflow:auto;padding:.85rem;line-height:1.63;font-size:.94rem}
+#platform-sources,.p132-guide-links {display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem}
+#platform-sources:empty {display:none}
+#platform-sources a,.p132-guide-links a {display:inline-flex;align-items:center;min-height:44px;color:#ecd6f0;text-underline-offset:.19em}
+.p132-guide-links a {color:#b8ebe6}
+@media(max-width:700px){#platform-guide{scroll-margin-top:70px}.p132-guide{padding-top:.4rem}.p132-guide select{width:100%}#promptText{font-size:16px}}
+

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'none'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'">
+<title>音乐人格问卷 · Neko电台</title>
+<meta name="description" content="一份44题问卷，探索你更接近的音乐聆听方式。">
+<link rel="icon" href="../assets/favicon-flat.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../v9.css">
+<link rel="stylesheet" href="../mobile-v13.css">
+<link rel="stylesheet" href="../theme-daynight.css">
+<link rel="stylesheet" href="persona.css">
+<script src="../neko-daynight.js"></script>
+<script defer src="persona-blueprint-data.js"></script>
+<script defer src="persona-model.js"></script>
+<script defer src="persona-app.js"></script>
+</head>
+<body class="persona-page">
+<header class="topbar">
+<div class="topbar-inner">
+<span class="station-edge" aria-hidden="true"><i></i><i></i><i></i></span>
+<a class="brand" href="../" aria-label="Neko电台首页"><img class="brand-paw" src="../assets/paw-flat.svg" alt="" width="42" height="42"><span>Neko电台</span></a>
+<span class="topbar-tagline" aria-hidden="true">音乐人格</span>
+<div class="station-status" aria-hidden="true"><span class="station-freq">FM 92.2</span><span class="station-eq"><i></i><i></i><i></i><i></i><i></i></span><span class="station-on">ON AIR</span></div>
+</div>
+</header>
+<main class="persona-main">
+<section class="persona-intro" aria-labelledby="quiz-title">
+<a class="persona-home" href="../">← 返回电台首页</a>
+<p class="persona-kicker" lang="en">LISTENING PERSONA · NEKO RADIO</p>
+<h1 id="quiz-title">你的音乐人格</h1>
+<p>44道题，从四种操作性听歌倾向探索自己的偏好。没有满分，也没有更好的类型。</p>
+</section>
+<section id="persona-quiz" class="persona-panel" aria-labelledby="persona-question-title">
+<div class="persona-progress"><span id="persona-counter" tabindex="-1"></span><span id="persona-answered"></span><progress id="persona-progress" max="44" value="0" aria-label="已作答题数"></progress></div>
+<div id="persona-card">
+<h2 id="persona-question-title"></h2>
+<div id="persona-prompt"></div>
+<div id="persona-options" role="group" aria-label="作答选项"></div>
+<p id="persona-question-note" class="persona-muted"></p>
+</div>
+<div class="persona-nav">
+<button id="persona-prev" type="button" class="persona-secondary">← 上一题</button>
+<button id="persona-skip" type="button" class="persona-secondary">不确定 · 跳过</button>
+<button id="persona-next" type="button" class="persona-primary">下一题 →</button>
+</div>
+<div class="persona-actions">
+<button type="button" id="persona-view" class="persona-text">查看本轮报告</button>
+<button type="button" id="persona-jump" class="persona-text">补答第一道未答题</button>
+</div>
+<p id="persona-notice" class="persona-muted" role="status" aria-live="polite"></p>
+</section>
+<section id="persona-reading" class="persona-reading" aria-labelledby="persona-reading-title" hidden>
+<div class="persona-report-header">
+<p class="persona-kicker" lang="en">YOUR LISTENING PERSONA</p>
+<h2 id="persona-reading-title" tabindex="-1">你的本轮听歌画像</h2>
+<p id="persona-report-status" class="persona-muted"></p>
+</div>
+<section id="persona-hero" aria-label="音乐人格参考型"></section>
+<section id="persona-dimensions" aria-label="四个聆听方向"></section>
+<section id="persona-observations" aria-label="进一步观察"></section>
+<p class="persona-disclaimer">这是本次音乐偏好的自我观察，并非经验证的人格量表、能力测评或心理诊断。文献提供研究线索，不代表这套四轴类型已获得实证验证。</p>
+<div class="persona-nav persona-result-actions">
+<button id="persona-edit" type="button" class="persona-primary">继续或修改答题</button>
+<button id="persona-report-jump" type="button" class="persona-secondary">补答第一道未答题</button>
+<button id="persona-export" type="button" class="persona-secondary">导出本轮记录</button>
+</div>
+</section>
+<div class="persona-foot">
+<p id="persona-save-status" role="status" class="persona-muted">本轮回答仅留在当前浏览器；共用设备请在完成后清除。不读取旧版问卷或其它模块，也不上传。</p>
+<button id="persona-reset" type="button" class="persona-text">重新开始本问卷</button>
+<a class="persona-home" href="../deep/">旧版记录（继续或导出）</a>
+<a class="persona-footer-home" href="../">返回电台首页</a>
+</div>
+</main>
+<noscript><p>开启 JavaScript 后才能使用本机问卷。</p></noscript>
+</body>
+</html>

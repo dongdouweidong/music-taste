@@ -1,27 +1,45 @@
-# AGENT.md · 本机生成歌单画像文件
+# 本机歌单文件：格式与示例
 
-在用户明确授权后，仅在其设备上操作本地网易云音乐「我喜欢的音乐」歌单。不要上传内容、通行凭据、数据库或音频到任何外部服务；不要读取其他人的账号、替换歌单或分析未授权内容。页面：[歌单画像](advanced.html)。
+**给有本机执行能力的智能体：** [无需打开网页，直接分析授权歌单](agent/) · [机器可读契约](agent/agent.json)。只收到网站链接仍不能自动取得用户歌单；需要用户授权的导出和实际本地执行环境。
 
-## 目标
+[打开歌单画像](portrait/) · [下载 UTF-8 CSV 模板](assets/example-playlist.csv)
+
+歌单画像不限定音乐平台，也不需要授权登录账户。选择你能合法导出或自行整理的歌单文件；分享网址、音频文件和平台截图本身不是可解析的曲目清单。请不要上传登录信息或整份账号档案。网站只在你的浏览器内读取一个你选择的文件（不超过 16 MB）。
+
+## 按音乐软件复制给自己的智能体
+
+[在歌单指南选软件，复制对应指令](portrait/#platform-guide)。选择不会连接到音乐账户。Spotify 可以选出账户下载中的 Playlist JSON；Mac「音乐」或 Windows 版 iTunes 可以导出歌单 XML。网易云音乐、QQ 音乐和酷狗可使用已有的曲目清单；未找到导出选项时，让自己的本机工具只整理已打开且授权的目标歌单。YouTube Music 需先检查导出是否含曲名，只有 ID 或链接不是可用清单。无论什么平台，不提供登录凭证、完整账号数据包或播放历史。
+
+## 最省事：歌曲表格
+
+表格可以用逗号（CSV）或制表符（TSV）分列，保留列名。使用 UTF-8，CSV 中包含逗号的字段要用引号。本表中的曲目、艺人均为虚构：
+
+```csv
+歌名,艺人,专辑
+末班车的侧窗,虚构乐队,月台广播
+纸灯,虚构歌手,转角以后
+```
+
+有原歌单文件时，只处理你选定的曲目清单，不要为导入而索要账户密码、访问令牌或数据库。没有导出功能，也可以手工整理模板。请保留原文件，另存一份；外部 AI 助手是否上传输入，取决于其自身设置。
+
+## 哪些导出能读
+
+- **表格**：有表头的 CSV、TSV 或制表符 TXT。曲名列可以叫“歌名”、“歌曲名称”、“Track Name”或“Name”；艺人和专辑是可选项。支持 UTF-8 或带 BOM 的 UTF-16。没有稳定编号时按行保留，不擅自把同名歌合并。
+- **曲目 JSON**：通用 songs / tracks / 曲目数组，以及携带完整曲名的 Spotify、网易云等歌单结构。Spotify 的播放历史不是歌单；裸平台链接、只有轨道 ID 的记录不能代替曲名。
+- **Apple Music / iTunes XML**：支持导出为 plist 的资料库/歌单，从歌单的条目引用对应曲目。不会打开文件里的音频位置。多份歌单可以在页面上选择，不合并成一份。
+- **M3U / M3U8**：只读扩展 M3U 的 `#EXTINF` 显示名。纯路径、纯链接或 HLS 播放流不当作歌单，不查路径、不自动推断艺人。
+
+单次选择一个文件，最大 16 MiB、5 万条曲目。遇到其他导出结构，可另存成上面的通用表格再导入。不同平台如何导出，取决于平台自身功能；本站不会替你登录或联网抓取。
+
+## 自己生成结构化 JSON
+
+可以提供歌曲对象数组，也可以提供 `{"songs":[...],"features":{...}}`。有来源明确的编号时，保留稳定且在文件内唯一的曲目 ID；不要给不同平台的编号硬套同一来源，也不要按歌名猜音频对应关系。
 
 ```json
-{"songs":[{"id":"123","name":"虚构歌名","artists":["虚构艺人"],"album":"虚构专辑","albumId":"456"}],"features":{"123":{"rhythm_method":"spectral-change-events-v1","rhythm_analysis_frames":4300,"rhythm_analysis_duration_sec":99.846,"rhythm_status":"measured","spectral_event_count":160,"spectral_event_rate_per_sec":1.601,"duration_sec":100.0,"rhythm_span_fraction":0.9,"pulse_clarity":0.68,"spectral_event_repetition_per_min":106.2,"spectral_centroid_hz":2550,"spectral_flatness":0.41,"dynamic_range_db":18}}}
+{"songs":[{"id":"sample:1","name":"末班车的侧窗","artists":["虚构乐队"],"album":"月台广播"}]}
 ```
 
-普通导出为歌曲数组，直接在歌单画像页选择该文件便能生成收藏地图，无需合并或准备音频。专辑编号（albumId）为可选字段，来自歌曲本身的明确信息；无编号时不以同名专辑猜测身份。声音特征同样为可选项。
-
-## 1. 导出明确授权的「我喜欢的音乐」
-
-Windows 常见数据库目录：`%LOCALAPPDATA%\Netease\CloudMusic\Library\webdb.dat`。如不存在，请让用户确认客户端和路径；不要检索或导出其他歌单代替。用户可检查脚本后本地运行；不抓取账号、令牌或在线服务。
-
-[通用本机导出脚本](tools/export_liked_songs.py) 使用 Python 3 标准库。先建立不冲突的唯一临时副本，再以只读模式查询标记为「我喜欢的音乐」的歌单及其歌曲元数据。按收藏标记或准确歌单名称匹配；两个条件指向不同歌单编号、无匹配或存在其他歧义时停止，临时副本自动清除，不修改原数据库。输出为本地 JSON 数组。
-
-```powershell
-# 将上方同站点的导出脚本检查并保存至本机新文件夹后运行：
-python export_liked_songs.py --db "<用户授权的 webdb.dat 路径>" --out "liked_songs.json"
-```
-
-已有同名输出时选择新文件或由用户显式允许覆盖。工具不会自动安装软件。如数据库被占用，可请用户决定是否关闭应用后再试。导出成功后告诉用户本机 liked_songs.json 的保存位置：无需声音数据时直接导入该文件，流程结束。
+只给元数据时，页面能报告曲目与艺人的分布；**并不知道这些歌的真实音色、节奏或喜欢程度**。如果想研究声音，请使用本机已有的合法音频与可验证的稳定曲目 ID。缺失的声学数据不会填零，也不按歌名或流派猜测。
 
 ## 2. 可选：处理用户合法持有的本地音频
 
@@ -39,7 +57,8 @@ python audio_features.py --audio "<用户授权的音频文件夹>" --out "featu
 ```python
 import json
 from pathlib import Path
-songs = json.loads(Path("liked_songs.json").read_text(encoding="utf-8"))
+payload = json.loads(Path("songs.json").read_text(encoding="utf-8-sig"))
+songs = payload["songs"] if isinstance(payload, dict) else payload
 # 必须来自刚执行、且已确认每个编号对应曲目的那次本机提取。
 features_path = Path("features-verified.json")
 measured_features = json.loads(features_path.read_text(encoding="utf-8"))
@@ -54,3 +73,4 @@ with target.open("x", encoding="utf-8") as out:
 
 
 Windows 工具只接受本机固定或可移除磁盘上的普通绝对或相对路径，不接受网络映射盘、UNC、设备名、符号链接、目录联接/重解析点、硬链接的输入文件、或非本机 FFmpeg。脚本下载需访问公开站，但脚本运行不上传数据；只使用用户授权、已安装、可信的本地工具。其他系统须确保路径和临时目录确实在本机磁盘，不接受网络挂载。
+
